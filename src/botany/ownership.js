@@ -9,6 +9,6 @@ const BY_ID = Object.fromEntries(SHARED.map((q) => [String(q.plant2), q]));
 const BY_KEY = Object.fromEntries(SHARED.map((q) => [q.flora, q]));
 export const plant = (id) => BY_ID[String(id)];
 export const preset = (key) => BY_KEY[key];
-const IDS = SHARED.filter((q) => q.owner === 'homer_flora').map((q) => q.plant2);
+const IDS = SHARED.filter((q) => q.owner === 'flora').map((q) => q.plant2);
 export const epiphyte = (sp) => sp.kind === 'epiphyte' || inn('epiphyte', sp.tags);
 export const delegated = (sp) => epiphyte(sp) || ['succulent', 'cactus'].includes(sp.kind) || IDS.includes(sp.id);

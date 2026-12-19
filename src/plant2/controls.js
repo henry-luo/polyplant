@@ -23,7 +23,7 @@ export function describe(id) {
   const sp = recipe.entry(id), p = recipe.defaults(sp);
   const names = Object.entries(recipe.RULES.aliases).filter(([, name]) => name === sp.name).map(([alias]) => alias);
   return { id: sp.id, species: sp.name, latin: sp.latin, aliases: names, kind: sp.kind,
-    owner: owners.delegated(sp) ? 'homer_flora' : 'homer_plant2',
+    owner: owners.delegated(sp) ? 'flora' : 'plant2',
     fields: { ...(recipe.flowering(sp) ? { bloomStage: field(sp, 'bloomStage', 100) } : {}),
       ...(life.separate(sp.id) ? { sex: { type: 'choice', default: 'female', choices: ['female', 'male'] } } : {}),
       ...Object.fromEntries(Object.entries(p).filter(([k]) => !['species', 'asset', 'sex'].includes(k)).map(([k, x]) => [k, field(sp, k, x)])) } };

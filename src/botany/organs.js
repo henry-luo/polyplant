@@ -7,9 +7,9 @@ import * as tr from '../lambda/scene/transform.js';
 // storage roots and all other fruit, including records with no origin.
 export const owner = (site) =>
   ['flower', 'cone'].includes(site.role) || (site.role === 'fruit' && site.origin === 'flower')
-    ? 'homer_flora'
+    ? 'flora'
     : ['storage_root', 'fruit'].includes(site.role)
-      ? 'homer_plant2'
+      ? 'plant2'
       : null;
 
 export const group = (kind, mesh, matrices) => ({ kind, mesh, matrices });

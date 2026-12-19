@@ -17,10 +17,10 @@
 // (git archive <commit> | tar -x -C <dir>) and pass --commit <sha>.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { catalogue } from './catalogue.mjs';
+import { catalogue, publish } from './catalogue.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -31,7 +31,7 @@ const COMMIT = option('--commit', null);
 const [command = 'status', ...only] = args;
 const STATE = join(ROOT, 'sync.json');
 const AREAS = ['plant2', 'botany', 'home_flora'];
-// JSON data copied verbatim.
+// JSON data copied from PolyWorld, with plain owner tags (catalogue.mjs).
 const DATA = {
   'data/botany/shared.json': 'botany/shared.json',
   'data/plant2/rules.json': 'plant2/rules.json',
@@ -101,7 +101,7 @@ if (command === 'status') {
     console.log(`${then == null ? 'new    ' : now == null ? 'removed' : 'changed'} ${src} -> ${js.join(', ')}`);
   }
   for (const [dst, src] of Object.entries(DATA)) {
-    if (digest(join(SOURCE, src)) !== digest(join(ROOT, dst))) { changed++; console.log(`data    ${src} -> ${dst} (run: node tools/sync.mjs data)`); }
+    if (hash(publish(readFileSync(join(SOURCE, src), 'utf8'))) !== digest(join(ROOT, dst))) { changed++; console.log(`data    ${src} -> ${dst} (run: node tools/sync.mjs data)`); }
   }
   for (const [dst, text] of Object.entries(derived())) {
     if (hash(text) !== digest(join(ROOT, dst))) { changed++; console.log(`data    plant2/catalog.json + profiles.json -> ${dst} (run: node tools/sync.mjs data)`); }
@@ -112,7 +112,7 @@ if (command === 'status') {
 } else if (command === 'data') {
   for (const [dst, src] of Object.entries(DATA)) {
     mkdirSync(dirname(join(ROOT, dst)), { recursive: true });
-    copyFileSync(join(SOURCE, src), join(ROOT, dst));
+    writeFileSync(join(ROOT, dst), publish(readFileSync(join(SOURCE, src), 'utf8')));
     state.data[dst] = digest(join(ROOT, dst));
   }
   const made = derived();
