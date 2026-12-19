@@ -32,8 +32,8 @@ function contour(f, z, a, t) {
 }
 function skin(q, w, c, small) {
   const f = q.form;
-  const n = small ? 8 : f === 'pod' ? 26 : 18;
-  const m = small ? 10 : f === 'spiny' ? 48 : 30;
+  const n = small ? 8 : f === 'pod' ? 26 : q.treeId != null ? 13 : 18;
+  const m = small ? 10 : f === 'spiny' ? 48 : q.treeId != null && f !== 'star' ? 20 : 30;
   const flat = among(f, ['lotus', 'disc']);
   const pts = [];
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m - 1; j++) {
@@ -44,8 +44,9 @@ function skin(q, w, c, small) {
     const r = q.r * taper * contour(f, z, a, t) * (1 + w * (0.087 * wave - 0.13 * z * z));
     const inset = among(f, ['pome', 'passion', 'drupe', 'cashew']) ? 0.14 * z ** 11 : f === 'citrus' ? -0.14 * z ** 9 : 0;
     const y = q.h * (1 + z - inset) * (1 - 0.06 * w * cos(7 * a) * t);
-    const bend = among(f, ['pod', 'orchid', 'paired', 'drupe']) ? 0.39 * q.r * (1 - z * z) : 0.0;
-    const tint = 0.79 + 0.12 * z + 0.09 * cos(a + z) + 0.024 * wave + 0.072 * cos(5 * a);
+    const bend = f === 'pod' && q.treeId != null ? q.r * (0.93 * (1 - z * z) + 0.26 * sin(6 * t))
+      : among(f, ['pod', 'orchid', 'paired', 'drupe']) ? 0.39 * q.r * (1 - z * z) : 0.0;
+    const tint = 0.79 + 0.12 * z + 0.09 * cos(a + z) + 0.024 * wave + 0.072 * cos(5 * a) + (q.treeId == null ? 0 : 0.15 * g.random(i * 61 + j));
     pts.push(g.vertex(add(g.radial(a, r, y), [bend, 0, 0]), mul(c, tint)));
   }
   return g.grid(n, m, true, pts);
@@ -135,18 +136,19 @@ function single(q, s, small) {
   else if (f === 'acorn') style = [plate(0.46 * h, 0.98 * r, 0.41 * h, scar, 12)];
   else if (f === 'cashew') style = [plate(0.41 * h, 0.48 * r, 2.1 * h, [0.37, 0.33, 0.23], 10)];
   else style = [plate(0.09 * r, cap * r, h * end, scar, 10)];
-  const crown = among(f, ['poppy', 'hip', 'cactus', 'cone']);
+  const blueberry = among(q.treeId, [294, 969, 995, 1014, 1022, 1064, 1363]);
+  const crown = blueberry || among(f, ['poppy', 'hip', 'cactus', 'cone']);
   const n = f === 'cone' ? 11 : f === 'poppy' ? 10 : 5;
   const leaves = [];
-  if (crown || among(f, ['pome', 'orange', 'cherry', 'berry', 'drupe'])) {
+  if (crown || among(f, ['pome', 'orange', 'cherry', 'berry', 'drupe']) || among(q.treeId, [883, 900])) {
     for (let i = 0; i <= n - 1; i++) {
       const a = i * 2.399963, high = f === 'cone';
       const color = crown && !high ? scar : p.mix(p.GREEN, scar, w);
       const pts = [];
       for (let j = 0; j <= 4; j++) for (let k = -1; k <= 1; k++) {
         const t = j * 0.25;
-        const span = r * t * (high ? 1.08 : 0.6);
-        const rise = high ? 2.1 * t : f === 'poppy' ? 0.09 * t : 0.36 * t * t;
+        const span = r * t * (high ? 1.08 : blueberry ? 0.39 : q.treeId === 883 ? 0.88 : 0.6);
+        const rise = blueberry ? 0.17 * t : high ? 2.1 * t : f === 'poppy' ? 0.09 * t : 0.36 * t * t;
         pts.push(g.vertex(g.radial(a + k * (0.01 + 0.44 * sin(PI * t)), 0.025 * r + span, h * (crown ? end - 0.04 : 0.0) + r * rise), mul(color, 0.81 + 0.16 * t)));
       }
       leaves.push(g.grid(4, 2, false, pts));

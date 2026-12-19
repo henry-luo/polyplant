@@ -63,7 +63,7 @@ export function evaluate(sp, recipe, adult_height = null, noise = null, blade_pr
     flat: ['English Yew', 'Dawn Redwood', 'Bald Cypress', 'Coast Redwood', 'Siberian Fir', 'Douglas Fir'].includes(sp.name) };
   const conifer = profile.spruce ?? profile.pine ?? profile.branchlet ?? null;
   const h = p.height * (p.variant === 'compact' ? 0.79 : p.variant === 'spreading' ? 0.84 : 1.0);
-  const leafScale = sp.name === 'Bigleaf Hydrangea' ? 1.85 : sp.name === 'King Protea' ? 1.42 : 1.0;
+  const leafScale = sp.id === 1331 && recipe.bloomStage != null ? 0.66 : sp.name === 'Bigleaf Hydrangea' ? 1.85 : sp.name === 'King Protea' ? 1.42 : 1.0;
   if (p.rootSite != null) raise(error('Plant root sites are not ported'));
   if (!bush && conifer == null && !truthy(profile.pairs) && !truthy(profile.fingers) && !truthy(profile.scales) && p.detail === 'closeup' && p.density > 0)
     raise(error('Plant close-up crowns are not ported'));

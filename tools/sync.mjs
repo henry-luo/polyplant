@@ -33,6 +33,7 @@ const STATE = join(ROOT, 'sync.json');
 // JSON data copied from PolyWorld, with plain owner tags (catalogue.mjs).
 const DATA = {
   'data/botany/shared.json': 'botany/shared.json',
+  'data/flora/seed_profiles.json': 'home_flora/seed_profiles.json',
   'data/plant/rules.json': 'plant/rules.json',
   'data/plant/woody.json': 'plant/woody.json',
 };

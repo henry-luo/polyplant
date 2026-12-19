@@ -19,6 +19,12 @@ const EDIBLE = [
   894, 895, 896, 897, 898, 899, 900, 906, 969, 977, 995, 996, 1014, 1022, 1055, 1064, 1070,
   1106, 1126, 1331, 1334, 1363, 1394];
 export const edible = (sp) => sp.specimen?.collection === 'orchard' || EDIBLE.includes(sp.id);
+// A wider set for modelling and checking crops. Includes untagged nuts,
+// tropical palms, plantation and wild species outside the picker category.
+const FOOD = [42, 73, 92, 236, 284, 374, 432, 435, 469, 520, 521, 522, 524, 810, 811, 816, 818, 819, 820, 833, 834, 843, 874,
+  909, 910, 929, 967, 1062, 1073, 1102, 1109, 1111, 1114, 1122, 1123, 1125, 1144, 1150, 1165, 1174, 1187, 1202, 1203, 1249, 1330, 1361, 1519];
+export const food_model = (sp) => edible(sp) || (sp.tags ?? []).includes('edible') ||
+  ['spices', 'kitchen-garden'].includes(sp.specimen?.collection) || FOOD.includes(sp.id);
 export const tags = (sp) => GROUPS.filter((tag) => (tag === 'Spices & Aromatics' && sp.specimen?.collection === 'spices') ||
   (tag === 'Kitchen Garden' && sp.specimen?.collection === 'kitchen-garden') ||
   (tag === 'Edible Fruit' && edible(sp)) || tag === sp.kind || (sp.tags ?? []).includes(tag) || (EXTRA.get(sp.name) ?? []).includes(tag));

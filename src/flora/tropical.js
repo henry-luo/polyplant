@@ -26,11 +26,12 @@ export function raceme(p, k, tip) {
     const fruit = p.f === 'grape';
     const length = fruit ? 0.115 : 0.241;
     const stem = b.stem(p, tip, sub(tip, mul(m.UP, length)), 0.0025, 0.0012, p.base);
+    const staged = fruit && p.bloomStage != null && p.bloomStage > 100;
     const parts = [];
     for (let j = 0; j <= 30; j++) {
-      const pt = add(add(tip, mul(m.UP, (-length * j) / 31)), mul(m.radial(j * m.TURN), 0.026 * (1 - j / 34)));
+      const pt = add(add(tip, mul(m.UP, (-length * j) / 31)), mul(m.radial(j * m.TURN), staged ? 0.034 - 0.018 * (j / 30) ** 2 : 0.026 * (1 - j / 34)));
       if (p.bloomStage != null) parts.push(b.stem(p, sub(tip, mul(m.UP, (length * j) / 31)), pt, 0.0012, 0.0009, p.base));
-      parts.push(...b.tagged([b.bead(p, pt, 0.015, fruit ? 0.017 : 0.024, b.varied(p, k + j, p.accent), { cols: 5, rows: 4, fine: j % 3 !== 0 })],
+      parts.push(...b.tagged([b.bead(p, pt, 0.015, fruit ? 0.017 : 0.024, b.varied(p, k + j, p.accent), { cols: staged ? 14 : 5, rows: staged ? 10 : 4, fine: j % 3 !== 0 })],
         fruit ? 'fruit' : 'flower', fruit ? 'flower' : null, p.f, { at: pt, r: 0.009 }));
     }
     return { k: k + 31, parts: [stem, ...parts] };

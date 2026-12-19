@@ -12,7 +12,7 @@ const el = (tag, props = {}, ...children) => {
 const stage = new Stage($('#view'));
 const presets = plant.SPECIES.map((sp) => ({
   id: sp.id, name: sp.name, latin: sp.latin ?? '', kind: sp.kind, slug: plant.slug(sp.name), groups: groups.tags(sp),
-  search: [sp.id, `#${sp.id}`, sp.name, sp.latin, sp.kind, ...(sp.tags ?? []), ...(sp.regions ?? []), ...(sp.habitats ?? []),
+  search: [sp.id, `#${sp.id}`, sp.name, sp.latin, sp.kind, ...(sp.commonNames ?? []), ...(sp.localNames ?? []), ...(sp.tags ?? []), ...(sp.regions ?? []), ...(sp.habitats ?? []),
     ...Object.entries(recipes.RULES.aliases).filter(([, name]) => name === sp.name).map(([alias]) => alias)].join(' ').toLowerCase(),
 })).sort((a, b) => a.name.localeCompare(b.name));
 const byId = new Map(presets.map((p) => [p.id, p]));

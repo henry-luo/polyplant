@@ -62,7 +62,8 @@ export function treegen(sp, request, p, batches) {
   });
   const box = extent(groups.map((g) => bounds(g.mesh)));
   return {
-    generator: 'treegen', id: sp.id, species: sp.name, latin: sp.latin, kind: sp.kind, request,
+    generator: 'treegen', id: sp.id, species: sp.name,
+    ...(sp.commonNames != null ? { commonNames: sp.commonNames, localNames: sp.localNames } : {}), latin: sp.latin, kind: sp.kind, request,
     settings: p, method: batches.method, metres_per_unit: 1.0, bounds: box, heads: [], diameter: null,
     groups, structure: batches.structure, leaves: batches.leaves,
   };

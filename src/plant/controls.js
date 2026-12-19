@@ -22,7 +22,8 @@ function field(sp, k, x) {
 export function describe(id) {
   const sp = recipe.entry(id), p = recipe.defaults(sp);
   const names = Object.entries(recipe.RULES.aliases).filter(([, name]) => name === sp.name).map(([alias]) => alias);
-  return { id: sp.id, species: sp.name, latin: sp.latin, aliases: names, kind: sp.kind,
+  return { id: sp.id, species: sp.name, latin: sp.latin,
+    aliases: [...names, ...(sp.commonNames ?? []).filter((q) => q !== sp.name), ...(sp.localNames ?? [])], kind: sp.kind,
     owner: owners.delegated(sp) ? 'flora' : 'plant',
     fields: { ...(recipe.flowering(sp) ? { bloomStage: field(sp, 'bloomStage', 100) } : {}),
       ...(life.separate(sp.id) ? { sex: { type: 'choice', default: 'female', choices: ['female', 'male'] } } : {}),

@@ -10,7 +10,19 @@ import * as life from '../botany/reproduction.js';
 import { add, sub, mul, pow, min, range, unique, or, idiv } from '../lambda/core.js';
 
 const sin = Math.sin, cos = Math.cos, PI = Math.PI;
-export const supported = (id) => [12, 42, 77, 82, 1249, 1394].includes(id);
+export const supported = (id) => [12, 42, 73, 77, 82, 92, 1109, 1111, 1122, 1123, 1174, 1202, 1249, 1394].includes(id);
+// Semi-axes in metres. Larger fruits need fewer, more widely spaced
+// strands. Leave the existing açaí, date and coconut layouts intact.
+function variety(id) {
+  if (id === 73) return { r: 0.037, h: 0.046, rows: 7, count: 6, c: [0.55, 0.26, 0.093] };
+  if (id === 92) return { r: 0.021, h: 0.023, rows: 14, count: 10, c: [0.97, 0.64, 0.062] };
+  if (id === 1109) return { r: 0.025, h: 0.032, rows: 16, count: 9, c: [0.56, 0.18, 0.064], scales: true };
+  if (id === 1111) return { r: 0.022, h: 0.028, rows: 14, count: 8, c: [0.97, 0.27, 0.032] };
+  if (id === 1123) return { r: 0.012, h: 0.015, rows: 23, count: 15, c: [1.0, 0.49, 0.045] };
+  if (id === 1174) return { r: 0.014, h: 0.019, rows: 20, count: 14, c: [0.92, 0.58, 0.044] };
+  if (id === 1202) return { r: 0.013, h: 0.014, rows: 21, count: 15, c: [1.0, 0.61, 0.043] };
+  return null;
+}
 export function supports(model, form) {
   const st = model.structure, p = model.settings;
   const links = st.leafLinks;
@@ -32,10 +44,10 @@ export function supports(model, form) {
 
 // Model one drupe once per template. A dark cap sits against the strand.
 // Dates have blunt ends, açaí berries are spherical, coconut husks ridged.
-function drupe(s, form, bloom, male, low) {
+function drupe(s, form, bloom, male, low, v) {
   const dates = form === 'date', nut = form === 'coconut';
-  const r = bloom ? (nut && !male ? 0.023 : 0.008) : nut ? 0.135 : dates ? 0.019 : 0.012;
-  const h = bloom ? 1.16 * r : dates ? 1.61 * r : nut ? 1.27 * r : r;
+  const r = bloom ? (nut && !male ? 0.023 : 0.008) : nut ? 0.135 : dates ? 0.019 : v?.r || 0.012;
+  const h = bloom ? 1.16 * r : dates ? 1.61 * r : nut ? 1.27 * r : v?.h || r;
   const size = bloom ? 0.52 + 0.0048 * s.bloomStage : life.scale(s);
   const dark = life.dry(s);
   const green = [0.51, 0.73, 0.16];
@@ -43,14 +55,15 @@ function drupe(s, form, bloom, male, low) {
   const c = bloom ? mul(male ? [1.0, 0.89, 0.57] : [0.88, 0.87, 0.56], 0.58 + 0.0042 * s.bloomStage)
     : dates ? life.color(s, early, [0.79, 0.295, 0.041], [0.32, 0.128, 0.047])
     : nut ? life.color(s, [0.5, 0.75, 0.09], [0.72, 0.45, 0.17], [0.34, 0.19, 0.08])
-    : life.color(s, [0.57, 0.71, 0.19], [0.245, 0.158, 0.355], [0.13, 0.07, 0.095]);
-  const rows = nut && !male ? 12 : low || male ? 3 : s.detail === 'closeup' ? 7 : 4;
-  const cols = nut && !male ? 18 : low || male ? 4 : s.detail === 'closeup' ? 9 : 6;
+    : life.color(s, [0.57, 0.71, 0.19], v?.c || [0.245, 0.158, 0.355], [0.13, 0.07, 0.095]);
+  const scales = v?.scales === true && !bloom && !low;
+  const rows = nut && !male ? 12 : low || male ? 3 : scales ? 18 : s.detail === 'closeup' || v != null ? 7 : 4;
+  const cols = nut && !male ? 18 : low || male ? 4 : scales ? 24 : s.detail === 'closeup' || v != null ? 9 : 6;
   const points = [];
   for (let i = 0; i <= rows; i++)
     for (let j = 0; j <= cols - 1; j++) {
       const t = 3.137 * (i / rows - 0.5), z = sin(t), a = -g.TAU * j / cols;
-      const rib = nut ? 0.065 * cos(a * 3) - 0.095 * z : 0.018 * cos(a * 5);
+      const rib = nut ? 0.065 * cos(a * 3) - 0.095 * z : scales ? 0.052 * cos(a * 12 + i * 1.57) : 0.018 * cos(a * 5);
       const rad = r * cos(t) ** (dates ? 0.69 : 1.0) * (1 + rib + 0.09 * dark * sin(a * 7 + z * 3));
       const tint = i === 0 ? mul(c, 0.38) : i === 1 && !low && !bloom ? mul(c, [0.81, 0.87, 0.54]) : mul(c, 0.91 + 0.1 * z + 0.043 * cos(a));
       points.push(g.vertex(g.radial(a, rad * size, h * (1 + z) * size), tint));
@@ -85,13 +98,14 @@ function coconuts(unit, tip, stem) {
   });
   return m.merge(stems);
 }
-export function template(s, form, sex, low) {
+export function template(s, form, sex, low, id) {
   const bloom = life.progress(s) === 0, male = sex === 'male';
   const nut = form === 'coconut', dates = form === 'date';
   const paired = male && form === 'palm';
-  const rows = nut ? 5 : dates ? 24 : 26;
-  const count = nut ? 1 : dates ? 13 : 18;
-  const width = nut ? 0.22 : dates ? 0.18 : 0.14;
+  const v = variety(id);
+  const rows = nut ? 5 : dates ? 24 : v?.rows || 26;
+  const count = nut ? 1 : dates ? 13 : v?.count || 18;
+  const width = nut ? 0.22 : dates ? 0.18 : v != null ? 0.14 + v.r * 2 : 0.14;
   const depth = nut ? 0.47 : dates ? 0.70 : 0.64;
   const reach = s.radius + (nut ? 0.39 : dates ? 0.63 : 0.55);
   const drop = nut ? 0.57 : dates ? 0.77 : 0.68;
@@ -106,7 +120,7 @@ export function template(s, form, sex, low) {
     const j = idiv(i, 3);
     return x * (0.71 + 0.023 * idiv(j, 9) + 0.13 * cos((j % 9) * PI * 0.25));
   });
-  const unit = drupe(s, form, bloom, male, low);
+  const unit = drupe(s, form, bloom, male, low, v);
   const amber = dates && !bloom ? { ...unit, colors: unit.colors.map((x, j) => x * (j % 3 === 1 ? 1.33 : 1.0)) } : null;
   const spec = { tip, stem, amber, rows, count: nut ? 21 : count, unit, paired, male,
     depth: depth * (male ? 0.81 : 1.0), width: width * (male ? 1.34 : 1.0) };

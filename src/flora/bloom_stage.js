@@ -1,6 +1,7 @@
 // Port of home_flora/bloom_stage.ls. A single clock per flowering site.
 // Order sites once, before splitting a flower into petal instances. Neither
 // mesh reduction nor colour edits reroll it.
+import * as seeds from '../botany/seed_profiles.js';
 import * as life from '../botany/reproduction.js';
 import * as g from './geometry.js';
 import { add, sub, mul, sum, max, min, idiv, truthy, startsWith } from '../lambda/core.js';
@@ -9,7 +10,7 @@ import { add, sub, mul, sum, max, min, idiv, truthy, startsWith } from '../lambd
 export const ENABLED = true;
 export const PROFILES = [['Budding', 20], ['Full bloom', 100], ['Fruit', 150], ['Ripe', 200], ['Withering', 250]];
 export const value = (plant) => (plant.bloomStage == null
-  ? (['winterberry', 'hypericum', 'seeded-eucalyptus'].includes(plant.id) ? 200 : 100)
+  ? ((typeof plant.id === 'string' && seeds.find(plant.id) != null) || ['winterberry', 'hypericum', 'seeded-eucalyptus'].includes(plant.id) ? 200 : 100)
   : Math.trunc(max(0, min(300, plant.bloomStage))));
 export const setting = (options) => (options.bloomStage != null ? { bloomStage: value(options) } : {});
 

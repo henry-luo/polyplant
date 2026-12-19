@@ -30,7 +30,8 @@ import * as conditions from './conditions.js';
 import WOODY_DATA from '../../data/plant/woody.json' with { type: 'json' };
 import { raise, error } from '../lambda/core.js';
 
-export const WOODY = WOODY_DATA;
+// Imported presets carry their origin. Their trees and shrubs use the woody rig.
+export const WOODY = [...WOODY_DATA, ...r.SPECIES.filter((sp) => sp.origin != null && ['tree', 'shrub'].includes(sp.kind)).map((sp) => sp.name)];
 export const entry = (id) => r.entry(id);
 export const supported = (sp) => ['grass', 'crop', 'fern'].includes(sp.kind) || WOODY.includes(sp.name) || nature.family(sp) != null;
 
@@ -97,7 +98,7 @@ function full(sp, recipe, options) {
   if (WOODY.includes(sp.name)) return woody(sp, recipe, options);
   // rebuild.materials keeps nothing for a new plant.
   const retained = {};
-  if (recipe.asset === 'nature' || owners.epiphyte(sp)) {
+  if ((recipe.asset === 'nature' && recipe.detail !== 'cards' && recipe.density !== 0) || owners.epiphyte(sp)) {
     const settings = recipe.asset === 'nature' ? recipe : { ...recipe, asset: 'nature' };
     return finish(sp, options, settings, nature.grow(settings, sp), retained);
   }
@@ -129,6 +130,8 @@ function plant(options) {
   return derived(sp, source, recipe, options);
 }
 export function generate(options) {
+  // Version 2 recipes run the botanical lifecycle, which is not part of this release.
+  if (options.generator === 'treegen' && options.version === 2) raise(error('Botanical (version 2) Plant recipes are not ported in this release'));
   if (['flora', 'atlas', 'forest', 'ground'].includes(options.generator)) raise(error(`Plant ${options.generator} recipes are not supported in PolyPlant`));
   return plant(options);
 }

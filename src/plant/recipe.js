@@ -5,6 +5,7 @@
 // stubs, epiphytes and root sites are not part of this port.
 import SPECIES_DATA from '../../data/plant/species.json' with { type: 'json' };
 import RULES_DATA from '../../data/plant/rules.json' with { type: 'json' };
+import * as seeds from '../botany/seed_profiles.js';
 import * as life from '../botany/reproduction.js';
 import { raise, error } from '../lambda/core.js';
 
@@ -12,7 +13,10 @@ export const SPECIES = SPECIES_DATA;
 export const RULES = RULES_DATA;
 const LOOKUP = Object.fromEntries(SPECIES.flatMap((sp, i) => [[String(sp.id), i], [sp.name.toLowerCase(), i]]));
 
-export const canonical = (name) => (typeof name === 'string' ? RULES.aliases[name] ?? name : name);
+export const label = (sp) => (sp.commonNames != null ? sp.commonNames.join(' / ') : sp.name);
+const NAMES = Object.fromEntries(SPECIES.flatMap((sp) => (sp.commonNames != null
+  ? [...sp.commonNames, ...(sp.localNames ?? []), label(sp)] : []).map((name) => [name.toLowerCase(), sp.name])));
+export const canonical = (name) => (typeof name === 'string' ? NAMES[name.toLowerCase()] ?? RULES.aliases[name] ?? name : name);
 export function entry(id) {
   const k = LOOKUP[String(canonical(id)).toLowerCase()];
   if (k == null) raise(error('Unknown or excluded Plant preset ' + String(id)));
@@ -27,18 +31,27 @@ export const card_capable = (sp) => (sp.tags ?? []).includes('cutout') && !(sp.t
 const STAGED = [428, 430, 431, 432, 433, 434, 435, 437, 438, 439, 443, 445, 448, 451, 460, 511, 520, 521, 523, 525, 526, 557, 559,
   1175, 1176, 1178, 1263, 1265, 1266, 1267, 1268, 1269, 1270, 1271, 1272, 1273, 1275, 1276, 1277, 1278, 1283, 1284, 1299, 1301, 1302, 1429, 1430, 1438];
 export const flowering = (sp) =>
-  gridded(sp) || sp.kind === 'berry' || (sp.kind === 'crop' && (sp.id <= 403 || sp.id === 411)) ||
+  gridded(sp) || seeds.conifer(sp.id) || sp.kind === 'berry' || (sp.kind === 'crop' && (sp.id <= 403 || sp.id === 411)) ||
   STAGED.includes(sp.id) || life.profile(sp.id) != null ||
   (sp.kind === 'epiphyte' && sp.id !== 1426 && !(sp.tags ?? []).includes('fern'));
-export function limits(sp) {
+function base_limits(sp) {
+  if (gridded(sp) && card_capable(sp)) return { ...RULES.ranges.crop, bloomStage: [0, 300], branches: [1, 18] };
   if (gridded(sp)) return { ...RULES.ranges.climber, bloomStage: [0, 300], branches: [1, 18] };
   if (flowering(sp)) return { ...RULES.ranges[sp.kind], bloomStage: [0, 300] };
   return RULES.ranges[sp.kind];
 }
+// Ground-hugging cycads and cushion plants can mature below the
+// generic minimum. The editor must round-trip those species at true size.
+export function limits(sp) {
+  const bounds = base_limits(sp);
+  if (sp.origin === 'PlantGen' && bounds != null && sp.height < bounds.height[0]) return { ...bounds, height: [sp.height * 0.6, bounds.height[1]] };
+  return bounds;
+}
 const TREE_BASE = Object.fromEntries(Object.entries(RULES.bases.climber).filter(([k]) => k !== 'variant'));
 export function defaults(sp) {
+  if (seeds.NATIVE_CONES.includes(sp.id)) return { ...RULES.bases[sp.kind], ...sp.diff, organ: 'native', organSize: 1.0, bloomStage: 200 };
   if (!gridded(sp)) return { ...RULES.bases[sp.kind], ...sp.diff };
-  const base = sp.kind === 'tree' ? TREE_BASE : RULES.bases.climber;
+  const base = card_capable(sp) ? RULES.bases.crop : sp.kind === 'tree' ? TREE_BASE : RULES.bases.climber;
   return { ...base, ...sp.diff, ...(life.separate(sp.id) ? { sex: 'female' } : {}), ...(sp.kind === 'tree' ? { habit: 'natural' } : {}) };
 }
 
@@ -85,7 +98,10 @@ export function resolve(sp, options) {
   const names = Object.keys(options);
   const legacy = woody && !names.includes('leafRoughness') &&
     ['roughness', 'barkType', 'shape', 'resolution', 'spots'].every((k) => names.includes(k));
-  return { ...params, ...changes,
+  const variant_stage = sp.specimen?.collection === 'kitchen-garden' && card_capable(sp) && changes.bloomStage == null
+    ? (changes.variant === 'young' ? { bloomStage: 0 } : changes.variant === 'dry' ? { bloomStage: 290 }
+      : changes.variant === 'ripe' ? { bloomStage: 200 } : {}) : {};
+  return { ...params, ...changes, ...variant_stage,
     ...(changes.sex != null && changes.bloomStage == null && params.bloomStage == null ? { bloomStage: 100 } : {}),
     ...(life.separate(sp.id) && (changes.bloomStage != null || params.bloomStage != null) ? { sex: life.plant_sex(sp.id, options) } : {}),
     ...(legacy ? { leafRoughness: 0.31 + 0.29 * changes.roughness } : {}) };

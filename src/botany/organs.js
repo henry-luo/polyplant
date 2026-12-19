@@ -8,7 +8,7 @@ import * as tr from '../lambda/scene/transform.js';
 export const owner = (site) =>
   ['flower', 'cone'].includes(site.role) || (site.role === 'fruit' && site.origin === 'flower')
     ? 'flora'
-    : ['storage_root', 'fruit'].includes(site.role)
+    : ['storage_root', 'corm', 'fruit'].includes(site.role)
       ? 'plant'
       : null;
 
