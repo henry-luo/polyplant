@@ -2,7 +2,7 @@
 
 Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your browser with [three.js](https://threejs.org). Pick one of **736 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
 
-**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass)
+**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)**
 
 PolyPlant is the public release of **Plant**, the vegetation generator in [PolyWorld](https://github.com/henry-luo/polyworld). Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
 
@@ -23,6 +23,7 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | The address bar always holds the preset and the settings you changed, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 736 presets, with a photo, notes on the species, a facts table and the live 3D model. |
 
 ## Start here
 
@@ -58,6 +59,16 @@ The remaining presets wait for these routes:
 - other climber canopies (10), and mangrove and hanging roots (6)
 
 `data/plant/presets.json` lists every preset in this release and, for the others, the route each one needs.
+
+## The species wiki
+
+`docs/wiki/` holds one static page per preset, plus an index with a search box. Each page shows a photo of the real plant, about 150 words on it under Description, Origin and habitat, Cultivation and Uses, a facts table and the PolyPlant model in a frame (`?embed#slug`, the viewer without its panels). A preset without a text says "No description yet."
+
+- **Text.** `docs/wiki/text/<slug>.md` holds each page's facts as `key: value` lines (`order`, `family`, `native`, `type`, `size`, `leaves`, `flowering`, `fruit`, `hardiness`, `light`, `also`, `photo`), then a `---` line, then the article in light Markdown. `[[slug]]` or `[[slug|words]]` links to another page.
+- **Photos.** `node tools/wiki-photos.mjs` finds a photo on Wikimedia Commons for each species that lacks one and records it, with its author and licence, in `docs/wiki/photos.json`. The pages link to the photos on Commons, and each caption credits its author. To choose a different photo, add `photo: File:Name.jpg` to the species' facts and run the tool again with its slug, for example `node tools/wiki-photos.mjs english-oak`. It pauses between requests to stay within Wikimedia's rate limit, so a full `--refresh` takes several minutes.
+- **Pages.** `node tools/wiki.mjs` writes the pages, the index and `wiki.css` from the texts, the photos and the preset catalogue. `--check` lists presets without a text or photo.
+
+The wiki's text is under the MIT licence with the rest of PolyPlant. Each photo keeps its own licence, given in its caption.
 
 ## Recipes
 
@@ -144,7 +155,8 @@ src/
   viewer/             three.js scene, page logic and generator worker
 data/                 catalogue and rule tables from PolyWorld
 tests/                smoke test
-tools/                local server, sync and coverage tools
+tools/                local server, sync, coverage and wiki tools
+docs/wiki/            species wiki: generated pages, text/ sources and photos.json
 docs/images/          gallery renders
 ```
 
