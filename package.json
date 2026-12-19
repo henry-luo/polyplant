@@ -1,0 +1,16 @@
+{
+  "name": "polyplant",
+  "version": "0.1.0",
+  "description": "Procedural trees, shrubs, grasses, ferns and crops for three.js: view, edit and export Plant2 presets in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/henry-luo/polyplant.git" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/smoke.mjs",
+    "test:all": "node tests/smoke.mjs --all",
+    "presets": "node tools/presets.mjs",
+    "sync": "node tools/sync.mjs status"
+  }
+}
