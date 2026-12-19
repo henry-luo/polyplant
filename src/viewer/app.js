@@ -1,4 +1,4 @@
-// PolyPlant page: pick a Plant2 preset, edit its recipe, view and export it.
+// PolyPlant page: pick a Plant preset, edit its recipe, view and export it.
 import { Stage } from './scene.js';
 import * as plant from '../plant.js';
 
@@ -22,12 +22,12 @@ const find = (key) => byId.get(Number(key)) ?? bySlug.get(String(key).toLowerCas
 const state = { id: byId.has(0) ? 0 : presets[0].id, overrides: {}, fields: null, settings: null, model: null };
 $('#tagline').textContent = `${presets.length} procedural plants · view, edit, export`;
 
-// ---- Recipe fields (plant2/controls.js), grouped for the panel ----
+// ---- Recipe fields (plant/controls.js), grouped for the panel ----
 // Options that need routes this release does not port.
 const HIDDEN = ['barkSource', 'leafSource', 'branchSketch', 'shader', 'growth', 'deadStubs', 'epiphytes', 'rootSite'];
 // Trees and shrubs reach unported routes with these settings and values
 // (each was tried on sample presets of every kind). Bloom stages need
-// Plant2's direct leaf painter, which this release does not port yet.
+// Plant's direct leaf painter, which this release does not port yet.
 const WOODY_HIDDEN = ['bloomStage', 'sex', 'autumn'];
 const WOODY_UNPORTED = {
   habit: ['dead', 'charred', 'lightning', 'storm', 'snow', 'moss', 'pollarded', 'uprooted'],
@@ -236,7 +236,7 @@ $('#import-recipe').addEventListener('change', async (e) => {
   if (!file) return;
   try {
     const req = JSON.parse(await file.text());
-    if ((req.generator ?? 'treegen') !== 'treegen' || (req.version ?? 1) !== 1) throw new Error('expected a Plant2 recipe (version 1, generator "treegen")');
+    if ((req.generator ?? 'treegen') !== 'treegen' || (req.version ?? 1) !== 1) throw new Error('expected a Plant recipe (version 1, generator "treegen")');
     const plantRecipe = req.plant ?? req;
     const entry = find(plantRecipe.id ?? plantRecipe.species ?? '');
     if (!entry) throw new Error('this release does not grow that preset');

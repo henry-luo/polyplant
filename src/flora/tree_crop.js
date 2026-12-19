@@ -3,7 +3,7 @@
 // one mature fruit diameter.
 import * as g from './geometry.js';
 import * as m from '../botany/mesh.js';
-import * as groups from '../plant2/groups.js';
+import * as groups from '../plant/groups.js';
 import { add, sub, mul, max, min, range, argmax } from '../lambda/core.js';
 
 export const tree = (sp) => sp.kind === 'tree' && groups.edible(sp);

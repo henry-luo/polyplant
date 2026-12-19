@@ -1,4 +1,4 @@
-// Generates Plant2 models off the main thread. Meshes travel back as typed
+// Generates Plant models off the main thread. Meshes travel back as typed
 // arrays: positions and normals in metres, linear vertex colours,
 // column-major instance matrices, and each group's raw RGBA maps (row zero
 // first).
@@ -21,7 +21,7 @@ self.onmessage = (event) => {
       const colors = new Float32Array(m.colors.length);
       const srgb = mat.encoding !== 'linear';
       for (let i = 0; i < colors.length; i++) colors[i] = srgb ? linear(m.colors[i]) : m.colors[i];
-      // Plant2 swatches draw from the centre of their maps (plant2/scene.ls).
+      // Plant swatches draw from the centre of their maps (plant/scene.ls).
       const uvs = !m.uvs ? null : mat.uvScale != null ? Float32Array.from(m.uvs, (u) => u * mat.uvScale + mat.uvOffset) : Float32Array.from(m.uvs);
       const indices = Uint32Array.from(m.indices);
       const matrices = new Float32Array(16 * g.matrices.length);

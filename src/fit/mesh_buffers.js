@@ -99,7 +99,7 @@ function frame(dst, side, dir) {
   const r = Math.sqrt(a * a + b * b + c * c + d * d);
   dst.push(a / r, b / r, c / r, d / r);
 }
-// Balanced Plant2 leaf cards. Origins, colour, tilt and the arrangement
+// Balanced Plant leaf cards. Origins, colour, tilt and the arrangement
 // of shoot and flower planes come from leaves.ls. Match the rounding in
 // shade.apply_field before depositing and propagating canopy occlusion.
 export function canopy(input) {

@@ -1,5 +1,5 @@
 // Port of botany/crown.ls. Shared TreeGen crown primitives. A template
-// grows along local +Z. Plant2 chooses the site and dispatches by origin
+// grows along local +Z. Plant chooses the site and dispatches by origin
 // before building the mesh.
 import * as s from './patch.js';
 import * as m from './mesh.js';

@@ -1,10 +1,10 @@
-// PolyPlant's entry point. A Plant2 recipe, {version: 1, generator:
+// PolyPlant's entry point. A Plant recipe, {version: 1, generator:
 // "treegen", plant: {id, ...settings}}, grows one specimen at full detail
 // with its painted bark and leaf maps. Lengths are metres.
-import * as catalog from './plant2/catalog.js';
-import * as recipes from './plant2/recipe.js';
-import * as controls from './plant2/controls.js';
-import * as groups from './plant2/groups.js';
+import * as catalog from './plant/catalog.js';
+import * as recipes from './plant/recipe.js';
+import * as controls from './plant/controls.js';
+import * as groups from './plant/groups.js';
 
 export { recipes, controls, groups };
 // The presets this release grows, in catalogue order.

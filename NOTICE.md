@@ -2,11 +2,11 @@
 
 ## ProcThreeTree (TreeGen Studio)
 
-PolyPlant's Plant2 generator is a JavaScript port of PolyWorld's Lambda
+PolyPlant's Plant generator is a JavaScript port of PolyWorld's Lambda
 Script port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d).
 This covers its generation routes, bark and leaf painters, seeded random
 generator and the brushes, patches, strokes and crowns in `src/botany/`. The
-species catalogue and rule tables in `data/plant2/` are extracted from
+species catalogue and rule tables in `data/plant/` are extracted from
 TreeGen's catalogue and rules. The header comment of each module names the
 source it follows.
 

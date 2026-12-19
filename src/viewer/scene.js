@@ -1,4 +1,4 @@
-// three.js presentation of a Plant2 specimen, following plant2/scene.ls:
+// three.js presentation of a Plant specimen, following plant/scene.ls:
 // one instanced mesh per draw group, with vertex colours and the painted
 // bark and leaf maps that the generator returns. Lengths are metres.
 import * as THREE from 'three';
@@ -85,7 +85,7 @@ export class Stage {
         roughness: own?.normal ? 1.0 : mat.roughness ?? 0.82, wireframe: this.wireframe,
       });
       if (own) {
-        // As plant2/scene.ls: sRGB albedo, linear normal and ORM maps, and
+        // As plant/scene.ls: sRGB albedo, linear normal and ORM maps, and
         // an alpha cutout on the leaf cards.
         if (own.albedo) material.map = own.albedo;
         if (own.normal) material.normalMap = own.normal;

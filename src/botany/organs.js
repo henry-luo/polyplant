@@ -1,15 +1,15 @@
 // Port of botany/organs.ls. Organ meshes stay in their own local frame.
-// Only the poses are expanded. Both Flora and Plant2 use column-major
+// Only the poses are expanded. Both Flora and Plant use column-major
 // matrices and a local +Y growth axis.
 import * as tr from '../lambda/scene/transform.js';
 
-// Only fruit known to develop from a flower goes to Flora. Plant2 owns
+// Only fruit known to develop from a flower goes to Flora. Plant owns
 // storage roots and all other fruit, including records with no origin.
 export const owner = (site) =>
   ['flower', 'cone'].includes(site.role) || (site.role === 'fruit' && site.origin === 'flower')
     ? 'flora'
     : ['storage_root', 'fruit'].includes(site.role)
-      ? 'plant2'
+      ? 'plant'
       : null;
 
 export const group = (kind, mesh, matrices) => ({ kind, mesh, matrices });

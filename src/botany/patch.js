@@ -1,5 +1,5 @@
 // Port of botany/patch.ls: TreeGen plants/surfaces.js and the curved
-// internodes in crop-geometry.js. Plant2 and Flora use the same
+// internodes in crop-geometry.js. Plant and Flora use the same
 // tessellation and growth frame on a crop.
 import * as m from './mesh.js';
 import * as rng from './random.js';

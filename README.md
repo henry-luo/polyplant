@@ -4,7 +4,7 @@ Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your brow
 
 **[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass)
 
-PolyPlant is the public release of **Plant2**, the vegetation generator in [PolyWorld](https://github.com/henry-luo/polyworld). Plant2 is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
+PolyPlant is the public release of **Plant**, the vegetation generator in [PolyWorld](https://github.com/henry-luo/polyworld). Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
 
 | | | | | |
 |:-:|:-:|:-:|:-:|:-:|
@@ -33,9 +33,9 @@ PolyPlant is the public release of **Plant2**, the vegetation generator in [Poly
 
 ## The plant library
 
-Plant2's catalogue has 1,309 presets. This release grows the 736 whose generation routes are ported so far.
+Plant's catalogue has 1,309 presets. This release grows the 736 whose generation routes are ported so far.
 
-| Kind | In PolyPlant | In Plant2 |
+| Kind | In PolyPlant | In Plant |
 |---|---:|---:|
 | Trees | 441 | 707 |
 | Shrubs | 176 | 201 |
@@ -57,7 +57,7 @@ The remaining presets wait for these routes:
 - special bark patterns, such as paper, mottled and rainbow bark (19)
 - other climber canopies (10), and mangrove and hanging roots (6)
 
-`data/plant2/presets.json` lists every preset in this release and, for the others, the route each one needs.
+`data/plant/presets.json` lists every preset in this release and, for the others, the route each one needs.
 
 ## Recipes
 
@@ -118,17 +118,17 @@ npm run test:all    # all 736 presets (several minutes)
 
 ## How PolyPlant follows PolyWorld
 
-Plant2 is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and released from there. PolyWorld's sources are not public yet, so the sync tools below are for maintainers with a PolyWorld checkout.
+Plant is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and released from there. PolyWorld's sources are not public yet, so the sync tools below are for maintainers with a PolyWorld checkout.
 
-- **One module per source.** `src/plant2/wood.js` is `plant2/wood.ls`, with the same functions in the same order. The first comment of each module names its source, so a sync ports only the diffs of the files that changed. `src/botany/` holds the shared botany modules, `src/flora/` the Flora organs that Plant2 uses for flowers and fruit, `src/fit/` the organ fitter, and `src/lambda/` the small part of Lambda's runtime that the ports rely on.
+- **One module per source.** `src/plant/wood.js` is `plant/wood.ls`, with the same functions in the same order. The first comment of each module names its source, so a sync ports only the diffs of the files that changed. `src/botany/` holds the shared botany modules, `src/flora/` the Flora organs that Plant uses for flowers and fruit, `src/fit/` the organ fitter, and `src/lambda/` the small part of Lambda's runtime that the ports rely on.
 - **Tracking.** `sync.json` records the source commit and a hash of every source and data file as last ported. `node tools/sync.mjs status --source <checkout>` lists the sources that have changed since. `node tools/sync.mjs data` copies and derives the JSON tables, and `node tools/sync.mjs mark` records a finished sync.
-- **Coverage.** `node tools/presets.mjs --source <checkout>` grows every Plant2 preset with the current port and rewrites `data/plant2/presets.json`. Run `node tools/sync.mjs data` afterwards to refresh the catalogue rows in `data/plant2/species.json`.
-- **Parity.** These Plant2 modules were first ported for PolyFlora, where the generated meshes of its 26 Plant2-hosted plants match PolyWorld to within 3e-10. This first release has not yet been compared with PolyWorld preset by preset.
+- **Coverage.** `node tools/presets.mjs --source <checkout>` grows every Plant preset with the current port and rewrites `data/plant/presets.json`. Run `node tools/sync.mjs data` afterwards to refresh the catalogue rows in `data/plant/species.json`.
+- **Parity.** These Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. This first release has not yet been compared with PolyWorld preset by preset.
 
 ### Known differences
 
 - JavaScript's `Math.sin`, `Math.cos` and `Math.pow` can differ from the C library in the last bit, so a few leaves can sit at slightly different angles than in PolyWorld.
-- This release builds the full-detail level only. Plant2's reduced distance meshes, card atlases, impostors, foliage mip chains, wind animation, shader graphs, forests and ground tiles are not included. The viewer draws bark and leaves with three.js's standard material rather than Plant2's own shaders.
+- This release builds the full-detail level only. Plant's reduced distance meshes, card atlases, impostors, foliage mip chains, wind animation, shader graphs, forests and ground tiles are not included. The viewer draws bark and leaves with three.js's standard material rather than Plant's own shaders.
 
 ## Project structure
 
@@ -136,9 +136,9 @@ Plant2 is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised an
 index.html            viewer page (importmap for three.js)
 src/
   plant.js            recipe → specimen, and the preset catalogue
-  plant2/             Plant2 generator, one module per plant2/*.ls
+  plant/             Plant generator, one module per plant/*.ls
   botany/             shared organ, patch and brush geometry (botany/*.ls)
-  flora/              Flora organs that Plant2 mounts (home_flora/*.ls)
+  flora/              Flora organs that Plant mounts (home_flora/*.ls)
   fit/                organ fitter (port of the native mesh_fit helper)
   lambda/             Lambda runtime helpers used by the ports
   viewer/             three.js scene, page logic and generator worker
@@ -150,7 +150,7 @@ docs/images/          gallery renders
 
 ## Credits
 
-Plant2 is a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d) (ProcThreeTree) by SamG-Coder and contributors, including its generation routes, its species catalogue and its rule tables. [NOTICE.md](NOTICE.md) has its MIT licence. The viewer uses [three.js](https://threejs.org).
+Plant is a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d) (ProcThreeTree) by SamG-Coder and contributors, including its generation routes, its species catalogue and its rule tables. [NOTICE.md](NOTICE.md) has its MIT licence. The viewer uses [three.js](https://threejs.org).
 
 ## Licence
 

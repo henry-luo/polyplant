@@ -1,5 +1,5 @@
 // Port of botany/reproduction.ls. A profile describes a fertile specimen.
-// Lengths on Flora heads are relative to a 100-unit corolla. Plant2 uses the
+// Lengths on Flora heads are relative to a 100-unit corolla. Plant uses the
 // last column (diameter in metres). Keep identities explicit. A common name
 // containing "apple" or "berry" is not a reliable indication of either fruit
 // anatomy or sexual system.
