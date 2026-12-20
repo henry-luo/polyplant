@@ -76,6 +76,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Ficus sycomorus"
  },
+ "alder-buckthorn": {
+  "file": "File:Frangula-alnus-fruits.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Frangula-alnus-fruits.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Frangula-alnus-fruits.JPG/500px-Frangula-alnus-fruits.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Frangula alnus"
+ },
  "almond-leaved-pear": {
   "file": "File:Pyrus amygdaliformis (flowers).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Pyrus_amygdaliformis_(flowers).jpg",
@@ -97,6 +108,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Almond"
+ },
+ "alpine-currant": {
+  "file": "File:Ribes alpinum - berries (aka).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ribes_alpinum_-_berries_(aka).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ribes_alpinum_-_berries_%28aka%29.jpg/500px-Ribes_alpinum_-_berries_%28aka%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 487,
+  "artist": "André Karwath aka Aka",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "Ribes alpinum"
  },
  "alpine-rose": {
   "file": "File:Alpenrose (Rhododendron ferrugineum) (9135007571).jpg",
@@ -175,6 +197,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Fagus grandifolia"
  },
+ "american-cranberrybush": {
+  "file": "File:Highbush Cranberry.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Highbush_Cranberry.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Highbush_Cranberry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 376,
+  "artist": "Edward Tremel ( Edward Tremel )",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Viburnum trilobum"
+ },
+ "american-elderberry": {
+  "file": "File:Sambucus nigra subsp canadensis - Indiana.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_subsp_canadensis_-_Indiana.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sambucus_nigra_subsp_canadensis_-_Indiana.jpg/500px-Sambucus_nigra_subsp_canadensis_-_Indiana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 694,
+  "artist": null,
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Sambucus canadensis"
+ },
  "american-elm": {
   "file": "File:American Elm Tree, Old South Street, Northampton, MA - October 2019.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:American_Elm_Tree,_Old_South_Street,_Northampton,_MA_-_October_2019.jpg",
@@ -185,6 +229,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Ulmus americana"
+ },
+ "american-hazelnut": {
+  "file": "File:Corylus americana1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Corylus_americana1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Corylus_americana1.jpg/500px-Corylus_americana1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 373,
+  "artist": null,
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Corylus americana"
  },
  "american-holly": {
   "file": "File:Ilex opaca USDA.jpg",
@@ -262,6 +317,17 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Liriodendron tulipifera"
+ },
+ "american-witch-hazel": {
+  "file": "File:Hamamelis virginiana FlowersLeaves BotGardBln0906.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG/500px-Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Hamamelis virginiana"
  },
  "amur-silvergrass": {
   "file": "File:Miscanthus sacchariflorus.jpg",
@@ -373,6 +439,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
   "source": "Juglans neotropica"
  },
+ "andersons-wolfberry": {
+  "file": "File:Lycium andersonii 6.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lycium_andersonii_6.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Lycium_andersonii_6.jpg/500px-Lycium_andersonii_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 507,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Lycium andersonii"
+ },
  "andesanthus-lepidotus": {
   "file": "File:Sietecueros (Tibouchina lepidota) - Flickr - Alejandro Bayer.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sietecueros_(Tibouchina_lepidota)_-_Flickr_-_Alejandro_Bayer.jpg",
@@ -405,6 +482,17 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Annona crassiflora"
+ },
+ "annual-meadow-grass": {
+  "file": "File:Poa annua.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Poa_annua.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Poa_annua.jpeg/500px-Poa_annua.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Kristian Peters -- Fabelfroh 10:06, 7 May 2007 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Poa annua"
  },
  "ant-tree": {
   "file": "File:Flickr - João de Deus Medeiros - Triplaris americana.jpg",
@@ -516,6 +604,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Vauquelinia californica"
  },
+ "arizona-spikemoss": {
+  "file": "File:Selaginella arizonica - Rupert Clayton - 751210389.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Selaginella_arizonica_-_Rupert_Clayton_-_751210389.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Selaginella_arizonica_-_Rupert_Clayton_-_751210389.jpeg/500px-Selaginella_arizonica_-_Rupert_Clayton_-_751210389.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Rupert Clayton",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Selaginella arizonica"
+ },
  "arjun-tree": {
   "file": "File:Fruit I IMG 9577.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Fruit_I_IMG_9577.jpg",
@@ -549,6 +648,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Dryopteris erythrosora"
  },
+ "autumn-olive": {
+  "file": "File:Elaeagnus umbellata1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elaeagnus_umbellata1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Elaeagnus_umbellata1.jpg/500px-Elaeagnus_umbellata1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Elaeagnus umbellata"
+ },
  "avocado-tree": {
   "file": "File:Persea americana fruit 2.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Persea_americana_fruit_2.JPG",
@@ -581,6 +691,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Paspalum notatum"
+ },
+ "baldhip-rose": {
+  "file": "File:Rosa gymnocarpa 4957.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosa_gymnocarpa_4957.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rosa_gymnocarpa_4957.JPG/500px-Rosa_gymnocarpa_4957.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Rosa gymnocarpa"
  },
  "balsa": {
   "file": "File:Balso (Ochroma pyramidale) (14723405443).jpg",
@@ -637,6 +758,17 @@
   "licenseUrl": null,
   "source": "Dipteryx alata"
  },
+ "basket-willow": {
+  "file": "File:Salix-viminalis.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix-viminalis.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Salix-viminalis.JPG/500px-Salix-viminalis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Salix viminalis"
+ },
  "basketgrass": {
   "file": "File:Starr 050415-0054 Oplismenus hirtellus.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Starr_050415-0054_Oplismenus_hirtellus.jpg",
@@ -691,6 +823,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Spinifex sericeus"
+ },
+ "beaked-hazelnut": {
+  "file": "File:Corylus cornuta subsp. californica Nisene Marks CA 5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Corylus_cornuta_subsp._californica_Nisene_Marks_CA_5.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Corylus_cornuta_subsp._californica_Nisene_Marks_CA_5.jpg/500px-Corylus_cornuta_subsp._californica_Nisene_Marks_CA_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Awinch1001",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Corylus cornuta"
  },
  "bearberry": {
   "file": "File:Arctostaphylos uva-ursi 25924.JPG",
@@ -768,6 +911,28 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "Andropogon gerardi"
+ },
+ "big-galleta": {
+  "file": "File:Hilaria rigida.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hilaria_rigida.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Hilaria_rigida.jpg/500px-Hilaria_rigida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Matt Lavin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Hilaria rigida"
+ },
+ "big-huckleberry": {
+  "file": "File:Mountain Huckleberry (14891540149).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mountain_Huckleberry_(14891540149).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Mountain_Huckleberry_%2814891540149%29.jpg/500px-Mountain_Huckleberry_%2814891540149%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 500,
+  "artist": "Katja Schulz from Washington, D. C., USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Vaccinium membranaceum"
  },
  "big-sagebrush": {
   "file": "File:Sagebrushsjc.jpg",
@@ -857,6 +1022,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Prunus padus"
  },
+ "bitter-cherry": {
+  "file": "File:Prunus emarginata 15419.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Prunus_emarginata_15419.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Prunus_emarginata_15419.JPG/500px-Prunus_emarginata_15419.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Prunus emarginata"
+ },
  "bitternut-hickory": {
   "file": "File:Carya cordiformis.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Carya_cordiformis.jpg",
@@ -889,6 +1065,72 @@
   "license": "CC BY 3.0 us",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
   "source": "Fraxinus nigra"
+ },
+ "black-broom": {
+  "file": "File:Cytisus nigricans sl5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cytisus_nigricans_sl5.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Cytisus_nigricans_sl5.jpg/500px-Cytisus_nigricans_sl5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Stefan.lefnaer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Cytisus nigricans"
+ },
+ "black-cherry": {
+  "file": "File:Amerikaanse vogelkers Prunus serotina closeup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg/500px-Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 614,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Prunus serotina"
+ },
+ "black-chokeberry": {
+  "file": "File:Aronia melanocarpa cv Rubina P1020524.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Aronia_melanocarpa_cv_Rubina_P1020524.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Aronia_melanocarpa_cv_Rubina_P1020524.JPG/500px-Aronia_melanocarpa_cv_Rubina_P1020524.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "manfred.sause@volloeko.de",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Aronia melanocarpa"
+ },
+ "black-cottonwood": {
+  "file": "File:Populus trichocarpa 05897.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Populus_trichocarpa_05897.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Populus_trichocarpa_05897.JPG/500px-Populus_trichocarpa_05897.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": null,
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Populus trichocarpa"
+ },
+ "black-elder": {
+  "file": "File:Sambucus nigra 004.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/500px-Sambucus_nigra_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Willow",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Sambucus nigra"
+ },
+ "black-hawthorn": {
+  "file": "File:Crataegus douglasii.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crataegus_douglasii.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Crataegus_douglasii.jpg/500px-Crataegus_douglasii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 750,
+  "artist": "The original uploader was G716 at English Wikipedia .",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Crataegus douglasii"
  },
  "black-locust": {
   "file": "File:Robina9146.JPG",
@@ -1088,6 +1330,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Parkinsonia florida"
  },
+ "blue-wildrye": {
+  "file": "File:Elymus glaucus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elymus_glaucus.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Elymus_glaucus.jpg/500px-Elymus_glaucus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Matt Lavin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Elymus glaucus"
+ },
+ "bluebunch-wheatgrass": {
+  "file": "File:Pseudoroegneria spicata 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pseudoroegneria_spicata_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pseudoroegneria_spicata_01.jpg/500px-Pseudoroegneria_spicata_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "T9500",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Pseudoroegneria spicata"
+ },
  "blushing-bride": {
   "file": "File:Serruria florida.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Serruria_florida.jpg",
@@ -1120,6 +1384,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Andromeda polifolia"
+ },
+ "bohemian-sedge": {
+  "file": "File:Carex bohemica HabitusInflorescence BotGardBln0806.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carex_bohemica_HabitusInflorescence_BotGardBln0806.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Carex_bohemica_HabitusInflorescence_BotGardBln0806.jpg/500px-Carex_bohemica_HabitusInflorescence_BotGardBln0806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 708,
+  "artist": "BotBln",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Carex bohemica"
  },
  "boston-fern": {
   "file": "File:Nephrolepis exaltata indoor0705c.jpg",
@@ -1286,6 +1561,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Breadfruit"
  },
+ "bridewort": {
+  "file": "File:Spiraea salicifolia - Rosaceae - National Botanic Garden of Belgium 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spiraea_salicifolia_-_Rosaceae_-_National_Botanic_Garden_of_Belgium_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Spiraea_salicifolia_-_Rosaceae_-_National_Botanic_Garden_of_Belgium_01.jpg/500px-Spiraea_salicifolia_-_Rosaceae_-_National_Botanic_Garden_of_Belgium_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 636,
+  "artist": "M0tty",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Spiraea salicifolia"
+ },
  "bristle-leaved-redtop": {
   "file": "File:Melinis nerviglumis, Louwsburg.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Melinis_nerviglumis,_Louwsburg.jpg",
@@ -1341,6 +1627,39 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Quercus macrocarpa"
  },
+ "burnet-rose": {
+  "file": "File:Rosa pimpinellifolia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosa_pimpinellifolia.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Rosa_pimpinellifolia.jpg/500px-Rosa_pimpinellifolia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 378,
+  "artist": "Velela",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "Rosa pimpinellifolia"
+ },
+ "bush-muhly": {
+  "file": "File:Muhlenbergia porteri - Flickr - aspidoscelis (3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Muhlenbergia_porteri_-_Flickr_-_aspidoscelis_(3).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Muhlenbergia_porteri_-_Flickr_-_aspidoscelis_%283%29.jpg/500px-Muhlenbergia_porteri_-_Flickr_-_aspidoscelis_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Patrick Alexander from Las Cruces, NM",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Muhlenbergia porteri"
+ },
+ "bush-penstemon": {
+  "file": "File:Penstemon fruticosus 15248.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Penstemon_fruticosus_15248.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Penstemon_fruticosus_15248.JPG/500px-Penstemon_fruticosus_15248.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Penstemon fruticosus"
+ },
  "buttercup-tree": {
   "file": "File:Cochlospermum vitifolium, flower of the Buttercup Tree (9928122975).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cochlospermum_vitifolium,_flower_of_the_Buttercup_Tree_(9928122975).jpg",
@@ -1395,6 +1714,17 @@
   "license": "CC BY 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Brassica oleracea"
+ },
+ "california-bay-laurel": {
+  "file": "File:Mature Umbellularia californica Huckleberry Preserve 19.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mature_Umbellularia_californica_Huckleberry_Preserve_19.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Mature_Umbellularia_californica_Huckleberry_Preserve_19.jpg/500px-Mature_Umbellularia_californica_Huckleberry_Preserve_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 764,
+  "artist": "Awinch1001",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Umbellularia"
  },
  "california-black-oak": {
   "file": "File:Quercus kelloggii tree in situ Briones Preserve 11.jpg",
@@ -1594,6 +1924,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Carob"
  },
+ "carolina-allspice": {
+  "file": "File:(MHNT) Calycanthus floridus - Les Martels, Giroussens Tarn.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Calycanthus_floridus_-_Les_Martels,_Giroussens_Tarn.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%28MHNT%29_Calycanthus_floridus_-_Les_Martels%2C_Giroussens_Tarn.jpg/500px-%28MHNT%29_Calycanthus_floridus_-_Les_Martels%2C_Giroussens_Tarn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 326,
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Calycanthus floridus"
+ },
  "carrot": {
   "file": "File:Daucus carota Aberystwyth 2024 Far.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Daucus_carota_Aberystwyth_2024_Far.jpg",
@@ -1605,6 +1946,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Daucus carota"
  },
+ "cascade-blueberry": {
+  "file": "File:Vaccinium deliciosum Full Plant.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vaccinium_deliciosum_Full_Plant.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Vaccinium_deliciosum_Full_Plant.jpg/500px-Vaccinium_deliciosum_Full_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 669,
+  "artist": "Chaleb96",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Vaccinium deliciosum"
+ },
+ "cascara": {
+  "file": "File:Frangula purshiana.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frangula_purshiana.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Frangula_purshiana.jpg/500px-Frangula_purshiana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 281,
+  "artist": "Thayne Tuason",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
  "cashew": {
   "file": "File:Cashew apples.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cashew_apples.jpg",
@@ -1615,6 +1978,28 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Cashew"
+ },
+ "catalina-ironwood": {
+  "file": "File:Lyonothamnusfloribundusasp.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lyonothamnusfloribundusasp.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lyonothamnusfloribundusasp.jpg/500px-Lyonothamnusfloribundusasp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 368,
+  "artist": "Stickpen",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Lyonothamnus"
+ },
+ "catclaw-acacia": {
+  "file": "File:Acacia greggii thorns.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Acacia_greggii_thorns.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Acacia_greggii_thorns.jpg/500px-Acacia_greggii_thorns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 398,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Senegalia greggii"
  },
  "cavanillesia-platanifolia": {
   "file": "File:Cavanillesia platanifolia fruit flamingo gardens — Barry Stock 005.jpg",
@@ -1672,15 +2057,15 @@
   "source": "chosen by hand"
  },
  "cenostigma-pyramidale": {
-  "file": "File:Sibipiruna (do tupi *sebypyruna).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Sibipiruna_(do_tupi_*sebypyruna).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Sibipiruna_%28do_tupi_%2Asebypyruna%29.jpg/500px-Sibipiruna_%28do_tupi_%2Asebypyruna%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "file": "File:Espécie conhecida popularmente por Pau-de-Rato, em período de floração. Teresina-PI, 2017.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Esp%C3%A9cie_conhecida_popularmente_por_Pau-de-Rato,_em_per%C3%ADodo_de_flora%C3%A7%C3%A3o._Teresina-PI,_2017.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Esp%C3%A9cie_conhecida_popularmente_por_Pau-de-Rato%2C_em_per%C3%ADodo_de_flora%C3%A7%C3%A3o._Teresina-PI%2C_2017.jpg/500px-Esp%C3%A9cie_conhecida_popularmente_por_Pau-de-Rato%2C_em_per%C3%ADodo_de_flora%C3%A7%C3%A3o._Teresina-PI%2C_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "width": 500,
-  "height": 667,
-  "artist": "Gabriel Collares",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "source": "Cenostigma"
+  "height": 300,
+  "artist": "Izamoi Nam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
  },
  "cerrado-powder-puff": {
   "file": "File:Calliandra dysantha.jpg",
@@ -1869,17 +2254,6 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "Ulmus parvifolia"
  },
- "chinese-feather-grass": {
-  "file": "File:Stipa capensis.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File:Stipa_capensis.JPG",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Stipa_capensis.JPG/500px-Stipa_capensis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "width": 500,
-  "height": 333,
-  "artist": "Juanmadro",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "Stipa"
- },
  "chinese-fringetree": {
   "file": "File:Chionanthus retusus3.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Chionanthus_retusus3.jpg",
@@ -2012,6 +2386,39 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Quercus muehlenbergii"
  },
+ "chokecherry": {
+  "file": "File:Prunus virginiana flowers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prunus_virginiana_flowers.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Prunus_virginiana_flowers.jpg/500px-Prunus_virginiana_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 578,
+  "artist": "Nadiatalent",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Prunus virginiana"
+ },
+ "christmas-fern": {
+  "file": "File:Christmas fern.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Christmas_fern.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Christmas_fern.jpg/500px-Christmas_fern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Wasp32",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Polystichum acrostichoides"
+ },
+ "chuparosa": {
+  "file": "File:Justicia californica 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Justicia_californica_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Justicia_californica_3.jpg/500px-Justicia_californica_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 416,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Justicia californica"
+ },
  "chuquiraga-jussieui": {
   "file": "File:Chuquiraga jussieui 2.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Chuquiraga_jussieui_2.jpg",
@@ -2022,6 +2429,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Chuquiraga jussieui"
+ },
+ "cinnamon-fern": {
+  "file": "File:Osmundastrum cinnamomeum May2015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Osmundastrum_cinnamomeum_May2015.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Osmundastrum_cinnamomeum_May2015.jpg/500px-Osmundastrum_cinnamomeum_May2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 666,
+  "artist": "Antepenultimate",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Osmundastrum cinnamomeum"
  },
  "climbing-fuchsia": {
   "file": "File:Fuchsia regia - blossom (aka).jpg",
@@ -2111,6 +2529,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "chosen by hand"
  },
+ "cocks-foot": {
+  "file": "File:DactylisGlomerataIreland.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:DactylisGlomerataIreland.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/DactylisGlomerataIreland.JPG/500px-DactylisGlomerataIreland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Notafly2",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Dactylis glomerata"
+ },
  "cockspur-coral-tree": {
   "file": "File:Corticeira, árvore símbolo de Bagé - 54941858663 04.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Corticeira,_%C3%A1rvore_s%C3%ADmbolo_de_Bag%C3%A9_-_54941858663_04.jpg",
@@ -2188,6 +2617,39 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "chosen by hand"
  },
+ "common-alpine-rose": {
+  "file": "File:Rosa pendulina PID1949-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosa_pendulina_PID1949-1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rosa_pendulina_PID1949-1.jpg/500px-Rosa_pendulina_PID1949-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Boris Gaberšček",
+  "license": "CC BY 2.5 si",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/si/deed.en",
+  "source": "Rosa pendulina"
+ },
+ "common-barberry": {
+  "file": "File:Berberis-vulgaris-1020840.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Berberis-vulgaris-1020840.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Berberis-vulgaris-1020840.JPG/500px-Berberis-vulgaris-1020840.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "myself",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "chosen by hand"
+ },
+ "common-bent": {
+  "file": "File:Agrostis capillaris.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Agrostis_capillaris.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Agrostis_capillaris.jpeg/500px-Agrostis_capillaris.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Kristian Peters -- Fabelfroh 08:23, 21 September 2006 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Agrostis capillaris"
+ },
  "common-box": {
   "file": "File:Buxus sempervirens.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Buxus_sempervirens.jpg",
@@ -2208,6 +2670,39 @@
   "artist": "Forest & Kim Starr",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "chosen by hand"
+ },
+ "common-broom": {
+  "file": "File:Cytisus scoparius by Danny S. - 001.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cytisus_scoparius_by_Danny_S._-_001.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Cytisus_scoparius_by_Danny_S._-_001.JPG/500px-Cytisus_scoparius_by_Danny_S._-_001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Danny S.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Cytisus scoparius"
+ },
+ "common-cotoneaster": {
+  "file": "File:Cotoneaster integerrimus 20140905 172637 9139.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cotoneaster_integerrimus_20140905_172637_9139.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Cotoneaster_integerrimus_20140905_172637_9139.JPG/500px-Cotoneaster_integerrimus_20140905_172637_9139.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 331,
+  "artist": "Gilles San Martin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "chosen by hand"
+ },
+ "common-dogwood": {
+  "file": "File:Cornus sanguinea - flowers and leaves 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornus_sanguinea_-_flowers_and_leaves_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Cornus_sanguinea_-_flowers_and_leaves_01.jpg/500px-Cornus_sanguinea_-_flowers_and_leaves_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 355,
+  "artist": "Bartosz Cuber",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "chosen by hand"
  },
  "common-finger-grass": {
@@ -2353,6 +2848,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Poa labillardierei"
  },
+ "compact-rush": {
+  "file": "File:Juncus.conglomeratus.2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Juncus.conglomeratus.2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Juncus.conglomeratus.2.jpg/500px-Juncus.conglomeratus.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 332,
+  "artist": "James K. Lindsey",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Juncus"
+ },
  "cork-oak": {
   "file": "File:Cork oak (28864190188).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cork_oak_(28864190188).jpg",
@@ -2363,6 +2869,17 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "Quercus suber"
+ },
+ "cornelian-cherry": {
+  "file": "File:CornusMas Fruits 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CornusMas_Fruits_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/CornusMas_Fruits_01.jpg/500px-CornusMas_Fruits_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "B.navez",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Cornus mas"
  },
  "coyote-brush": {
   "file": "File:Baccharis pilularis kz04.jpg",
@@ -2396,6 +2913,28 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Salix euxina"
+ },
+ "creeping-bent": {
+  "file": "File:Agrostis Wuchs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Agrostis_Wuchs.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Agrostis_Wuchs.jpg/500px-Agrostis_Wuchs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 472,
+  "artist": "Alfred",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Agrostis stolonifera"
+ },
+ "creeping-willow": {
+  "file": "File:Salix-repens-flowering.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix-repens-flowering.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Salix-repens-flowering.JPG/500px-Salix-repens-flowering.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Salix repens"
  },
  "creosote-bush": {
   "file": "File:Larrea tridentata Furnace Creek.jpg",
@@ -2496,6 +3035,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Paspalum dilatatum"
  },
+ "danube-whitebeam": {
+  "file": "File:Sorbus danubialis 050815b.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sorbus_danubialis_050815b.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Sorbus_danubialis_050815b.JPG/500px-Sorbus_danubialis_050815b.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Bernd Haynold",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
  "darwins-barberry": {
   "file": "File:Berberis darwinii UC Berkeley Botanic Garden 05.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Berberis_darwinii_UC_Berkeley_Botanic_Garden_05.jpg",
@@ -2551,6 +3101,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Adiantum raddianum"
  },
+ "desert-hackberry": {
+  "file": "File:Celtis ehrenbergiana arbol.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Celtis_ehrenbergiana_arbol.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Celtis_ehrenbergiana_arbol.jpg/500px-Celtis_ehrenbergiana_arbol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Arianza1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Celtis ehrenbergiana"
+ },
  "desert-ironwood": {
   "file": "File:Olneya tesota- leaves.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Olneya_tesota-_leaves.jpg",
@@ -2561,6 +3122,61 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Olneya"
+ },
+ "desert-lavender": {
+  "file": "File:Hyptis emoryi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyptis_emoryi.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Hyptis_emoryi.jpg/500px-Hyptis_emoryi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 543,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Condea emoryi"
+ },
+ "desert-mistletoe": {
+  "file": "File:Phoradendron californicum berries 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Phoradendron_californicum_berries_2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Phoradendron_californicum_berries_2.jpg/500px-Phoradendron_californicum_berries_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Phoradendron californicum"
+ },
+ "desert-willow": {
+  "file": "File:Chilopsis linearis flower 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilopsis_linearis_flower_2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Chilopsis_linearis_flower_2.jpg/500px-Chilopsis_linearis_flower_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 408,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Chilopsis"
+ },
+ "desert-zinnia": {
+  "file": "File:Zinnia acerosa flowers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zinnia_acerosa_flowers.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Zinnia_acerosa_flowers.jpg/500px-Zinnia_acerosa_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 488,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Zinnia acerosa"
+ },
+ "devils-club": {
+  "file": "File:Oplopanax horridus (Devils Club) 9x6 499.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oplopanax_horridus_(Devils_Club)_9x6_499.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Oplopanax_horridus_%28Devils_Club%29_9x6_499.jpg/500px-Oplopanax_horridus_%28Devils_Club%29_9x6_499.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 334,
+  "artist": "Gillfoto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Devil's club"
  },
  "dhaman-grass": {
   "file": "File:Cenchrus ciliaris.jpg",
@@ -2639,6 +3255,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Dracaena reflexa"
  },
+ "dull-oregon-grape": {
+  "file": "File:Mahonia nervosa - Oregon grape.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahonia_nervosa_-_Oregon_grape.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Mahonia_nervosa_-_Oregon_grape.jpg/500px-Mahonia_nervosa_-_Oregon_grape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 332,
+  "artist": "brewbooks from near Seattle, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Berberis nervosa"
+ },
  "durian": {
   "file": "File:Durio Zibethinus Van Nooten.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Durio_Zibethinus_Van_Nooten.jpg",
@@ -2693,6 +3320,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Rhododendron tomentosum"
+ },
+ "dyers-greenweed": {
+  "file": "File:Genista tinctoria 2 RF.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Genista_tinctoria_2_RF.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Genista_tinctoria_2_RF.jpg/500px-Genista_tinctoria_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 690,
+  "artist": "Robert Flogaus-Faust",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Genista tinctoria"
  },
  "eastern-cottonwood": {
   "file": "File:Peuplier deltoïde feuillage.jpg",
@@ -2848,6 +3486,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Malus sylvestris"
  },
+ "european-dewberry": {
+  "file": "File:Põldmuraka õis Rubus caesius.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P%C3%B5ldmuraka_%C3%B5is_Rubus_caesius.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/P%C3%B5ldmuraka_%C3%B5is_Rubus_caesius.jpg/500px-P%C3%B5ldmuraka_%C3%B5is_Rubus_caesius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Rubus caesius"
+ },
+ "european-feather-grass": {
+  "file": "File:Devínska Kobyla forest-steppe in Slovakia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dev%C3%ADnska_Kobyla_forest-steppe_in_Slovakia.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Dev%C3%ADnska_Kobyla_forest-steppe_in_Slovakia.jpg/500px-Dev%C3%ADnska_Kobyla_forest-steppe_in_Slovakia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 331,
+  "artist": "Stanislav Doronenko",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "Stipa pennata"
+ },
  "european-hop-hornbeam": {
   "file": "File:Ostrya carpinifolia 3.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Ostrya_carpinifolia_3.jpg",
@@ -2903,6 +3563,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Ulmus laevis"
  },
+ "evergreen-huckleberry": {
+  "file": "File:Vaccinium ovatum Huckleberry Preserve 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vaccinium_ovatum_Huckleberry_Preserve_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Vaccinium_ovatum_Huckleberry_Preserve_01.jpg/500px-Vaccinium_ovatum_Huckleberry_Preserve_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Awinch1001",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Vaccinium ovatum"
+ },
  "fairy-duster": {
   "file": "File:Pink Fairy-duster - Flickr - treegrow (2).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Pink_Fairy-duster_-_Flickr_-_treegrow_(2).jpg",
@@ -2913,6 +3584,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Calliandra eriophylla"
+ },
+ "fairy-swords": {
+  "file": "File:Myriopteris lindheimeri - Turner Brockman - 607018476.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Myriopteris_lindheimeri_-_Turner_Brockman_-_607018476.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Myriopteris_lindheimeri_-_Turner_Brockman_-_607018476.jpeg/500px-Myriopteris_lindheimeri_-_Turner_Brockman_-_607018476.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Turner Brockman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Myriopteris lindheimeri"
  },
  "false-brome": {
   "file": "File:Brachypodium sylvaticum hivern.jpg",
@@ -3024,6 +3706,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Vachellia tortilis"
  },
+ "floating-sweet-grass": {
+  "file": "File:Glyceria.fluitans.2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glyceria.fluitans.2.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/85/Glyceria.fluitans.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 754,
+  "artist": "James K. Lindsey",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Glyceria fluitans"
+ },
  "florida-maple": {
   "file": "File:3RivStPkFLMaple2008.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:3RivStPkFLMaple2008.JPG",
@@ -3034,6 +3727,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Acer floridanum"
+ },
+ "florida-strangler-fig": {
+  "file": "File:Ficus aurea03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ficus_aurea03.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ficus_aurea03.jpg/500px-Ficus_aurea03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Forest Starr and Kim Starr",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ficus aurea"
  },
  "flowering-dogwood": {
   "file": "File:Cornus florida Arkansas.jpg",
@@ -3046,6 +3750,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Cornus florida"
  },
+ "fly-honeysuckle": {
+  "file": "File:Lonicera xylosteum flowers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lonicera_xylosteum_flowers.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Lonicera_xylosteum_flowers.jpg/500px-Lonicera_xylosteum_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 384,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Lonicera xylosteum"
+ },
  "fony-baobab": {
   "file": "File:Reniala (Parc de)-03 (Madagascar).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Reniala_(Parc_de)-03_(Madagascar).jpg",
@@ -3056,6 +3771,28 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "chosen by hand"
+ },
+ "foothill-palo-verde": {
+  "file": "File:Parkinsonia microphylla form.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Parkinsonia_microphylla_form.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Parkinsonia_microphylla_form.jpg/500px-Parkinsonia_microphylla_form.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 445,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Parkinsonia microphylla"
+ },
+ "forest-reedgrass": {
+  "file": "File:Calamagrostis.arundinacea.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Calamagrostis.arundinacea.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/24/Calamagrostis.arundinacea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 754,
+  "artist": "James K. Lindsey",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Calamagrostis arundinacea"
  },
  "fountain-grass": {
   "file": "File:3911 - Pennisetum alopecuroides (Japanisches Federborstengras).JPG",
@@ -3068,6 +3805,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "chosen by hand"
  },
+ "fragrant-sumac": {
+  "file": "File:Rhus aromatica foliage catkins.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhus_aromatica_foliage_catkins.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Rhus_aromatica_foliage_catkins.jpg/500px-Rhus_aromatica_foliage_catkins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 501,
+  "artist": "Bruce Marlin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Rhus aromatica"
+ },
  "fremont-cottonwood": {
   "file": "File:Cottonwood at Zion Lodge.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cottonwood_at_Zion_Lodge.jpg",
@@ -3078,6 +3826,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Populus fremontii"
+ },
+ "french-rose": {
+  "file": "File:Wild Rosa gallica Romania.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_Rosa_gallica_Romania.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wild_Rosa_gallica_Romania.jpg/500px-Wild_Rosa_gallica_Romania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 458,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Rosa gallica"
  },
  "frost-grass": {
   "file": "File:Spodiopogon sibiricus kz01.jpg",
@@ -3100,6 +3859,17 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "Festuca gracillima"
+ },
+ "fuji-cherry": {
+  "file": "File:Prunus incisa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prunus_incisa.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Prunus_incisa.jpg/500px-Prunus_incisa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 428,
+  "artist": "Bruce Marlin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Prunus incisa"
  },
  "fullmoon-maple": {
   "file": "File:Acer japonicum aconitifolium fall color.JPG",
@@ -3167,6 +3937,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Genipa americana"
  },
+ "german-broom": {
+  "file": "File:Genista germanica sl1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Genista_germanica_sl1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Genista_germanica_sl1.jpg/500px-Genista_germanica_sl1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Stefan.lefnaer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
  "ghaf-tree": {
   "file": "File:Prosopis cineraria - Khejri.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Prosopis_cineraria_-_Khejri.jpg",
@@ -3177,6 +3958,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Prosopis cineraria"
+ },
+ "giant-chain-fern": {
+  "file": "File:Woodwardiafimbriata.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodwardiafimbriata.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Woodwardiafimbriata.jpg/500px-Woodwardiafimbriata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 434,
+  "artist": "Anthony Valois and the National Park Service",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Woodwardia fimbriata"
  },
  "giant-feather-grass": {
   "file": "File:Stipa gigantea 3.JPG",
@@ -3200,6 +3992,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Ficus lutea"
  },
+ "glabrous-sarcandra": {
+  "file": "File:Sarcandra glabra1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcandra_glabra1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Sarcandra_glabra1.jpg/500px-Sarcandra_glabra1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 673,
+  "artist": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Sarcandra glabra"
+ },
  "glossy-abelia": {
   "file": "File:Abelia flowers.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Abelia_flowers.jpg",
@@ -3221,6 +4024,28 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Salix caprea"
+ },
+ "goji": {
+  "file": "File:Lycium barbarum - Wolfberries China 7-05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lycium_barbarum_-_Wolfberries_China_7-05.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lycium_barbarum_-_Wolfberries_China_7-05.jpg/500px-Lycium_barbarum_-_Wolfberries_China_7-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Paul Gross ( paul144 ) and Richard Zhang",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Lycium barbarum"
+ },
+ "goldback-fern": {
+  "file": "File:Pentagramma triangularis 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pentagramma_triangularis_1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pentagramma_triangularis_1.jpg/500px-Pentagramma_triangularis_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 415,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Pentagramma triangularis"
  },
  "golden-ash": {
   "file": "File:Fraxinus excelsior.jpg",
@@ -3254,6 +4079,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Laburnum anagyroides"
+ },
+ "golden-chinquapin": {
+  "file": "File:Chrysolepis chrysophylla Huckleberry preserve 20.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chrysolepis_chrysophylla_Huckleberry_preserve_20.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Chrysolepis_chrysophylla_Huckleberry_preserve_20.jpg/500px-Chrysolepis_chrysophylla_Huckleberry_preserve_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Awinch1001",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Chrysolepis chrysophylla"
  },
  "golden-conebush": {
   "file": "File:Leucadendron laureolum 1DS-II 1-8287.jpg",
@@ -3310,6 +4146,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Senna spectabilis"
  },
+ "goumi": {
+  "file": "File:Elaeagnus multiflora2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elaeagnus_multiflora2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Elaeagnus_multiflora2.jpg/500px-Elaeagnus_multiflora2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 372,
+  "artist": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Elaeagnus multiflora"
+ },
  "grandidiers-baobab": {
   "file": "File:Adansonia grandidieri04.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri04.jpg",
@@ -3331,6 +4178,50 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Vitis vinifera"
+ },
+ "gray-dogwood": {
+  "file": "File:Cornus foemina Kentucky.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornus_foemina_Kentucky.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Cornus_foemina_Kentucky.jpg/500px-Cornus_foemina_Kentucky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Mason Brock ( Masebrock )",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Cornus foemina"
+ },
+ "graythorn": {
+  "file": "File:Ziziphus obtusifolia var canescens 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ziziphus_obtusifolia_var_canescens_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ziziphus_obtusifolia_var_canescens_3.jpg/500px-Ziziphus_obtusifolia_var_canescens_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 493,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ziziphus obtusifolia"
+ },
+ "greasewood": {
+  "file": "File:Sarcobatus vermiculatus (5042404486).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcobatus_vermiculatus_(5042404486).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Sarcobatus_vermiculatus_%285042404486%29.jpg/500px-Sarcobatus_vermiculatus_%285042404486%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Matt Lavin from Bozeman, Montana, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "chosen by hand"
+ },
+ "greater-tussock-sedge": {
+  "file": "File:Carex paniculata fruchtstand.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carex_paniculata_fruchtstand.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Carex_paniculata_fruchtstand.jpeg/500px-Carex_paniculata_fruchtstand.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Kristian Peters -- Fabelfroh 15:25, 18 July 2006 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Carex paniculata"
  },
  "green-ash": {
   "file": "File:Fraxinus pensylvanica a1.jpg",
@@ -3541,6 +4432,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Triodia basedowii"
  },
+ "hardhack": {
+  "file": "File:Spiraea douglasii 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spiraea_douglasii_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Spiraea_douglasii_01.jpg/500px-Spiraea_douglasii_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 310,
+  "artist": "Joe Mabel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Spiraea douglasii"
+ },
+ "hares-tail-cottongrass": {
+  "file": "File:Wollgras Eriophorum vaginatum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wollgras_Eriophorum_vaginatum.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Wollgras_Eriophorum_vaginatum.jpg/500px-Wollgras_Eriophorum_vaginatum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Elke Freese",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Eriophorum vaginatum"
+ },
  "hares-tail-grass": {
   "file": "File:Lagurus ovatus.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Lagurus_ovatus.jpg",
@@ -3562,6 +4475,17 @@
   "license": "CC BY 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Asplenium scolopendrium"
+ },
+ "haskap": {
+  "file": "File:Lonicera coerulea a3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lonicera_coerulea_a3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lonicera_coerulea_a3.jpg/500px-Lonicera_coerulea_a3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Opioła Jerzy (Poland)",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Lonicera caerulea"
  },
  "hawaiian-hibiscus": {
   "file": "File:Starr 080304-3208 Hibiscus brackenridgei subsp. brackenridgei.jpg",
@@ -3628,6 +4552,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Moringa hildebrandtii"
+ },
+ "himalayan-blackberry": {
+  "file": "File:Korina 2011-08-08 Rubus armeniacus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Korina_2011-08-08_Rubus_armeniacus.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Korina_2011-08-08_Rubus_armeniacus.jpg/500px-Korina_2011-08-08_Rubus_armeniacus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 334,
+  "artist": "Katrin Schneider / korina.info",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Rubus armeniacus"
  },
  "himalayan-fairy-grass": {
   "file": "File:Miscanthus nepalensis (Trin.) Hack. (51941400838).jpg",
@@ -3750,6 +4685,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Quercus frainetto"
  },
+ "hutu": {
+  "file": "File:Ascarina lucida - Mike Dickison - 461357202.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ascarina_lucida_-_Mike_Dickison_-_461357202.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Ascarina_lucida_-_Mike_Dickison_-_461357202.jpeg/500px-Ascarina_lucida_-_Mike_Dickison_-_461357202.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Mike Dickison",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Ascarina lucida"
+ },
  "hymenaea-stigonocarpa": {
   "file": "File:Hymenaeastigonocarpa1.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Hymenaeastigonocarpa1.jpg",
@@ -3782,6 +4728,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Jarava ichu"
+ },
+ "idaho-fescue": {
+  "file": "File:Festucaidahoensis1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Festucaidahoensis1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Festucaidahoensis1.jpg/500px-Festucaidahoensis1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Chris Wagner",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Festuca idahoensis"
  },
  "imbuia": {
   "file": "File:Ocotea porosa - Jardim Botânico de São Paulo - IMG 0360.jpg",
@@ -3838,6 +4795,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Phyllanthus emblica"
  },
+ "indian-grass": {
+  "file": "File:Sorghastrum nutans Tennessee.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sorghastrum_nutans_Tennessee.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sorghastrum_nutans_Tennessee.jpg/500px-Sorghastrum_nutans_Tennessee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 761,
+  "artist": "Mason Brock ( Masebrock )",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Sorghastrum nutans"
+ },
  "indian-indigo": {
   "file": "File:Indigofera tinctoria1.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Indigofera_tinctoria1.jpg",
@@ -3860,6 +4828,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Cassia fistula"
  },
+ "indian-plum": {
+  "file": "File:Oemleria cerasiformis 07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oemleria_cerasiformis_07.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Oemleria_cerasiformis_07.jpg/500px-Oemleria_cerasiformis_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 435,
+  "artist": "Michael Wolf",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Oemleria cerasiformis"
+ },
  "indian-ricegrass": {
   "file": "File:Eriocoma hymenoides - LM Cunningham - 314213496.jpeg",
   "page": "https://commons.wikimedia.org/wiki/File:Eriocoma_hymenoides_-_LM_Cunningham_-_314213496.jpeg",
@@ -3881,6 +4860,17 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Dalbergia sissoo"
+ },
+ "indians-dream": {
+  "file": "File:Aspidotis densa 5982.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Aspidotis_densa_5982.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Aspidotis_densa_5982.JPG/500px-Aspidotis_densa_5982.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Aspidotis densa"
  },
  "italian-alder": {
   "file": "File:Alnus cordata.jpg",
@@ -4322,6 +5312,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "chosen by hand"
  },
+ "jojoba": {
+  "file": "File:Jojoba1343.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Jojoba1343.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jojoba1343.JPG/500px-Jojoba1343.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "2candle",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Jojoba"
+ },
  "judas-tree": {
   "file": "File:PikiWiki Israel 3421 Geography of Israel.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_3421_Geography_of_Israel.jpg",
@@ -4332,6 +5333,17 @@
   "license": "CC BY 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Cercis siliquastrum"
+ },
+ "june-grass": {
+  "file": "File:Koeleria macrantha.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Koeleria_macrantha.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Koeleria_macrantha.JPG/500px-Koeleria_macrantha.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 668,
+  "artist": "Don Pedro28",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Koeleria macrantha"
  },
  "jungle-geranium": {
   "file": "File:Ixora coccinea.jpg",
@@ -4674,6 +5686,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/1.0",
   "source": "Lettuce"
  },
+ "lewiss-mock-orange": {
+  "file": "File:Philadelphus lewisii 5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Philadelphus_lewisii_5.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Philadelphus_lewisii_5.jpg/500px-Philadelphus_lewisii_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Thayne Tuason",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Philadelphus lewisii"
+ },
+ "licorice-fern": {
+  "file": "File:Licoricerootfern1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Licoricerootfern1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Licoricerootfern1.jpg/500px-Licoricerootfern1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 332,
+  "artist": "Kfediuk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
  "lingonberry": {
   "file": "File:Vaccinium vitis-idaea 20060824 003.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Vaccinium_vitis-idaea_20060824_003.jpg",
@@ -4718,6 +5752,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Longan"
  },
+ "longstalk-holly": {
+  "file": "File:Ilex pedunculosa (22585697431).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ilex_pedunculosa_(22585697431).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ilex_pedunculosa_%2822585697431%29.jpg/500px-Ilex_pedunculosa_%2822585697431%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "harum.koh from Kobe city, Japan",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Ilex pedunculosa"
+ },
+ "loquat": {
+  "file": "File:Loquat-0.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Loquat-0.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Loquat-0.jpg/500px-Loquat-0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Aftabbanoori",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Loquat"
+ },
  "loudetia-simplex": {
   "file": "File:Loudetia simplex, bloeiwyse-segment, Skeerpoort, a.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Loudetia_simplex,_bloeiwyse-segment,_Skeerpoort,_a.jpg",
@@ -4750,17 +5806,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Lychee"
- },
- "lychnophora-ericoides": {
-  "file": "File:Lychnophora salicifolia.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Lychnophora_salicifolia.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Lychnophora_salicifolia.jpg/500px-Lychnophora_salicifolia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "width": 500,
-  "height": 667,
-  "artist": "João Medeiros",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "source": "Lychnophora"
  },
  "madagascar-almond": {
   "file": "File:HK 東涌 Tung Chung 迎禧路 Ying Hei Road tree 小葉欖仁 Terminalia mantaly March 2022 Px3 03.jpg",
@@ -4927,6 +5972,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Ammophila arenaria"
  },
+ "marsh-meadow-grass": {
+  "file": "File:Poa palustris.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Poa_palustris.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Poa_palustris.jpeg/500px-Poa_palustris.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Kristian Peters -- Fabelfroh 11:54, 16 September 2007 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Poa palustris"
+ },
  "marula": {
   "file": "File:Marula02.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Marula02.jpg",
@@ -4937,6 +5993,39 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Sclerocarya birrea"
+ },
+ "mat-grass": {
+  "file": "File:Nardus stricta mountain medow.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Nardus_stricta_mountain_medow.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Nardus_stricta_mountain_medow.JPG/500px-Nardus_stricta_mountain_medow.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Conny",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Nardus"
+ },
+ "meadow-fescue": {
+  "file": "File:Festuca pratensis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Festuca_pratensis.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Festuca_pratensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 947,
+  "artist": null,
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Lolium pratense"
+ },
+ "meadow-foxtail": {
+  "file": "File:Alopecurus pratensis 12-04-2026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alopecurus_pratensis_12-04-2026.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Alopecurus_pratensis_12-04-2026.jpg/500px-Alopecurus_pratensis_12-04-2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Olivier vandevelde",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Alopecurus pratensis"
  },
  "mediterranean-olive": {
   "file": "File:Olea europaea cuspidata-africana Cape Town.JPG",
@@ -4982,6 +6071,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Quercus polymorpha"
  },
+ "mezereon": {
+  "file": "File:Daphne mezereum Kouvervaara Kuusamo 29.7.2005.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daphne_mezereum_Kouvervaara_Kuusamo_29.7.2005.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Daphne_mezereum_Kouvervaara_Kuusamo_29.7.2005.jpg/500px-Daphne_mezereum_Kouvervaara_Kuusamo_29.7.2005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 506,
+  "artist": null,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Daphne mezereum"
+ },
  "miconia-robinsoniana": {
   "file": "File:Galapagos miconia iNaturalist.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Galapagos_miconia_iNaturalist.jpg",
@@ -5003,6 +6103,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Miconia theaezans"
+ },
+ "midland-hawthorn": {
+  "file": "File:Crataegus laevigata-flowers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crataegus_laevigata-flowers.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Crataegus_laevigata-flowers.jpg/500px-Crataegus_laevigata-flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 334,
+  "artist": "Sten Porse",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Crataegus laevigata"
  },
  "mimosa-tenuiflora": {
   "file": "File:Mimosa -tenuiflora-Jurema.jpg",
@@ -5136,6 +6247,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "chosen by hand"
  },
+ "mountain-melick": {
+  "file": "File:Melica nutans.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Melica_nutans.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Melica_nutans.jpg/500px-Melica_nutans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Tigerente",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Melica nutans"
+ },
  "mountain-snowberry": {
   "file": "File:Symphoricarpos oreophilus 4.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Symphoricarpos_oreophilus_4.jpg",
@@ -5156,6 +6278,17 @@
   "artist": "SAplants",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
+ "mulberry-illinois-everbearing": {
+  "file": "File:Morus Rubra ripe fruit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morus_Rubra_ripe_fruit.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Morus_Rubra_ripe_fruit.jpg/500px-Morus_Rubra_ripe_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "LeonAdler",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "chosen by hand"
  },
  "myracrodruon-urundeuva": {
@@ -5190,6 +6323,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Byrsonima crassifolia"
+ },
+ "nannyberry": {
+  "file": "File:Viburnum lentago NRCS-006.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Viburnum_lentago_NRCS-006.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Viburnum_lentago_NRCS-006.jpg/500px-Viburnum_lentago_NRCS-006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": null,
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Viburnum lentago"
  },
  "narrow-leaved-ash": {
   "file": "File:Fraxinus angustifolia foliage.jpg",
@@ -5235,6 +6379,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Correa reflexa"
  },
+ "needle-grama": {
+  "file": "File:Bouteloua gracilis01.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_gracilis01.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Bouteloua_gracilis01.JPG/500px-Bouteloua_gracilis01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Pethan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Bouteloua aristidoides"
+ },
  "neem": {
   "file": "File:Neem Tree in Rajasthan, India.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Neem_Tree_in_Rajasthan,_India.jpg",
@@ -5245,6 +6400,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Azadirachta indica"
+ },
+ "neneo": {
+  "file": "File:Mulinum spinosum (3260567591).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mulinum_spinosum_(3260567591).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mulinum_spinosum_%283260567591%29.jpg/500px-Mulinum_spinosum_%283260567591%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Jason Hollinger",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "chosen by hand"
  },
  "new-jersey-tea": {
   "file": "File:Ceanothus americanus1.jpg",
@@ -5257,6 +6423,17 @@
   "licenseUrl": null,
   "source": "Ceanothus americanus"
  },
+ "nootka-rose": {
+  "file": "File:Rosa nutkana 07513.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosa_nutkana_07513.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Rosa_nutkana_07513.JPG/500px-Rosa_nutkana_07513.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Rosa nutkana"
+ },
  "northern-bayberry": {
   "file": "File:Northern Bayberry Leaf Cluster 2420px.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Northern_Bayberry_Leaf_Cluster_2420px.jpg",
@@ -5267,6 +6444,17 @@
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Myrica pensylvanica"
+ },
+ "northern-bush-honeysuckle": {
+  "file": "File:Northern bush honeysuckle.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Northern_bush_honeysuckle.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Northern_bush_honeysuckle.jpg/500px-Northern_bush_honeysuckle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "US Wildlife and Fish Service, Sherburne National Wildlife Refuge",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Diervilla lonicera"
  },
  "northern-catalpa": {
   "file": "File:Catalpa speciosa 20060624.jpg",
@@ -5324,15 +6512,15 @@
   "source": "Lindera benzoin"
  },
  "northern-sweetgrass": {
-  "file": "File:Hierochloe odorata (USDA).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Hierochloe_odorata_(USDA).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Hierochloe_odorata_%28USDA%29.jpg/500px-Hierochloe_odorata_%28USDA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "file": "File:Atlas roslin pl Turówka wonna 5109 7153.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Tur%C3%B3wka_wonna_5109_7153.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Atlas_roslin_pl_Tur%C3%B3wka_wonna_5109_7153.jpg/500px-Atlas_roslin_pl_Tur%C3%B3wka_wonna_5109_7153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "width": 500,
-  "height": 747,
-  "artist": null,
-  "license": "Public domain",
-  "licenseUrl": null,
-  "source": "Hierochloe odorata"
+  "height": 333,
+  "artist": "Joanna Boisse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
  },
  "norway-maple": {
   "file": "File:Spitz-Ahorn(mbo).jpg",
@@ -5355,6 +6543,28 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Hydrangea quercifolia"
+ },
+ "oceanspray": {
+  "file": "File:Holodiscus discolor 3007.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Holodiscus_discolor_3007.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Holodiscus_discolor_3007.JPG/500px-Holodiscus_discolor_3007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 750,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Holodiscus discolor"
+ },
+ "ocotillo": {
+  "file": "File:Ocotillo GB.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocotillo_GB.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Ocotillo_GB.jpg/500px-Ocotillo_GB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 750,
+  "artist": "Ricraider at English Wikipedia",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Fouquieria splendens"
  },
  "oleander": {
   "file": "File:Nerium oleander flowers leaves.jpg",
@@ -5411,6 +6621,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Bauhinia variegata"
  },
+ "oregon-ash": {
+  "file": "File:Fraxinus latifolia JPG1A.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fraxinus_latifolia_JPG1A.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Fraxinus_latifolia_JPG1A.jpg/500px-Fraxinus_latifolia_JPG1A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Jean-Pol GRANDMONT",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "Fraxinus latifolia"
+ },
+ "oregon-boxleaf": {
+  "file": "File:Paxistima myrsinites 38584.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Paxistima_myrsinites_38584.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Paxistima_myrsinites_38584.JPG/500px-Paxistima_myrsinites_38584.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Paxistima myrsinites"
+ },
  "oriental-hackberry": {
   "file": "File:Dara têwî.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Dara_t%C3%AAw%C3%AE.jpg",
@@ -5466,6 +6698,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Enterolobium contortisiliquum"
  },
+ "pacific-crabapple": {
+  "file": "File:Malusfusca.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Malusfusca.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Malusfusca.jpg/500px-Malusfusca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 432,
+  "artist": "Gordon Leppig & Andrea J. Pickart",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Malus fusca"
+ },
  "pacific-dogwood": {
   "file": "File:2338 PacificDogwood.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:2338_PacificDogwood.jpg",
@@ -5476,6 +6719,94 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Cornus nuttallii"
+ },
+ "pacific-madrone": {
+  "file": "File:Arbutus menziesii Mount Tam Blithedale Ridge Road 6.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbutus_menziesii_Mount_Tam_Blithedale_Ridge_Road_6.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Arbutus_menziesii_Mount_Tam_Blithedale_Ridge_Road_6.jpg/500px-Arbutus_menziesii_Mount_Tam_Blithedale_Ridge_Road_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Awinch1001",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Arbutus menziesii"
+ },
+ "pacific-ninebark": {
+  "file": "File:Physocarpus capitatus 9540.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Physocarpus_capitatus_9540.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Physocarpus_capitatus_9540.JPG/500px-Physocarpus_capitatus_9540.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Physocarpus capitatus"
+ },
+ "pacific-poison-oak": {
+  "file": "File:PoisonOak wb biggerLeaves.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:PoisonOak_wb_biggerLeaves.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/PoisonOak_wb_biggerLeaves.jpg/500px-PoisonOak_wb_biggerLeaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Elf ( talk · contribs )",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Toxicodendron diversilobum"
+ },
+ "pacific-reedgrass": {
+  "file": "File:Calamagrostisnutkaensis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Calamagrostisnutkaensis.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Calamagrostisnutkaensis.jpg/500px-Calamagrostisnutkaensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 332,
+  "artist": "Gordon Leppig & Andrea J. Pickart",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Calamagrostis nutkaensis"
+ },
+ "pacific-rhododendron": {
+  "file": "File:Rhododendron macrophyllum 4861.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhododendron_macrophyllum_4861.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Rhododendron_macrophyllum_4861.JPG/500px-Rhododendron_macrophyllum_4861.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Rhododendron macrophyllum"
+ },
+ "pacific-willow": {
+  "file": "File:Salix lucida(01).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix_lucida(01).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Salix_lucida%2801%29.jpg/500px-Salix_lucida%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 475,
+  "artist": null,
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Salix lucida"
+ },
+ "pagoda-dogwood": {
+  "file": "File:Cornus alternifolia - Krauss.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornus_alternifolia_-_Krauss.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/65/Cornus_alternifolia_-_Krauss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 575,
+  "artist": null,
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Cornus alternifolia"
+ },
+ "palo-de-agua": {
+  "file": "File:Hedyosmum mexicanum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hedyosmum_mexicanum.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hedyosmum_mexicanum.jpg/500px-Hedyosmum_mexicanum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Bernardino Villa B.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Hedyosmum mexicanum"
  },
  "palo-santo": {
   "file": "File:Bursera graveolens.jpg",
@@ -5521,6 +6852,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Acer griseum"
  },
+ "paperflower": {
+  "file": "File:Psilostrophe cooperi 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Psilostrophe_cooperi_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Psilostrophe_cooperi_3.jpg/500px-Psilostrophe_cooperi_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 404,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Psilostrophe cooperi"
+ },
  "parapiptadenia-rigida": {
   "file": "File:Angico-vermelho, ou guarucaia (nome do tupi), Parapiptadenia rigida, em Bagé, RS, Brasil - 55313130452.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Angico-vermelho,_ou_guarucaia_(nome_do_tupi),_Parapiptadenia_rigida,_em_Bag%C3%A9,_RS,_Brasil_-_55313130452.jpg",
@@ -5553,6 +6895,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "chosen by hand"
+ },
+ "pawpaw": {
+  "file": "File:Asimina triloba3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asimina_triloba3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Asimina_triloba3.jpg/500px-Asimina_triloba3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 329,
+  "artist": "Scott Bauer, USDA",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Asimina triloba"
  },
  "peach-tree": {
   "file": "File:Flowering of peach trees-2.JPG",
@@ -5598,6 +6951,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Pecan"
  },
+ "pennsylvania-sedge": {
+  "file": "File:CarexPensylvanica.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CarexPensylvanica.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/CarexPensylvanica.jpg/500px-CarexPensylvanica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Chhe ( talk )",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Carex pensylvanica"
+ },
  "pequi": {
   "file": "File:Pequi01.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Pequi01.JPG",
@@ -5608,6 +6972,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Caryocar brasiliense"
+ },
+ "perennial-ryegrass": {
+  "file": "File:Lolium perenne Engels raaigras doorschietend.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lolium_perenne_Engels_raaigras_doorschietend.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Lolium_perenne_Engels_raaigras_doorschietend.jpg/500px-Lolium_perenne_Engels_raaigras_doorschietend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Lolium perenne"
  },
  "perriers-baobab": {
   "file": "File:Adansonia perrieri.jpg",
@@ -5708,6 +7083,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Handroanthus impetiginosus"
  },
+ "pink-mountain-heather": {
+  "file": "File:Phyllodoce empetriformis 9246.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Phyllodoce_empetriformis_9246.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Phyllodoce_empetriformis_9246.JPG/500px-Phyllodoce_empetriformis_9246.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Phyllodoce empetriformis"
+ },
  "pink-muhly": {
   "file": "File:2026-10-15 16 48 00 Pink Muhly Grass along Tina Drive in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:2026-10-15_16_48_00_Pink_Muhly_Grass_along_Tina_Drive_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
@@ -5763,17 +7149,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Poinsettia"
  },
- "polylepis": {
-  "file": "File:Polylepis rugulosa (A. Yates).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Polylepis_rugulosa_(A._Yates).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Polylepis_rugulosa_%28A._Yates%29.jpg/500px-Polylepis_rugulosa_%28A._Yates%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "width": 500,
-  "height": 375,
-  "artist": "Alexander Yates",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "Polylepis"
- },
  "polylepis-incana": {
   "file": "File:Polylepis incana 1.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Polylepis_incana_1.jpg",
@@ -5786,15 +7161,15 @@
   "source": "Polylepis incana"
  },
  "polylepis-pauta": {
-  "file": "File:Polylepis rugulosa (A. Yates).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Polylepis_rugulosa_(A._Yates).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Polylepis_rugulosa_%28A._Yates%29.jpg/500px-Polylepis_rugulosa_%28A._Yates%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "file": "File:Polylepis pauta - Flickr - Dick Culbert.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Polylepis_pauta_-_Flickr_-_Dick_Culbert.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Polylepis_pauta_-_Flickr_-_Dick_Culbert.jpg/500px-Polylepis_pauta_-_Flickr_-_Dick_Culbert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "width": 500,
-  "height": 375,
-  "artist": "Alexander Yates",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "Polylepis"
+  "height": 398,
+  "artist": "Dick Culbert from Gibsons, B.C., Canada",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "chosen by hand"
  },
  "polylepis-reticulata": {
   "file": "File:Polylepis reticulata - Mark Wagner - 56114154.jpeg",
@@ -5829,6 +7204,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Quercus stellata"
  },
+ "prairie-dropseed": {
+  "file": "File:Sporobolus heterolepis - Denver Botanic Gardens - DSC00886.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sporobolus_heterolepis_-_Denver_Botanic_Gardens_-_DSC00886.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sporobolus_heterolepis_-_Denver_Botanic_Gardens_-_DSC00886.JPG/500px-Sporobolus_heterolepis_-_Denver_Botanic_Gardens_-_DSC00886.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Daderot",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Sporobolus heterolepis"
+ },
  "princess-flower": {
   "file": "File:Flower in Horton Plains 1.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Flower_in_Horton_Plains_1.jpg",
@@ -5851,17 +7237,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Pseudobombax longiflorum"
  },
- "pseudobombax-munguba": {
-  "file": "File:Etranges pistils de plante inconnue.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Etranges_pistils_de_plante_inconnue.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Etranges_pistils_de_plante_inconnue.jpg/500px-Etranges_pistils_de_plante_inconnue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "width": 500,
-  "height": 349,
-  "artist": "Dinkum",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "Pseudobombax"
- },
  "pumpkin-ash": {
   "file": "File:Fraxinus profunda Niagara ON.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Fraxinus_profunda_Niagara_ON.jpg",
@@ -5872,6 +7247,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Fraxinus profunda"
+ },
+ "purging-buckthorn": {
+  "file": "File:Rhamnus cathartica kz03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhamnus_cathartica_kz03.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Rhamnus_cathartica_kz03.jpg/500px-Rhamnus_cathartica_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
  },
  "puriri": {
   "file": "File:VitexLucens019.jpg",
@@ -5928,6 +7314,28 @@
   "licenseUrl": null,
   "source": "Cortaderia jubata"
  },
+ "purple-threeawn": {
+  "file": "File:Aristida purpurea close.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aristida_purpurea_close.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Aristida_purpurea_close.jpg/500px-Aristida_purpurea_close.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 686,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Aristida purpurea"
+ },
+ "purple-willow": {
+  "file": "File:Salix purpurea 003.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix_purpurea_003.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Salix_purpurea_003.jpg/500px-Salix_purpurea_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Willow",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "Salix purpurea"
+ },
  "pyrenean-oak": {
   "file": "File:Quercus pyrenaica 20190708a.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Quercus_pyrenaica_20190708a.jpg",
@@ -5960,6 +7368,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Qualea parviflora"
+ },
+ "quince-vranja": {
+  "file": "File:Vranja (quince) jm122978.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vranja_(quince)_jm122978.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Vranja_%28quince%29_jm122978.jpg/500px-Vranja_%28quince%29_jm122978.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 626,
+  "artist": "joergens.mi",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "chosen by hand"
  },
  "quinine-tree": {
   "file": "File:Medicinal Plants - US Botanic Gardens 18.jpg",
@@ -6004,6 +7423,17 @@
   "license": "GFDL 1.2",
   "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
   "source": "Rambutan"
+ },
+ "range-ratany": {
+  "file": "File:Krameria erecta 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Krameria_erecta_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Krameria_erecta_3.jpg/500px-Krameria_erecta_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 505,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Krameria erecta"
  },
  "rauli": {
   "file": "File:Nothofagus nervosa.jpg",
@@ -6082,6 +7512,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Sambucus racemosa"
  },
+ "red-fescue": {
+  "file": "File:Festuca rubra detail.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Festuca_rubra_detail.jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Festuca_rubra_detail.jpeg/500px-Festuca_rubra_detail.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Kristian Peters -- Fabelfroh 12:31, 9 September 2006 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Festuca rubra"
+ },
  "red-flowering-currant": {
   "file": "File:Pink Flowering Currant closeup, Ribes sanguineum.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Pink_Flowering_Currant_closeup,_Ribes_sanguineum.jpg",
@@ -6148,6 +7589,28 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Acer capillipes"
  },
+ "reed-canary-grass": {
+  "file": "File:Phalaris arundinacea 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Phalaris_arundinacea_1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Phalaris_arundinacea_1.jpg/500px-Phalaris_arundinacea_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 816,
+  "artist": "Franz Xaver",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Phalaris arundinacea"
+ },
+ "reed-sweet-grass": {
+  "file": "File:Liesgras bloeiwijze Glyceria maxima.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Liesgras_bloeiwijze_Glyceria_maxima.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Liesgras_bloeiwijze_Glyceria_maxima.jpg/500px-Liesgras_bloeiwijze_Glyceria_maxima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Glyceria maxima"
+ },
  "rio-grande-cherry": {
   "file": "File:RFVC 024.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:RFVC_024.jpg",
@@ -6181,6 +7644,17 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "Ulmus thomasii"
  },
+ "roemers-fescue": {
+  "file": "File:Festucaidahoensis1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Festucaidahoensis1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Festucaidahoensis1.jpg/500px-Festucaidahoensis1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Chris Wagner",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Festuca idahoensis"
+ },
  "rose-apple": {
   "file": "File:Syzygium jambos.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Syzygium_jambos.JPG",
@@ -6192,6 +7666,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Syzygium jambos"
  },
+ "rose-cactus": {
+  "file": "File:Pereskia grandifolia4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pereskia_grandifolia4.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Pereskia_grandifolia4.jpg/500px-Pereskia_grandifolia4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": null,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Pereskia grandifolia"
+ },
  "rosemary": {
   "file": "File:Rosemary in bloom.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG",
@@ -6202,6 +7687,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Rosemary"
+ },
+ "rosemary-leaved-willow": {
+  "file": "File:Salix rosmarinifolia01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix_rosmarinifolia01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Salix_rosmarinifolia01.jpg/500px-Salix_rosmarinifolia01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Meneerke bloem",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Salix rosmarinifolia"
  },
  "royal-fern": {
   "file": "File:Osmunda regalis Mimizan.jpg",
@@ -6246,6 +7742,17 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Ruellia asperula"
+ },
+ "rusty-menziesia": {
+  "file": "File:Menziesia ferruginea 6640.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Menziesia_ferruginea_6640.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Menziesia_ferruginea_6640.JPG/500px-Menziesia_ferruginea_6640.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 750,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Rhododendron menziesii"
  },
  "sacred-fig": {
   "file": "File:Ficus religiosa Bo.jpg",
@@ -6301,6 +7808,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Rubus spectabilis"
+ },
+ "saltcedar": {
+  "file": "File:Tamarix ramosissima a2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tamarix_ramosissima_a2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tamarix_ramosissima_a2.jpg/500px-Tamarix_ramosissima_a2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Jerzy Opioła",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Tamarix ramosissima"
  },
  "sandbox-tree": {
   "file": "File:Hura crepitans (fruit).jpg",
@@ -6379,6 +7897,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Kigelia"
  },
+ "saw-toothed-hawthorn": {
+  "file": "File:Crataegus-rhipidophylla-fruit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crataegus-rhipidophylla-fruit.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Crataegus-rhipidophylla-fruit.jpg/500px-Crataegus-rhipidophylla-fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Knud Ib Christensen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Crataegus rhipidophylla"
+ },
  "sawtooth-oak": {
   "file": "File:Lasdon Arboretum - Quercus acutissima - IMG 1516.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Lasdon_Arboretum_-_Quercus_acutissima_-_IMG_1516.jpg",
@@ -6389,17 +7918,6 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Quercus acutissima"
- },
- "scalesia-affinis": {
-  "file": "File:Scalesia pedunculata.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Scalesia_pedunculata.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Scalesia_pedunculata.jpg/500px-Scalesia_pedunculata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "width": 500,
-  "height": 333,
-  "artist": "Haplochromis",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "Scalesia"
  },
  "scalesia-helleri": {
   "file": "File:Scalesia helleri.jpg",
@@ -6434,6 +7952,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Schinopsis brasiliensis"
  },
+ "scoulers-willow": {
+  "file": "File:Salix scouleriana UGA.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salix_scouleriana_UGA.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Salix_scouleriana_UGA.jpg/500px-Salix_scouleriana_UGA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 402,
+  "artist": "Dave Powell, USDA Forest Service, United States",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Salix scouleriana"
+ },
+ "sea-buckthorn": {
+  "file": "File:Hippophae rhamnoides-01 (xndr).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Hippophae_rhamnoides-01_(xndr).JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hippophae_rhamnoides-01_%28xndr%29.JPG/500px-Hippophae_rhamnoides-01_%28xndr%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 632,
+  "artist": "Svdmolen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Sea buckthorn"
+ },
  "sea-hibiscus": {
   "file": "File:Fleur de pūrau (hibiscus tiliaceus).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Fleur_de_p%C5%ABrau_(hibiscus_tiliaceus).jpg",
@@ -6467,6 +8007,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Paspalum vaginatum"
  },
+ "sensitive-fern": {
+  "file": "File:Onoclea sensibilis 3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Onoclea_sensibilis_3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Onoclea_sensibilis_3.jpg/500px-Onoclea_sensibilis_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "peganum",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Onoclea sensibilis"
+ },
  "service-tree": {
   "file": "File:Sorbus domestica FruitsLeaves BotGardBln0906a.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Sorbus_domestica_FruitsLeaves_BotGardBln0906a.JPG",
@@ -6477,6 +8028,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Cormus domestica"
+ },
+ "serviceberry": {
+  "file": "File:Amelanchier laevis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amelanchier_laevis.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Amelanchier_laevis.jpg/500px-Amelanchier_laevis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 763,
+  "artist": "Robert H. Mohlenbrock",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Amelanchier laevis"
  },
  "sessile-oak": {
   "file": "File:Quercus petraea 06.jpg",
@@ -6554,6 +8116,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Carya laciniosa"
+ },
+ "shipova": {
+  "file": "File:Shipova fruit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shipova_fruit.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/da/Shipova_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 366,
+  "artist": "USDA",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Shipova"
  },
  "shumard-oak": {
   "file": "File:Quercus shumardii (24158383516).jpg",
@@ -6709,6 +8282,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Tabebuia aurea"
  },
+ "sitka-mountain-ash": {
+  "file": "File:Sorbus sitchensis 7147.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Sorbus_sitchensis_7147.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Sorbus_sitchensis_7147.JPG/500px-Sorbus_sitchensis_7147.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Sorbus sitchensis"
+ },
+ "slender-tufted-sedge": {
+  "file": "File:Carex acuta1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Carex_acuta1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Carex_acuta1.JPG/500px-Carex_acuta1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 668,
+  "artist": "Petr Filippov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Carex acuta"
+ },
  "slippery-elm": {
   "file": "File:Mature Ulmus rubra in graveyard.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Mature_Ulmus_rubra_in_graveyard.jpg",
@@ -6731,6 +8326,17 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Tilia cordata"
  },
+ "smooth-sumac": {
+  "file": "File:Rhus glabra AR.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhus_glabra_AR.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Rhus_glabra_AR.jpg/500px-Rhus_glabra_AR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 500,
+  "artist": "Eric Hunt",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Rhus glabra"
+ },
  "snow-tussock": {
   "file": "File:Chionochloa rigida in Flagstaff.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Chionochloa_rigida_in_Flagstaff.jpg",
@@ -6741,6 +8347,17 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Chionochloa rigida"
+ },
+ "snowbrush-ceanothus": {
+  "file": "File:Ceanothus velutinus 4687.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ceanothus_velutinus_4687.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ceanothus_velutinus_4687.JPG/500px-Ceanothus_velutinus_4687.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ceanothus velutinus"
  },
  "soursop": {
   "file": "File:Annona muricata 1.jpg",
@@ -6852,6 +8469,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Trachypogon"
  },
+ "spindle": {
+  "file": "File:Euonymus europaeus 2024 G2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_2024_G2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Euonymus_europaeus_2024_G2.jpg/500px-Euonymus_europaeus_2024_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 345,
+  "artist": "George Chernilevsky",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Euonymus europaeus"
+ },
  "spiny-headed-mat-rush": {
   "file": "File:Lomandra longifolia.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Lomandra_longifolia.jpg",
@@ -6885,6 +8513,50 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Sporobolus pyramidalis"
  },
+ "spreading-gooseberry": {
+  "file": "File:Ribes divaricatum 5391.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ribes_divaricatum_5391.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ribes_divaricatum_5391.JPG/500px-Ribes_divaricatum_5391.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ribes divaricatum"
+ },
+ "spreading-wood-fern": {
+  "file": "File:Dryopteris expansa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dryopteris_expansa.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Dryopteris_expansa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 334,
+  "artist": "Unknown author Unknown author",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Dryopteris expansa"
+ },
+ "spurge-laurel": {
+  "file": "File:Spurge-laurel, Cockshot Wood, Box Hill, Surrey.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spurge-laurel,_Cockshot_Wood,_Box_Hill,_Surrey.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Spurge-laurel%2C_Cockshot_Wood%2C_Box_Hill%2C_Surrey.jpg/500px-Spurge-laurel%2C_Cockshot_Wood%2C_Box_Hill%2C_Surrey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "AndyScott",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Daphne laureola"
+ },
+ "staghorn-sumac": {
+  "file": "File:Сумах оленерогий (Сумах пушистый, Уксусное дерево) - Rhus typhina - Staghorn sumac - Влакнест шмак - Essigbaum (23408707041).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%BC%D0%B0%D1%85_%D0%BE%D0%BB%D0%B5%D0%BD%D0%B5%D1%80%D0%BE%D0%B3%D0%B8%D0%B9_(%D0%A1%D1%83%D0%BC%D0%B0%D1%85_%D0%BF%D1%83%D1%88%D0%B8%D1%81%D1%82%D1%8B%D0%B9,_%D0%A3%D0%BA%D1%81%D1%83%D1%81%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE)_-_Rhus_typhina_-_Staghorn_sumac_-_%D0%92%D0%BB%D0%B0%D0%BA%D0%BD%D0%B5%D1%81%D1%82_%D1%88%D0%BC%D0%B0%D0%BA_-_Essigbaum_(23408707041).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D0%A1%D1%83%D0%BC%D0%B0%D1%85_%D0%BE%D0%BB%D0%B5%D0%BD%D0%B5%D1%80%D0%BE%D0%B3%D0%B8%D0%B9_%28%D0%A1%D1%83%D0%BC%D0%B0%D1%85_%D0%BF%D1%83%D1%88%D0%B8%D1%81%D1%82%D1%8B%D0%B9%2C_%D0%A3%D0%BA%D1%81%D1%83%D1%81%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%29_-_Rhus_typhina_-_Staghorn_sumac_-_%D0%92%D0%BB%D0%B0%D0%BA%D0%BD%D0%B5%D1%81%D1%82_%D1%88%D0%BC%D0%B0%D0%BA_-_Essigbaum_%2823408707041%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 385,
+  "artist": "Katya from Moscow, Russia",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Rhus typhina"
+ },
  "star-magnolia": {
   "file": "File:Magnolia stellata fleurs.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Magnolia_stellata_fleurs.jpg",
@@ -6906,6 +8578,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Averrhoa carambola"
+ },
+ "steppe-cherry": {
+  "file": "File:Prunus fruticosa 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prunus_fruticosa_2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Prunus_fruticosa_2.jpg/500px-Prunus_fruticosa_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 594,
+  "artist": "Franz Xaver",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Prunus fruticosa"
  },
  "sticky-monkeyflower": {
   "file": "File:Mimulus aurantiacus-2.jpg",
@@ -6995,6 +8678,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Adansonia suarezensis"
  },
+ "subalpine-spiraea": {
+  "file": "File:Spiraea splendens 21648.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Spiraea_splendens_21648.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Spiraea_splendens_21648.JPG/500px-Spiraea_splendens_21648.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Spiraea splendens"
+ },
  "sugar-apple": {
   "file": "File:Sugar apple on tree.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sugar_apple_on_tree.jpg",
@@ -7082,6 +8776,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Betula lenta"
+ },
+ "sweet-briar": {
+  "file": "File:Wild Rosa rubiginosa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_Rosa_rubiginosa.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Wild_Rosa_rubiginosa.jpg/500px-Wild_Rosa_rubiginosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 500,
+  "artist": "Dontreya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "Rosa rubiginosa"
  },
  "sweet-bursaria": {
   "file": "File:Bursaria spinosa flowers and fruit P2150004.jpg",
@@ -7204,6 +8909,28 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Acer pseudoplatanus"
  },
+ "tall-mannagrass": {
+  "file": "File:Glyceria elata (5509083243).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glyceria_elata_(5509083243).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Glyceria_elata_%285509083243%29.jpg/500px-Glyceria_elata_%285509083243%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Matt Lavin from Bozeman, Montana, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "chosen by hand"
+ },
+ "tall-oregon-grape": {
+  "file": "File:Mahonia aquifolium.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahonia_aquifolium.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mahonia_aquifolium.jpg/500px-Mahonia_aquifolium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 339,
+  "artist": "The original uploader was Meggar at English Wikipedia .",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Berberis aquifolium"
+ },
  "tamarind": {
   "file": "File:Tamarindus indica pods.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Tamarindus_indica_pods.JPG",
@@ -7214,6 +8941,17 @@
   "license": "CC BY 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
   "source": "Tamarind"
+ },
+ "tanoak": {
+  "file": "File:Lithocarpus densiflorus leaves2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lithocarpus_densiflorus_leaves2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lithocarpus_densiflorus_leaves2.jpg/500px-Lithocarpus_densiflorus_leaves2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 491,
+  "artist": "Joseph O'Brien, USDA Forest Service",
+  "license": "CC BY 3.0 us",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "source": "Notholithocarpus"
  },
  "tatar-maple": {
   "file": "File:Acer tataricum (fruits).jpg",
@@ -7270,6 +9008,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "Leucophyllum frutescens"
  },
+ "thimbleberry": {
+  "file": "File:Rubus parviflorus 9481.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rubus_parviflorus_9481.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rubus_parviflorus_9481.JPG/500px-Rubus_parviflorus_9481.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Rubus parviflorus"
+ },
  "tibetan-cherry": {
   "file": "File:Châlons - petit jard (8).JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2lons_-_petit_jard_(8).JPG",
@@ -7280,6 +9029,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Prunus serrula"
+ },
+ "timothy": {
+  "file": "File:Timothy grass.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Timothy_grass.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Timothy_grass.jpg/500px-Timothy_grass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 1149,
+  "artist": "Blokenearexeter",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Timothy (grass)"
  },
  "tiquilia-nesiotica": {
   "file": "File:Tiquilia nesiotica.JPG",
@@ -7303,6 +9063,28 @@
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "Dipteryx odorata"
  },
+ "tor-grass": {
+  "file": "File:Brachypodium pinnatum sl7.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Brachypodium_pinnatum_sl7.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Brachypodium_pinnatum_sl7.jpg/500px-Brachypodium_pinnatum_sl7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Stefan.lefnaer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "chosen by hand"
+ },
+ "trailing-blackberry": {
+  "file": "File:USFWS rubus ursinus (23830779615).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:USFWS_rubus_ursinus_(23830779615).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/USFWS_rubus_ursinus_%2823830779615%29.jpg/500px-USFWS_rubus_ursinus_%2823830779615%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 745,
+  "artist": "USFWS - Pacific Region",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Rubus ursinus"
+ },
  "trailing-lantana": {
   "file": "File:Starr 070221-4728 Lantana montevidensis.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Starr_070221-4728_Lantana_montevidensis.jpg",
@@ -7325,6 +9107,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Halleria lucida"
  },
+ "tree-fuchsia-fuchsia-excorticata": {
+  "file": "File:Fuchsia excorticata 248258479 (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fuchsia_excorticata_248258479_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Fuchsia_excorticata_248258479_%28cropped%29.jpg/500px-Fuchsia_excorticata_248258479_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Matt Berger",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Fuchsia excorticata"
+ },
  "tree-wisteria": {
   "file": "File:Bolusanthus speciosus (1).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Bolusanthus_speciosus_(1).jpg",
@@ -7335,6 +9128,17 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "Bolusanthus"
+ },
+ "triangle-leaf-bursage": {
+  "file": "File:Triangle-leaf bursage imported from iNaturalist photo 265184872 on 10 September 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Triangle-leaf_bursage_imported_from_iNaturalist_photo_265184872_on_10_September_2024.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Triangle-leaf_bursage_imported_from_iNaturalist_photo_265184872_on_10_September_2024.jpg/500px-Triangle-leaf_bursage_imported_from_iNaturalist_photo_265184872_on_10_September_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "(c) Rachel Stringham, some rights reserved (CC BY)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Ambrosia deltoidea"
  },
  "trident-maple": {
   "file": "File:Morris Arboretum Acer buergerianum.JPG",
@@ -7402,6 +9206,39 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Corylus colurna"
  },
+ "turpentine-bush": {
+  "file": "File:Ericameria laricifolia 5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ericameria_laricifolia_5.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Ericameria_laricifolia_5.jpg/500px-Ericameria_laricifolia_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 451,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ericameria laricifolia"
+ },
+ "tussock-sedge": {
+  "file": "File:Carex stricta.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carex_stricta.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Carex_stricta.jpg/500px-Carex_stricta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 753,
+  "artist": "gmayfield10",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Carex stricta"
+ },
+ "twinberry": {
+  "file": "File:Lonicera involucrata ledebourii.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lonicera_involucrata_ledebourii.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Lonicera_involucrata_ledebourii.jpg/500px-Lonicera_involucrata_ledebourii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Mason Brock ( Masebrock )",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Lonicera involucrata"
+ },
  "uapaca-bojeri": {
   "file": "File:Uapaca bojeri 105706601.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Uapaca_bojeri_105706601.jpg",
@@ -7457,6 +9294,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Uncarina roeoesliana"
  },
+ "upright-brome": {
+  "file": "File:Bromus erectus1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Bromus_erectus1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bromus_erectus1.JPG/500px-Bromus_erectus1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 668,
+  "artist": "Petr Filippov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Bromus erectus"
+ },
  "vaccinium-floribundum": {
   "file": "File:Vaccinium floribundum 3.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Vaccinium_floribundum_3.jpg",
@@ -7490,6 +9338,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Vachellia macracantha"
  },
+ "valais-fescue": {
+  "file": "File:Festuca valesiaca1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Festuca_valesiaca1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Festuca_valesiaca1.JPG/500px-Festuca_valesiaca1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 374,
+  "artist": "Petr Filippov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Festuca valesiaca"
+ },
  "vallea-stipularis": {
   "file": "File:Vallea stipularis in Hackfalls Arboretum (2).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Vallea_stipularis_in_Hackfalls_Arboretum_(2).jpg",
@@ -7511,6 +9370,17 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "Quercus lobata"
+ },
+ "velvet-bent": {
+  "file": "File:Agrostis.canina2.-.lindsey.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Agrostis.canina2.-.lindsey.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/68/Agrostis.canina2.-.lindsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 750,
+  "artist": "James K. Lindsey",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Agrostis canina"
  },
  "velvet-mesquite": {
   "file": "File:Velvet mesquite.jpg",
@@ -7644,6 +9514,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Syzygium samarangense"
  },
+ "wayfaring-tree": {
+  "file": "File:Viburnum lantana a1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Viburnum_lantana_a1.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Viburnum_lantana_a1.jpg/500px-Viburnum_lantana_a1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 374,
+  "artist": "Opioła Jerzy",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Viburnum lantana"
+ },
  "weeping-boer-bean": {
   "file": "File:Schotia brachypetala - 'Drunk Parrot Tree' (2941797784).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Schotia_brachypetala_-_%27Drunk_Parrot_Tree%27_(2941797784).jpg",
@@ -7710,6 +9591,17 @@
   "licenseUrl": null,
   "source": "Hymenachne amplexicaulis"
  },
+ "western-burning-bush": {
+  "file": "File:Euonymus occidentalis - 34697046636.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Euonymus_occidentalis_-_34697046636.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Euonymus_occidentalis_-_34697046636.jpg/500px-Euonymus_occidentalis_-_34697046636.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "peganum",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "Euonymus occidentalis"
+ },
  "western-gorse": {
   "file": "File:Ulex gallii Picket Hill.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Ulex_gallii_Picket_Hill.jpg",
@@ -7720,6 +9612,17 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "Ulex gallii"
+ },
+ "western-maidenhair-fern": {
+  "file": "File:Adiantum pedatum 09905.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Adiantum_pedatum_09905.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Adiantum_pedatum_09905.JPG/500px-Adiantum_pedatum_09905.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "Walter Siegmund",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "Adiantum aleuticum"
  },
  "western-sword-fern": {
   "file": "File:Polystichum munitum (Jami Dwyer) 001.jpg",
@@ -7787,6 +9690,17 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Aria edulis"
  },
+ "white-bursage": {
+  "file": "File:Ambrosia dumosa 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambrosia_dumosa_2.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ambrosia_dumosa_2.jpg/500px-Ambrosia_dumosa_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 514,
+  "artist": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Ambrosia dumosa"
+ },
  "white-correa": {
   "file": "File:Correa Alba RTBG.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Correa_Alba_RTBG.jpg",
@@ -7819,6 +9733,17 @@
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Laguncularia"
+ },
+ "white-mountain-heather": {
+  "file": "File:Cassiope mertensiana 9193.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cassiope_mertensiana_9193.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Cassiope_mertensiana_9193.JPG/500px-Cassiope_mertensiana_9193.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 333,
+  "artist": "Walter Siegmund",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Cassiope mertensiana"
  },
  "white-oak": {
   "file": "File:Keeler Oak Tree - distance photo, May 2013.jpg",
@@ -7875,6 +9800,28 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Salix alba"
  },
+ "white-wood-rush": {
+  "file": "File:Luzula luzuloides (8336768327).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Luzula_luzuloides_(8336768327).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Luzula_luzuloides_%288336768327%29.jpg/500px-Luzula_luzuloides_%288336768327%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 331,
+  "artist": "Radio Tonreg from Vienna, Austria",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Luzula luzuloides"
+ },
+ "whitebark-raspberry": {
+  "file": "File:Rubusleucodermis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rubusleucodermis.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Rubusleucodermis.jpg/500px-Rubusleucodermis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 367,
+  "artist": "Stickpen",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "Rubus leucodermis"
+ },
  "whitebrush": {
   "file": "File:Aloysia gratissima - Turner Brockman - 705331883.jpeg",
   "page": "https://commons.wikimedia.org/wiki/File:Aloysia_gratissima_-_Turner_Brockman_-_705331883.jpeg",
@@ -7929,6 +9876,17 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "Harpephyllum"
+ },
+ "wild-privet": {
+  "file": "File:Wilde liguster (Ligustrum vulgare).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wilde_liguster_(Ligustrum_vulgare).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Wilde_liguster_%28Ligustrum_vulgare%29.jpg/500px-Wilde_liguster_%28Ligustrum_vulgare%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Ligustrum vulgare"
  },
  "wild-service-tree": {
   "file": "File:Sorbus torminalis Ripsdorf.jpg",
@@ -7996,6 +9954,28 @@
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "Solanum lycocarpum"
  },
+ "wood-club-rush": {
+  "file": "File:ScirpusSylvaticus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ScirpusSylvaticus.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/ScirpusSylvaticus.jpg/500px-ScirpusSylvaticus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 752,
+  "artist": "Christian Fischer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Scirpus sylvaticus"
+ },
+ "wood-meadow-grass": {
+  "file": "File:Poa.nemoralis.in.may.germany.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Poa.nemoralis.in.may.germany.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Poa.nemoralis.in.may.germany.jpg/500px-Poa.nemoralis.in.may.germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 667,
+  "artist": "Sarefo",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Poa nemoralis"
+ },
  "wood-millet": {
   "file": "File:Milium.effusum.2.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Milium.effusum.2.jpg",
@@ -8006,6 +9986,17 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "Milium effusum"
+ },
+ "woods-rose": {
+  "file": "File:Rosawoodsii.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosawoodsii.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Rosawoodsii.jpg/500px-Rosawoodsii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 375,
+  "artist": "dougwaylett",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Rosa woodsii"
  },
  "wych-elm": {
   "file": "File:RN Ulmus glabra (alnarp sweden).jpg",
@@ -8072,6 +10063,28 @@
   "license": "CC BY-SA 2.5",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "source": "Spondias mombin"
+ },
+ "yellow-oat-grass": {
+  "file": "File:Trisetum.flavescens2.-.lindsey.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Trisetum.flavescens2.-.lindsey.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/49/Trisetum.flavescens2.-.lindsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 500,
+  "height": 750,
+  "artist": "James K. Lindsey",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "Trisetum flavescens"
+ },
+ "yorkshire-fog": {
+  "file": "File:Holcus lanatus Gestreepte witbol (2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Holcus_lanatus_Gestreepte_witbol_(2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Holcus_lanatus_Gestreepte_witbol_%282%29.jpg/500px-Holcus_lanatus_Gestreepte_witbol_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 500,
+  "height": 861,
+  "artist": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "Holcus lanatus"
  },
  "za-baobab": {
   "file": "File:Adansonia za - amantedarmanin - 761679807.jpeg",

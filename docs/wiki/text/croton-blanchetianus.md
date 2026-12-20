@@ -9,6 +9,7 @@ fruit: Small, three-parted capsules
 hardiness: Frost-tender
 light: Full sun
 also: Marmeleiro, Croton blanchetianus
+photo: none
 ---
 **Croton blanchetianus**, the marmeleiro, is an aromatic shrub that forms dense thickets across Brazil's caatinga.
 

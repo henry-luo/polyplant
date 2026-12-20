@@ -9,6 +9,7 @@ fruit: Small, dry, winged achenes
 hardiness: Frost-tender
 light: Full sun
 also: Colorado, Polylepis quadrijuga
+photo: none
 ---
 **Polylepis** (*Polylepis quadrijuga*) is a twisted, red-barked tree of the Colombian páramo, one of the highest-growing trees in the northern Andes.
 

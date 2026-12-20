@@ -11,7 +11,8 @@
 // that is hosted on Commons, so the image is freely licensed. Maps, plates
 // and drawings are passed over while another candidate has a photo. To
 // choose a photo by hand, add "photo: File:Name.jpg" to the species'
-// facts in docs/wiki/text/<slug>.md.
+// facts in docs/wiki/text/<slug>.md; "photo: none" keeps a species without
+// one when no free photo of it exists, so a lookup cannot pick a wrong one.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -29,12 +30,13 @@ const photos = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const override = (id) => {
   const file = join(ROOT, 'docs/wiki/text', `${id}.md`);
   if (!existsSync(file)) return null;
-  const m = /^photo:\s*(File:.+)$/m.exec(readFileSync(file, 'utf8').split('\n---\n')[0]);
+  const m = /^photo:\s*(File:.+|none)\s*$/m.exec(readFileSync(file, 'utf8').split('\n---\n')[0]);
   return m ? m[1].trim() : null;
 };
 const wanted = presets().map((p) => ({ ...p, id: p.slug, title: p.name })).filter((p) => {
   if (arg) return arg.split(',').includes(p.id);
   const o = override(p.id);
+  if (o === 'none') return Boolean(photos[p.id]);
   return refresh || !photos[p.id] || (o && photos[p.id].file !== o);
 });
 
@@ -85,7 +87,7 @@ for (const group of chunks(titles, 50)) {
 
 // Commons: the files, with their licence and author. A file that is not on
 // Commons (a non-free image kept on Wikipedia itself) is not used.
-const files = [...new Set([...leadImage.values()].map((v) => v.file).concat(wanted.map((p) => override(p.id)).filter(Boolean)))];
+const files = [...new Set([...leadImage.values()].map((v) => v.file).concat(wanted.map((p) => override(p.id)).filter((o) => o && o !== 'none')))];
 const info = new Map();
 // Commons fills in "No machine-readable author provided. User:X assumed
 // (based on copyright claims)." when a file names no author: keep X.
@@ -111,9 +113,10 @@ for (const group of chunks(files, 50)) {
   }
 }
 
-const doubtful = [], none = [];
+const doubtful = [], none = [], kept = [];
 for (const p of wanted) {
   const o = override(p.id);
+  if (o === 'none') { kept.push(p.id); delete photos[p.id]; continue; }
   let pick = null;
   if (o) pick = info.get(o) && { ...info.get(o), source: 'chosen by hand' };
   else {
@@ -127,6 +130,7 @@ for (const p of wanted) {
 }
 const sorted = Object.fromEntries(Object.keys(photos).sort().map((k) => [k, photos[k]]));
 writeFileSync(OUT, JSON.stringify(sorted, null, 1) + '\n');
-console.log(`${wanted.length} looked up: ${wanted.length - none.length} found, ${none.length} without a photo.`);
+console.log(`${wanted.length} looked up: ${wanted.length - none.length - kept.length} found, ${none.length + kept.length} without a photo.`);
+if (kept.length) console.log(`Kept without a photo (photo: none): ${kept.join(', ')}`);
 if (none.length) console.log(`No photo: ${none.join(', ')}`);
 if (doubtful.length) console.log(`Check these (drawing, map or not a JPEG):\n  ${doubtful.join('\n  ')}`);

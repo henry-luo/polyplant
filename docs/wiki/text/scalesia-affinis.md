@@ -9,6 +9,7 @@ fruit: Small, dark achenes
 hardiness: Frost-tender
 light: Full sun
 also: Scalesia affinis
+photo: none
 ---
 **Scalesia affinis** is a shrubby Galápagos daisy, one of the few scalesias with white, petal-like rays around its flower heads.
 

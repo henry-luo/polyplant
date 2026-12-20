@@ -9,6 +9,7 @@ fruit: Flat, woody pods that split explosively
 hardiness: Frost-tender
 light: Full sun
 also: Catingueira, Cenostigma pyramidale
+photo: File:Espécie conhecida popularmente por Pau-de-Rato, em período de floração. Teresina-PI, 2017.jpg
 ---
 **Cenostigma pyramidale**, the catingueira, is one of the most common trees of Brazil's caatinga and one of the first to leaf out when the rains come.
 

@@ -8,6 +8,7 @@ flowering: Early spring; shiny, golden-brown, open flower heads
 hardiness: USDA zones 3–7
 light: Full sun to partial shade
 also: Holy grass, bison grass, Anthoxanthum nitens, Hierochloe odorata
+photo: File:Atlas roslin pl Turówka wonna 5109 7153.jpg
 ---
 **Northern sweetgrass** (*Anthoxanthum nitens*) is a fragrant grass whose dried leaves smell of vanilla and are braided and burned in Indigenous ceremonies.
 

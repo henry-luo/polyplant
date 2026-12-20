@@ -9,6 +9,7 @@ fruit: Large, woody capsules, red when ripe, filled with silky fibre
 hardiness: Frost-tender
 light: Full sun
 also: Munguba, Pseudobombax munguba
+photo: none
 ---
 **Pseudobombax munguba**, or munguba, is a tall tree of the Amazon's flooded forests, with large flowers like shaving brushes and red pods full of silky fibre.
 

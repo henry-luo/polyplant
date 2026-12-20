@@ -23,7 +23,7 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | The address bar always holds the preset and the settings you changed, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
-| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 924 presets, with a facts table and the live 3D model. 735 pages also have notes on the species and 734 a photo; the 189 imported presets get theirs later. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 924 presets, with a facts table and the live 3D model. Each page also has notes on the species, and 917 have a photo; the other 7 have no free photo of the right species. |
 
 ## Start here
 
@@ -67,7 +67,7 @@ PolyWorld's version 2 Plant recipes, which grow a plant through its botanical li
 `docs/wiki/` holds one static page per preset, plus an index with a search box. Each page shows a photo of the real plant, about 150 words on it under Description, Origin and habitat, Cultivation and Uses, a facts table and the PolyPlant model in a frame (`?embed#slug`, the viewer without its panels). A preset without a text says "No description yet."
 
 - **Text.** `docs/wiki/text/<slug>.md` holds each page's facts as `key: value` lines (`order`, `family`, `native`, `type`, `size`, `leaves`, `flowering`, `fruit`, `hardiness`, `light`, `also`, `photo`), then a `---` line, then the article in light Markdown. `[[slug]]` or `[[slug|words]]` links to another page.
-- **Photos.** `node tools/wiki-photos.mjs` finds a photo on Wikimedia Commons for each species that lacks one and records it, with its author and licence, in `docs/wiki/photos.json`. The pages link to the photos on Commons, and each caption credits its author. To choose a different photo, add `photo: File:Name.jpg` to the species' facts and run the tool again with its slug, for example `node tools/wiki-photos.mjs english-oak`. It pauses between requests to stay within Wikimedia's rate limit, so a full `--refresh` takes several minutes.
+- **Photos.** `node tools/wiki-photos.mjs` finds a photo on Wikimedia Commons for each species that lacks one and records it, with its author and licence, in `docs/wiki/photos.json`. The pages link to the photos on Commons, and each caption credits its author. To choose a different photo, add `photo: File:Name.jpg` to the species' facts and run the tool again with its slug, for example `node tools/wiki-photos.mjs english-oak`. `photo: none` keeps a species without a photo when no correct free one exists. It pauses between requests to stay within Wikimedia's rate limit, so a full `--refresh` takes several minutes.
 - **Pages.** `node tools/wiki.mjs` writes the pages, the index and `wiki.css` from the texts, the photos and the preset catalogue. `--check` lists presets without a text or photo.
 
 The wiki's text is under the MIT licence with the rest of PolyPlant. Each photo keeps its own licence, given in its caption.

@@ -9,6 +9,7 @@ fruit: Small achenes with bristles
 hardiness: Frost-tender
 light: Full sun
 also: Arnica-da-serra, candeia, Lychnophora ericoides
+photo: none
 ---
 **Lychnophora ericoides**, the arnica-da-serra, is a candelabra-shaped shrub of Brazil's rocky highlands, used as a folk arnica.
 

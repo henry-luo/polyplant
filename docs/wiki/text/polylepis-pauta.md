@@ -9,6 +9,7 @@ fruit: Small, dry achenes
 hardiness: USDA zones 8–10
 light: Full sun
 also: Pauta, Polylepis pauta
+photo: File:Polylepis pauta - Flickr - Dick Culbert.jpg
 ---
 **Polylepis pauta** is a larger Andean polylepis, with papery, red bark and leaves of several leaflets, growing in moist high-mountain forests.
 

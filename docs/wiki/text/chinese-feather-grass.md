@@ -8,6 +8,7 @@ flowering: Summer; seeds with long, twisted awns 15–18 cm
 hardiness: USDA zones 3–7
 light: Full sun
 also: Stipa grandis
+photo: none
 ---
 The **Chinese feather grass** (*Stipa grandis*) is a large bunchgrass that dominates the typical steppe of Inner Mongolia and Mongolia.
 
