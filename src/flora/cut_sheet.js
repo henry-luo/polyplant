@@ -1,4 +1,4 @@
-// Port of home_flora/cut_sheet.ls. A pierced blade can omit entire quads
+// Port of flora/cut_sheet.ls. A pierced blade can omit entire quads
 // from its generating grid. Preserve every cut at every level, sampling the
 // same boundaries on adjoining panels.
 import * as grid from '../plant/grid_distance.js';

@@ -1,4 +1,4 @@
-// Port of home_flora/tree_crop.ls. A bearing shoot keeps its original
+// Port of flora/tree_crop.ls. A bearing shoot keeps its original
 // identity through bud, flower and fruit stages. Meshes here are in units of
 // one mature fruit diameter.
 import * as g from './geometry.js';
@@ -75,12 +75,14 @@ export function suspended(unit, id, q, level = null) {
   const stem = [0.145, 0.202, 0.026];
   const bunch = n > 1;
   const along = id === 94;
-  const length = level != null && id === 879 ? 0.45 : level != null && id === 883 ? 0.32
+  const length = q.skin?.stem != null ? q.skin.stem / q.diameter : level != null && id === 879 ? 0.45 : level != null && id === 883 ? 0.32
     : level != null && trunk(id) ? 0.58 : id === 899 ? 0.43 : along ? 10.5 : id === 133 ? 3.66
     : bunch ? 3.15 : trunk(id) ? 0.84 : id === 879 ? 1.19 : 0.52;
   const width = id === 899 ? 0.91 : along ? 0.68 : [880, 891].includes(id) ? 1.48 : 1.12;
   const r = trunk(id) || q.diameter > 0.15 ? 0.067 : 0.038;
-  const axis = level == null ? g.tube([m.ZERO, mul(m.UP, length)], [r, r * 0.66], 5, stem)
+  // The calibrated skins have a shallow stem cavity. Seat the stalk inside it.
+  const socket = q.skin == null ? 0.0 : 0.075;
+  const axis = level == null ? g.tube([m.ZERO, mul(m.UP, length + (bunch ? 0.0 : socket))], [r, r * 0.66], 5, stem)
     : peduncle(id, length, r, stem, level);
   const heads = range(0, n - 1).flatMap((i) => {
     const a = m.TURN * i, w = along ? 0.19 : 0.46;
@@ -89,7 +91,7 @@ export function suspended(unit, id, q, level = null) {
     return [...(bunch && level != null ? [
       g.stalk([top, sub(add(top, mul(sub(end, top), 0.55)), mul(m.UP, 0.11)), end, add(end, mul(m.UP, 0.049))],
         [r * 0.82, r * 0.53, r * 0.44, r * 0.63], [8, 5, 4][level], mul(stem, 0.69), mul(stem, 1.23))]
-      : bunch ? [g.tube([top, end], [r * 0.71, r * 0.42], 4, stem)] : []),
+      : bunch ? [g.tube([top, add(end, mul(m.UP, socket))], [r * 0.71, r * 0.42], 4, stem)] : []),
       moved(unit, end, a, bunch ? -0.21 : trunk(id) ? -0.51 : 0.0,
         bunch ? 0.88 + 0.19 * g.random(i + 9) : 1.0, bunch ? 0.78 + 0.26 * g.random(i + 17) : 1.0)];
   });

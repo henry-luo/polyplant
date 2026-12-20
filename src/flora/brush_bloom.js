@@ -1,4 +1,4 @@
-// Port of home_flora/brush_bloom.ls: TreeGen nature/brush.js. Preserve the
+// Port of flora/brush_bloom.ls: TreeGen nature/brush.js. Preserve the
 // draw cursor across the petals, receptacle and anthers. All grids of a
 // flower form one attachment.
 import * as b from '../botany/brush.js';

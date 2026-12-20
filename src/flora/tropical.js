@@ -1,4 +1,4 @@
-// Port of home_flora/tropical.ls: attached tropical flowers and hanging
+// Port of flora/tropical.ls: attached tropical flowers and hanging
 // racemes from nature/canopy.js.
 import * as b from '../botany/brush.js';
 import * as m from '../botany/mesh.js';

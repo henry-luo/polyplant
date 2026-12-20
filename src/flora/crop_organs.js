@@ -1,4 +1,4 @@
-// Port of the sunflower head of home_flora/crop_organs.ls: crop flowers
+// Port of the sunflower head of flora/crop_organs.ls: crop flowers
 // and fruit grown on a Plant crop. Fruit, pods and trusses belong to
 // crop forms that PolyPlant does not port.
 import * as life from '../botany/reproduction.js';

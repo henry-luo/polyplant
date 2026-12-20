@@ -1,4 +1,4 @@
-// Port of home_flora/rind.ls. A continuous rind of interlocking polygons.
+// Port of flora/rind.ls. A continuous rind of interlocking polygons.
 // Neighbours project the same corner onto the fruit, but own their normals
 // on either side of a furrow. +Y runs from stalk to blossom scar. All
 // lengths are in fruit diameters.

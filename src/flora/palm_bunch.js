@@ -1,10 +1,11 @@
-// Port of home_flora/palm_bunch.ls. Inflorescences are carried by the crown.
+// Port of flora/palm_bunch.ls. Inflorescences are carried by the crown.
 // A leaflet supplies a stable shoot ID. The stalk and its rig link start at
 // the base of the frond. All distances here are metres, with +Z pointing away
 // from the stem.
 import * as tr from '../lambda/scene/transform.js';
 import * as g from './geometry.js';
 import * as crop from './tree_crop.js';
+import * as orchard_skin from './orchard_skin.js';
 import * as m from '../botany/mesh.js';
 import * as life from '../botany/reproduction.js';
 import { add, sub, mul, pow, min, range, unique, or, idiv } from '../lambda/core.js';
@@ -89,16 +90,17 @@ function strand(spec, i) {
   });
   return m.merge([axis, ...beads]);
 }
-function coconuts(unit, tip, stem) {
+function coconuts(unit, tip, stem, ripe) {
   const stems = range(0, 4).flatMap((i) => {
     const a = i * m.TURN;
-    const end = add(tip, g.radial(a, i === 0 ? 0.0 : 0.155, -0.25 + 0.052 * i));
-    return [g.tube([tip, end], [0.022, 0.018], 7, stem),
+    const reach = i === 0 ? 0.0 : ripe ? 0.24 + 0.022 * i : 0.155;
+    const end = add(tip, g.radial(a, reach, ripe ? -0.31 + 0.052 * i : -0.25 + 0.052 * i));
+    return [g.tube([tip, end], ripe ? [0.014, 0.011] : [0.022, 0.018], 7, stem),
       crop.moved(unit, end, a, i === 0 ? PI : 2.41 + 0.19 * g.random(i), 1 - 0.024 * i, 0.87 + 0.05 * i)];
   });
   return m.merge(stems);
 }
-export function template(s, form, sex, low, id) {
+export function template(s, form, sex, low, id, level = null) {
   const bloom = life.progress(s) === 0, male = sex === 'male';
   const nut = form === 'coconut', dates = form === 'date';
   const paired = male && form === 'palm';
@@ -120,14 +122,18 @@ export function template(s, form, sex, low, id) {
     const j = idiv(i, 3);
     return x * (0.71 + 0.023 * idiv(j, 9) + 0.13 * cos((j % 9) * PI * 0.25));
   });
-  const unit = drupe(s, form, bloom, male, low, v);
+  const husk = nut && !bloom && !male ? orchard_skin.profile(id) : null;
+  const source = husk == null ? null : orchard_skin.mesh(husk, s, or(level, low ? 1 : 0));
+  const unit = source == null ? drupe(s, form, bloom, male, low, v)
+    : { ...source, positions: mul(source.positions, husk.width) };
   const amber = dates && !bloom ? { ...unit, colors: unit.colors.map((x, j) => x * (j % 3 === 1 ? 1.33 : 1.0)) } : null;
   const spec = { tip, stem, amber, rows, count: nut ? 21 : count, unit, paired, male,
     depth: depth * (male ? 0.81 : 1.0), width: width * (male ? 1.34 : 1.0) };
-  const core = nut && !male ? coconuts(unit, tip, stem) : m.merge(range(0, rows - 1).map((i) => strand(spec, i)));
+  const core = nut && !male ? coconuts(unit, tip, stem, husk != null) : m.merge(range(0, rows - 1).map((i) => strand(spec, i)));
   const b = male && !dates ? core : m.merge([{ ...stalk, colors: skin }, core]);
   const total = rows * count;
-  return { ...b, flowers: male && nut ? 240 * total : paired ? 2 * total : total,
+  return { ...b, ...(husk == null ? {} : { clusterIndex: stalk.indices.length, clusterVertex: idiv(stalk.positions.length, 3) }),
+    flowers: male && nut ? 240 * total : paired ? 2 * total : total,
     center: sub(tip, [0, depth * 0.48, 0]), radius: depth * 0.66,
     colors: pow(b.colors, 2.2), uvs: range(1, idiv(b.positions.length, 3)).flatMap(() => [0.5, 0.9375]) };
 }

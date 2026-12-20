@@ -1,4 +1,4 @@
-// Port of home_flora/orchard_fruit.ls. Lengths in mm. The stalk meets the
+// Port of flora/orchard_fruit.ls. Lengths in mm. The stalk meets the
 // proximal pole at the origin. Grid longitude runs clockwise, so the seam
 // sits on the shaded side.
 import * as life from '../botany/reproduction.js';

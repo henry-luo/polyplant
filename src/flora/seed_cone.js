@@ -1,4 +1,4 @@
-// Port of home_flora/seed_cone.ls. Ovuliferous scales follow a spiral
+// Port of flora/seed_cone.ls. Ovuliferous scales follow a spiral
 // around the rachis. Each thick scale has a narrow heel, a flared shield and
 // a raised umbo. The free edge rotates away from the axis as the cone dries.
 import * as g from './geometry.js';

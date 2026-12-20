@@ -1,4 +1,4 @@
-// Port of home_flora/mesh_batch.ls. PolyWorld sends numerical queries to the
+// Port of flora/mesh_batch.ls. PolyWorld sends numerical queries to the
 // native helper in tools/mesh_fit.cpp. PolyPlant runs the same queries in
 // the JavaScript port of that helper (../fit/mesh_fit.js).
 import { run } from '../fit/mesh_fit.js';

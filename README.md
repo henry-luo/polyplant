@@ -136,7 +136,7 @@ Plant is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and
 - **One module per source.** `src/plant/wood.js` is `plant/wood.ls`, with the same functions in the same order. The first comment of each module names its source, so a sync ports only the diffs of the files that changed. `src/botany/` holds the shared botany modules, `src/flora/` the Flora organs that Plant uses for flowers and fruit, `src/fit/` the organ fitter, and `src/lambda/` the small part of Lambda's runtime that the ports rely on.
 - **Tracking.** `sync.json` records the source commit and a hash of every source and data file as last ported. `node tools/sync.mjs status --source <checkout>` lists the sources that have changed since. `node tools/sync.mjs data` copies and derives the JSON tables, and `node tools/sync.mjs mark` records a finished sync.
 - **Coverage.** `node tools/presets.mjs --source <checkout>` grows every Plant preset with the current port and rewrites `data/plant/presets.json`. Run `node tools/sync.mjs data` afterwards to refresh the catalogue rows in `data/plant/species.json`.
-- **Parity.** `tests/parity.sh plant <ids>` grows the same presets in PolyWorld, through the Lambda harness in `tests/lambda/`, and in PolyPlant, through its mirror in `tests/harness/`, and compares the two numerically, painted textures included (relative tolerance, default 1e-6). `STAGE` sets the bloom stage. All 54 Kitchen Garden presets match PolyWorld to within 3e-11, at their default stage and when flowering (60), fruiting (160) and dry (250). The other Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. For the previous sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones matched PolyWorld to within 3e-14, including their painted textures.
+- **Parity.** `tests/parity.sh plant <ids>` grows the same presets in PolyWorld, through the Lambda harness in `tests/lambda/`, and in PolyPlant, through its mirror in `tests/harness/`, and compares the two numerically, painted textures included (relative tolerance, default 1e-6). `STAGE` sets the bloom stage. All 54 Kitchen Garden presets match PolyWorld to within 3e-11, at their default stage and when flowering (60), fruiting (160) and dry (250). The other Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. For the previous sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones matched PolyWorld to within 3e-14, including their painted textures. The latest sync updated the shared Flora organs and the fruit skins of the orchard trees; 10 presets, among them five orchard trees and three flowering shrubs, match PolyWorld to within 3e-12.
 
 ```bash
 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 407,1800,1850
@@ -156,7 +156,7 @@ src/
   plant.js            recipe → specimen, and the preset catalogue
   plant/             Plant generator, one module per plant/*.ls
   botany/             shared organ, patch and brush geometry (botany/*.ls)
-  flora/              Flora organs that Plant mounts (home_flora/*.ls)
+  flora/              Flora organs that Plant mounts (flora/*.ls)
   fit/                organ fitter (port of the native mesh_fit helper)
   lambda/             Lambda runtime helpers used by the ports
   viewer/             three.js scene, page logic and generator worker

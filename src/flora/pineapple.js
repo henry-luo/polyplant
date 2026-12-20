@@ -1,4 +1,4 @@
-// Port of home_flora/pineapple.ls. Both Ananas forms carry a spiral of
+// Port of flora/pineapple.ls. Both Ananas forms carry a spiral of
 // persistent bracts. Each eye has its own bevel, recessed flower scar and a
 // pointed scale below it.
 import * as g from './geometry.js';

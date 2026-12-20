@@ -33,7 +33,9 @@ const STATE = join(ROOT, 'sync.json');
 // JSON data copied from PolyWorld, with plain owner tags (catalogue.mjs).
 const DATA = {
   'data/botany/shared.json': 'botany/shared.json',
-  'data/flora/seed_profiles.json': 'home_flora/seed_profiles.json',
+  'data/flora/cultivars.json': 'flora/cultivars.json',
+  'data/flora/exotics.json': 'flora/exotics.json',
+  'data/flora/seed_profiles.json': 'flora/seed_profiles.json',
   'data/plant/rules.json': 'plant/rules.json',
   'data/plant/woody.json': 'plant/woody.json',
 };
@@ -53,7 +55,7 @@ function modules() {
   const map = {};
   for (const path of walk(join(ROOT, 'src'))) {
     const head = readFileSync(path, 'utf8').split('\n').slice(0, 3).join(' ');
-    const m = /port of (?:the [^.]*?)?((?:home_flora|botany|plant)\/[\w/]+\.(?:ls|cpp|hpp))/i.exec(head);
+    const m = /port of (?:the [^.]*?)?((?:flora|botany|plant)\/[\w/]+\.(?:ls|cpp|hpp))/i.exec(head);
     if (m) map[relative(ROOT, path)] = m[1];
   }
   return map;
@@ -78,7 +80,7 @@ function derived() {
   const grown = new Set(presets.grown);
   return { 'data/plant/species.json': JSON.stringify(catalogue(SOURCE).filter((sp) => grown.has(sp.id))) + '\n' };
 }
-const AREAS = () => [upstream(SOURCE, 'plant/').slice(0, -1), 'botany', 'home_flora'];
+const AREAS = () => [upstream(SOURCE, 'plant/').slice(0, -1), 'botany', 'flora'];
 function sourceCommit() {
   // A clean export of one commit has no git metadata of its own.
   if (COMMIT != null) return { commit: COMMIT, dirty: false };

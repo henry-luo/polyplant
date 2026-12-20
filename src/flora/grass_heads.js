@@ -1,4 +1,4 @@
-// Port of home_flora/grass_heads.ls. Grass inflorescences in the host's
+// Port of flora/grass_heads.ls. Grass inflorescences in the host's
 // unit-height frame. The stalk supplies a tip and tangent, so a plume stays
 // joined even on a bending reed.
 import * as m from '../botany/mesh.js';

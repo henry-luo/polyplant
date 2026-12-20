@@ -1,4 +1,4 @@
-// Port of home_flora/tools/mesh_fit.cpp. Batch query for indexed
+// Port of flora/tools/mesh_fit.cpp. Batch query for indexed
 // triangle meshes. Each instance has an ordered list of admissible local
 // rotations/scales, supplied by the caller. Keep the first clear pose and
 // insert its transformed triangles into the fixed set.

@@ -1,4 +1,4 @@
-// Port of home_flora/harvest_organs.ls. Fruiting organs in the same local
+// Port of flora/harvest_organs.ls. Fruiting organs in the same local
 // +Y frame as the garden flowers.
 import * as g from './geometry.js';
 import * as p from './petals.js';

@@ -1,4 +1,4 @@
-// Port of home_flora/tropical_fruit.ls. Botanical detail for the fruit
+// Port of flora/tropical_fruit.ls. Botanical detail for the fruit
 // cluster that Plant isolates. Local +Y runs down the peduncle. Sizes are
 // multiples of the mature fruit diameter.
 import * as m from '../botany/mesh.js';

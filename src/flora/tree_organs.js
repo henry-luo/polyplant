@@ -1,4 +1,4 @@
-// Port of home_flora/tree_organs.ls: TreeGen grow.js fruiting shoots.
+// Port of flora/tree_organs.ls: TreeGen grow.js fruiting shoots.
 // Specify local growth frames. The host keeps the supporting shoot and RNG.
 import * as rng from '../botany/random.js';
 import * as m from '../botany/mesh.js';

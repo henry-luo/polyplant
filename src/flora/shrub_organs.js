@@ -1,4 +1,4 @@
-// Port of home_flora/shrub_organs.ls: TreeGen plants/shrub.js. Plan flower
+// Port of flora/shrub_organs.ls: TreeGen plants/shrub.js. Plan flower
 // and fruit cards in leaf-stream order. Each blade reserves its three tint
 // and curl draws at shade.
 import * as rng from '../botany/random.js';

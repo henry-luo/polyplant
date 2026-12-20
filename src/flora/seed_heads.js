@@ -1,4 +1,4 @@
-// Port of home_flora/seed_heads.ls. The same mesh feeds the standalone
+// Port of flora/seed_heads.ls. The same mesh feeds the standalone
 // Flora specimen and each attached Plant shoot. Only the host converts
 // millimetres to world metres.
 import * as profiles from '../botany/seed_profiles.js';

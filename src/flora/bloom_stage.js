@@ -1,4 +1,4 @@
-// Port of home_flora/bloom_stage.ls. A single clock per flowering site.
+// Port of flora/bloom_stage.ls. A single clock per flowering site.
 // Order sites once, before splitting a flower into petal instances. Neither
 // mesh reduction nor colour edits reroll it.
 import * as seeds from '../botany/seed_profiles.js';

@@ -1,4 +1,4 @@
-// Port of home_flora/tree_cycle.ls. Flowering woody plants use the
+// Port of flora/tree_cycle.ls. Flowering woody plants use the
 // original shoot IDs. A crossed pair of cards or a whorl of petals shares
 // a single insertion, even after LOD.
 import * as seeds from '../botany/seed_profiles.js';
@@ -17,6 +17,7 @@ import * as tropical from './tropical_fruit.js';
 import * as fruit from './fruit.js';
 import * as floral from './florist_bloom.js';
 import * as orchard from './tree_fruit.js';
+import * as orchard_skin from './orchard_skin.js';
 import * as common from '../botany/crown.js';
 import { add, mul, pow, max, min, idiv, range, cumsum, fill, or } from '../lambda/core.js';
 
@@ -108,12 +109,16 @@ function flower(sp, q, sex, s) {
   if (t < 0.35) return floral.oval([0, 12, 0], 8 + 10 * t, 14 + 11 * t, p.mix(p.GREEN, c, 0.22 + t), 8);
   return g.merge(corolla);
 }
-function template(sp, q, s, sex, biology, coarse) {
+function template(sp, q, s, sex, biology, coarse, level = 0) {
   const bearing = life.progress(s) > 0 && life.fertile(sex);
   const cfg = { ...s, species: sp.name };
-  const linear = bearing && (orchard.known(sp.name) || [96, 97].includes(sp.id));
+  const calibrated = bearing && q.skin != null;
+  const linear = !calibrated && bearing && (orchard.known(sp.name) || [96, 97].includes(sp.id));
   let raw;
-  if (linear) {
+  if (calibrated) {
+    const tint = sp.diff?.tips != null && s.tips !== sp.diff.tips ? pow(m.linear(s.tips), 1.0 / 2.2) : null;
+    raw = orchard_skin.mesh(q.skin, { ...s, fruitTint: tint }, level);
+  } else if (linear) {
     const dir = m.UP;
     const item = { ...common.unit_shoot(cfg), dir, size: 1.25 * life.scale(s) };
     // A number of the original trees use green shoot tips or a
@@ -128,7 +133,7 @@ function template(sp, q, s, sex, biology, coarse) {
   } else if (sex === 'male' && biology.male != null) raw = male_cluster(biology);
   else if (sex === 'male' && ['palm', 'date'].includes(q.form)) raw = male_cluster({ male: 'spikelet', count: 18 });
   else raw = flower(sp, q, sex, s);
-  const gain = linear ? 1.0 : bearing ? 0.5 / q.r : biology.male != null && sex === 'male' ? 0.012
+  const gain = linear || calibrated ? 1.0 : bearing ? 0.5 / q.r : biology.male != null && sex === 'male' ? 0.012
     : q.diameter > 0.08 ? 0.006 : 0.012;
   const colors = linear ? raw.colors : raw.colors.map((c) => max(c, 0.0) ** 2.2);
   const unit = { ...raw, positions: mul(raw.positions, gain), colors };
@@ -145,7 +150,8 @@ function instance(item, mesh, s, q) {
     : hanging ? 2.92 : mesh.reach != null ? 2.64 + 0.47 * g.random(item.slot)
     : ['acorn', 'nut', 'samara', 'ash', 'date', 'palm', 'coconut'].includes(q.form) ? 2.78 : 2.13 + 0.79 * g.random(item.slot);
   const scale = q.seedHead != null ? 0.001 * or(s.organSize, 1.0) * (0.96 + 0.08 * g.random(item.slot + 51))
-    : (q.diameter * (0.86 + 0.23 * g.random(item.slot + 51)) * or(s.organSize, 1.0)) / or(q.cardSize, 1.0);
+    : (q.diameter * (q.skin != null ? 0.94 + 0.12 * g.random(item.slot + 51) : 0.86 + 0.23 * g.random(item.slot + 51)) *
+      or(s.organSize, 1.0)) / or(q.cardSize, 1.0);
   const yaw = q.form === 'amazon' ? Math.atan2(item.base[0], item.base[2]) : item.angle == null ? angle : item.angle;
   const draw = crop.moved(mesh, item.base, yaw, pitch, scale, 1.0);
   if (mesh.reach == null) return draw;
@@ -161,12 +167,14 @@ export function grow(sp, model, skip = [], separate = false) {
   const seed = seeds.find(sp.id);
   const cone = seed?.scales != null;
   const shaped = cone || (seed != null && life.progress(s) > 0);
+  const palm = bunch.supported(sp.id);
+  const measured = !shaped && life.progress(s) > 0 ? orchard_skin.profile(sp.id) : null;
   const q = shaped ? { form: cone ? 'cone' : life.profile(sp.id).form, seedHead: seed, diameter: seed.width * 0.001 }
+    : measured != null && !palm ? { ...life.profile(sp.id), diameter: measured.width, skin: measured, cardSize: sp.diff?.organSize }
     : { ...life.profile(sp.id), cardSize: crop.tree(sp) ? sp.diff?.organSize : null };
   const biology = cone ? { sex: 'female' } : system(sp, q, s);
   const layout = st.bloomSlots != null ? st : plan(sp, model);
   const ids = layout.bloomSlots;
-  const palm = bunch.supported(sp.id);
   const frames = st.leafFrames;
   const rows = new Map(range(0, n - 1).map((i) => [String(Math.trunc(frames[11 * i])), i]));
   const types = biology.male != null && s.bloomStage <= 100 ? [biology.sex, 'male']
@@ -179,8 +187,8 @@ export function grow(sp, model, skip = [], separate = false) {
   const bases = new Map(types.map((sex) => [sex,
     shaped ? heads.build(seed, s, min(2, level + 1))
     : tropicalFruit ? tropical.cluster(sp.id, s, min(2, level + 1))
-    : palm ? bunch.template(s, q.form, sex, lod < 0.5, sp.id)
-    : template(sp, q, s, sex, biology, lod < 0.5)]));
+    : palm ? bunch.template(s, q.form, sex, lod < 0.5, sp.id, measured == null ? null : min(2, level + 1))
+    : template(sp, q, s, sex, biology, lod < 0.5, min(2, level + 1))]));
   const items = [];
   for (const slot of ids)
     for (const sex of types) {
@@ -201,9 +209,11 @@ export function grow(sp, model, skip = [], separate = false) {
     front = depth.indexOf(max(depth));
   }
   let draws = crown;
-  if (!(!(shaped || tropicalFruit) || level === 2 || items.length === 0)) {
-    const fine = shaped ? heads.build(seed, s, level) : tropical.cluster(sp.id, s, level);
-    draws = crown.map((d, i) => (i === front ? instance(items[i], fine, s, q) : d));
+  if (!(!(shaped || tropicalFruit || measured != null) || level === 2 || items.length === 0)) {
+    const fine = shaped ? heads.build(seed, s, level) : tropicalFruit ? tropical.cluster(sp.id, s, level)
+      : palm ? bunch.template(s, q.form, items[front].sex, lod < 0.5, sp.id, level)
+      : template(sp, q, s, items[front].sex, biology, lod < 0.5, level);
+    draws = crown.map((d, i) => (i !== front ? d : palm ? bunch.draw(items[i], fine, s) : instance(items[i], fine, s, q)));
   }
   const layer = model.groups[1], src = layer.mesh;
   const count = or(st.hostIndices, src.indices.length);
@@ -236,15 +246,19 @@ export function grow(sp, model, skip = [], separate = false) {
       produce: e.produce.map((x) => ({ ...x, firstIndex: x.firstIndex + b.indices.length - count })) })) };
   // Fit the entire selected draw, including a pod tip, the peduncle
   // and side sprays. A radius based on one fruit clips long bunches.
+  const selected = draws[front] ?? null;
+  const cluster = selected?.clusterIndex ?? null;
   let fit = null;
-  if (!(items.length === 0 || palm || (!shaped && !crop.tree(sp)))) {
-    const points = draws[front].positions;
+  if (!(items.length === 0 || (measured == null && (palm || (!shaped && !crop.tree(sp)))))) {
+    const points = cluster == null ? selected.positions : selected.positions.slice(3 * selected.clusterVertex);
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < points.length; i += 3)
       for (let c = 0; c < 3; c++) { const x = points[i + c]; if (x < lo[c]) lo[c] = x; if (x > hi[c]) hi[c] = x; }
-    fit = [...mul(add(lo, hi), 0.5), max([hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]]) * 0.65, ...(draws[front].focus?.slice(4, 7) ?? [])];
+    fit = [...mul(add(lo, hi), 0.5), max([hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]]) * 0.65, ...(selected.focus?.slice(4, 7) ?? [])];
   }
-  const detail = { ...(tropicalFruit ? { fruitLevel: level } : {}), ...(layout.bloomSupports == null ? {} : { rigAnchors: items.flatMap((a) => layout.bloomSupports[String(a.slot)].rig) }),
+  const detail = { ...(tropicalFruit ? { fruitLevel: level } : {}),
+    ...(measured != null ? { rindFinish: measured.rind } : {}),
+    ...(cluster != null ? { fruitPreviewRange: [f[front] + cluster, f[front + 1] - f[front] - cluster] } : {}), ...(layout.bloomSupports == null ? {} : { rigAnchors: items.flatMap((a) => layout.bloomSupports[String(a.slot)].rig) }),
     rigDetails: items.flatMap((a, i) => [v[i], a.row]), organCount: items.length,
     ...(items.length === 0 ? {} : { organRange: [f[front], f[front + 1] - f[front]],
       organFocus: or(fit, or(draws[front].focus, [...items[front].base, q.diameter * 1.48, 0.24, 0.38, 1.0])) }) };

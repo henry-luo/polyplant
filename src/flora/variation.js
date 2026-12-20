@@ -1,4 +1,4 @@
-// Port of home_flora/variation.ls. A detail seed is independent of the
+// Port of flora/variation.ls. A detail seed is independent of the
 // planting layout. Index each channel directly so adding a mark cannot
 // change the next organ's growth.
 import * as batch from './mesh_batch.js';

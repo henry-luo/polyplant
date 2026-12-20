@@ -1,4 +1,4 @@
-// Port of home_flora/tree_fruit.ls: TreeGen tree-blooms.js fruitProfiles
+// Port of flora/tree_fruit.ls: TreeGen tree-blooms.js fruitProfiles
 // and plants/surfaces.js bead.
 import * as m from '../botany/mesh.js';
 import * as s from '../botany/patch.js';

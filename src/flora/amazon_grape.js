@@ -1,4 +1,4 @@
-// Port of home_flora/amazon_grape.ls. Pourouma cecropiifolia. Paired
+// Port of flora/amazon_grape.ls. Pourouma cecropiifolia. Paired
 // lateral sprays carry short pedicels. Local +Y runs down the hanging
 // panicle. Units are mature fruit diameters.
 import * as g from './geometry.js';

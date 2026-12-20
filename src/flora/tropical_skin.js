@@ -1,4 +1,4 @@
-// Port of home_flora/tropical_skin.ls. Relief on tropical fruits. Use
+// Port of flora/tropical_skin.ls. Relief on tropical fruits. Use
 // staggered rows so the ridges of adjacent scales interlock. Keep the
 // surface continuous, including the back seam.
 import * as g from './geometry.js';

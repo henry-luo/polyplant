@@ -1,4 +1,4 @@
-// Port of home_flora/geometry.ls. Y up, millimetres. Matrices use the same
+// Port of flora/geometry.ls. Y up, millimetres. Matrices use the same
 // column order in Scene and glTF.
 import * as batch from './mesh_batch.js';
 import * as v from '../lambda/scene/camera.js';

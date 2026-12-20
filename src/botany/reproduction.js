@@ -3,7 +3,15 @@
 // last column (diameter in metres). Keep identities explicit. A common name
 // containing "apple" or "berry" is not a reliable indication of either fruit
 // anatomy or sexual system.
-import { add, mul, sub, range, error } from '../lambda/core.js';
+import { add, mul, sub, range, error, or } from '../lambda/core.js';
+import CULTIVARS_DATA from '../../data/flora/cultivars.json' with { type: 'json' };
+import EXOTICS_DATA from '../../data/flora/exotics.json' with { type: 'json' };
+
+export const CULTIVARS = CULTIVARS_DATA;
+export const EXOTICS = EXOTICS_DATA;
+// Shared fruit morphology is independent of taxonomy and colour inheritance.
+const ANALOGUES = new Map(EXOTICS.map((q) => [q.id, q.fruitLike]));
+export const PARENTS = new Map(CULTIVARS.map((q) => [q.id, q.parent]));
 
 const TYPES = [
   ['round', 32, 46, [0.75, 0.54, 0.26], 0.084, [1187]],
@@ -100,7 +108,7 @@ const TYPES = [
 ];
 const LOOKUP = new Map();
 for (const q of TYPES) for (const id of q[5]) LOOKUP.set(String(id), { form: q[0], r: q[1], h: q[2], color: q[3], diameter: q[4] });
-export const profile = (id) => LOOKUP.get(String(id)) ?? null;
+export const profile = (id) => LOOKUP.get(or(PARENTS.get(String(id)), or(ANALOGUES.get(String(id)), String(id)))) ?? null;
 const SEPARATE = ['campion', 'winterberry', 'israeli-ruscus', 1706, 1710, 1715, 1816, 1840, 1907, 1923, 1925, 1926, 1929, 2, 94, 132, 292, 812, 813, 814, 815, 824, 30, 42, 54, 63, 73, 82, 303, 511, 574, 582, 652, 659, 822, 826, 849, 900, 910, 945, 946, 954, 955, 987, 1109, 1125, 1203, 1251, 1252, 1254, 1331, 1393, 1400];
 export const separate = (id) => SEPARATE.includes(id);
 export function plant_sex(id, options) {

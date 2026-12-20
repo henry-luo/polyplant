@@ -1,4 +1,4 @@
-// Port of the shared types in home_flora/tools/mesh_fit.cpp: Vec, Box,
+// Port of the shared types in flora/tools/mesh_fit.cpp: Vec, Box,
 // Frame and the numeric Input reader. The C++ helper is compiled with
 // floating-point contraction off, so plain JavaScript arithmetic in the same
 // order reproduces it (up to the platform's sin/cos/exp/pow).

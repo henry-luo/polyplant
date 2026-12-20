@@ -1,4 +1,4 @@
-// Port of home_flora/seed_nut.ls. Female reproductive units in the same
+// Port of flora/seed_nut.ls. Female reproductive units in the same
 // insertion frame as seed cones. The husk moves as a set of valves. Its
 // spines use the very same surface function so that opening the burr cannot
 // strand them in mid-air.

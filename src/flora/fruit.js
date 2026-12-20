@@ -1,4 +1,4 @@
-// Port of home_flora/fruit.ls. One mesh per fruit type, with the stalk at
+// Port of flora/fruit.ls. One mesh per fruit type, with the stalk at
 // local zero. Keep calyx, ribs, seeds and style scar together through fitting
 // and distance sampling.
 import * as orchard from './orchard_fruit.js';

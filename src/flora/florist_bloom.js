@@ -1,4 +1,4 @@
-// Port of home_flora/florist_bloom.ls. Flower-local coordinates. The origin
+// Port of flora/florist_bloom.ls. Flower-local coordinates. The origin
 // is the pedicel insertion and +Y is the outward normal. Keep bilateral
 // markings in the tepal's own frame.
 import * as g from './geometry.js';

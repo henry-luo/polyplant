@@ -1,4 +1,4 @@
-// Port of home_flora/growth.ls. Stage D. A blade is a stiff lamina on a
+// Port of flora/growth.ls. Stage D. A blade is a stiff lamina on a
 // compliant joint. Use the Stage C curvature as its rest shape. Contact
 // forces only rotate the whole assembly.
 import { add, sub, mul, div, max, min, sum, range } from '../lambda/core.js';

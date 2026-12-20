@@ -1,4 +1,4 @@
-// Port of home_flora/levels.ls. Decimate along the generating grid. Never
+// Port of flora/levels.ls. Decimate along the generating grid. Never
 // decimate across a component boundary. Carry the end rings and the organ
 // midline at every mesh level.
 import * as grid from '../plant/grid_distance.js';
@@ -58,8 +58,11 @@ function strip(m, p, start, first, level, tile, small, blade, spine) {
   const fine = small && level === 2 && !blade;
   // For a shared botanical template, instance count says nothing about
   // projected size. Retain blade margins, rib crests and the crown rings.
-  const rule = level === 0 ? null : m.samples?.[level - 1] ?? null;
-  const lines = rule != null ? (rule.crown ? [...samples(rows - 3, level, rule.y), rows - 2, rows - 1, rows] : samples(rows, level, rule.y))
+  const defaults = level === 0 ? null : m.samples?.[level - 1] ?? null;
+  const rule = sweep && defaults?.wire != null ? defaults.wire : closed && cols <= 12 && defaults?.bead != null ? defaults.bead : defaults;
+  // A flowering sweep may carry insertion and curvature samples after the
+  // five standard patch fields. Use the original rows at L0.
+  const lines = level > 0 && sweep && p.length > 5 ? p[5] : rule != null ? (rule.crown ? [...samples(rows - 3, level, rule.y), rows - 2, rows - 1, rows] : samples(rows, level, rule.y))
     : fine && sweep && rows === 2 && spine ? [0, rows] : fine && !closed && rows > 2 ? [0, idiv(rows, 2), rows]
     : samples(rows, level, blade ? (level === 1 ? 9 : 6) : sweep ? 3 : level === 1 ? 6 : 3);
   const ys = level > 0 && blade && rows > 10 ? adapt(m, start, w, lines) : lines;
@@ -81,6 +84,22 @@ function strip(m, p, start, first, level, tile, small, blade, spine) {
       else indices.push(k, b, k + 1, k + 1, b, b + 1);
     }
   return { ids, indices, uvs, rows: h, cols: l, sweep, closed };
+}
+// Widen the sampled cross section of a rolled ray about its centre. Leave
+// the receptacle and disc (closed grids) unmodified.
+function profile_positions(m, strips, factor) {
+  return strips.flatMap((s) => {
+    if (s.closed || s.rows === 0) return triples(m.positions, s.ids);
+    const out = [];
+    const n = s.cols + 1;
+    for (let i = 0; i <= s.rows; i++) {
+      const start = i * n;
+      const row = triples(m.positions, s.ids.slice(start, start + n));
+      const center = [0, 1, 2].map((c) => sum(span(0, s.cols).map((j) => row[j * 3 + c])) / n);
+      row.forEach((v, k) => out.push(v * factor + center[k % 3] * (1.0 - factor)));
+    }
+    return out;
+  });
 }
 function triples(values, ids) {
   const out = new Array(ids.length * 3);
@@ -135,11 +154,12 @@ export function mesh(m, level, tile, kind = '', instances = 1, native = false) {
     if (!native || s.sweep) ids.push(...s.ids);
     else for (let i = 0; i <= s.rows; i++) for (let j = 0; j <= s.cols; j++) ids.push(s.ids[i * (s.cols + 1) + s.cols - j]);
   }
+  const factor = level > 0 ? m.samples?.[level - 1]?.width ?? null : null;
   const offsets = cumsum([0, ...strips.map((s) => s.ids.length)]);
   const out = {};
   if (native) out.patchGrids = strips.flatMap((s, i) => [s.rows, s.cols, 67 + (s.closed || s.sweep ? 8192 : 0) + (spine && i > 0 ? 4096 : 0)]);
   if (boundary != null) out.bodyFaces = sum(strips.filter((s, i) => i < boundary).map((s) => idiv(s.indices.length, 3)));
-  out.positions = triples(m.positions, ids);
+  out.positions = factor == null || native ? triples(m.positions, ids) : profile_positions(m, strips, factor);
   out.normals = triples(m.normals, ids);
   out.colors = triples(m.colors, ids);
   out.indices = strips.flatMap((s, i) => s.indices.map((x) => x + offsets[i]));

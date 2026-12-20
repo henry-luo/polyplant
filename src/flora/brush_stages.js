@@ -1,8 +1,9 @@
-// Port of home_flora/brush_stages.ls. Brush flowers are contiguous, tagged
+// Port of flora/brush_stages.ls. Brush flowers are contiguous, tagged
 // grids. Change an entire head around its stalk insertion before generating
 // normals and separating materials.
 import * as life from '../botany/reproduction.js';
 import * as flowers from './brush_bloom.js';
+import * as capsules from './orchid_capsules.js';
 import * as bloom from './bloom_stage.js';
 import * as b from '../botany/brush.js';
 import * as m from '../botany/mesh.js';
@@ -55,9 +56,10 @@ function ripen(parts, at, s) {
     ...q, points: q.points.map((pt) => ({ ...pt, p: add(at, mul(sub(pt.p, at), scale)), c: life.color(s, [0.12, 0.33, 0.025], pt.c, [0.18, 0.071, 0.021]) })),
   }));
 }
-function set_fruit(p, parts, stem, at, s) {
+function set_fruit(p, parts, stem, at, s, i) {
   const head = parts[0];
   const axis = p.m.form === 'wisteria' ? mul(-1.0, m.UP) : or(or(head.face, stem?.axis), m.UP);
+  if (p.capsuleFrame != null) return capsules.build(p, at, or(stem?.axis, axis), s, i);
   const size = max(parts.flatMap((q) => q.points.map((pt) => m.norm(sub(pt.p, at))))) * life.scale(s);
   const cactus = or(p.cactus, p.m.form === 'baccifera');
   const pod = p.m.form === 'wisteria';
@@ -80,7 +82,7 @@ function grow(p, parts, stem, s, i, phase) {
   const native = a.role === 'fruit';
   if (life.progress(s) > 0) {
     if (!life.fertile(sex)) return [];
-    const body = native ? ripen(parts, at, s) : set_fruit(p, parts, stem, at, s);
+    const body = native ? ripen(parts, at, s) : set_fruit(p, parts, stem, at, s, i);
     return b.tagged(body, 'fruit', 'flower', a.style, traits);
   }
   let petals = parts;

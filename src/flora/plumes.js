@@ -1,4 +1,4 @@
-// Port of the counts of home_flora/plumes.ls: TreeGen plants/paint.js.
+// Port of the counts of flora/plumes.ls: TreeGen plants/paint.js.
 // Distance paintings and solid seed heads share the profile counts.
 // PolyPlant builds no distance atlases, so the painters are not ported.
 const PANICLES = ['rice', 'millet', 'weeping', 'hakone', 'moor', 'floating'];

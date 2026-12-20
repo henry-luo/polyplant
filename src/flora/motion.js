@@ -1,4 +1,4 @@
-// Port of home_flora/motion.ls. Radiant bends local vertices before applying
+// Port of flora/motion.ls. Radiant bends local vertices before applying
 // the instance transform. Use one specimen space so the same point has
 // exactly one displacement, including both sides of an attachment, in the
 // colour and shadow passes.

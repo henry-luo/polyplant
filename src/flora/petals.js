@@ -1,11 +1,11 @@
-// Port of home_flora/petals.ls. Local floral axis +Y. A nominal 100 mm
+// Port of flora/petals.ls. Local floral axis +Y. A nominal 100 mm
 // bloom is scaled at the stem.
 import * as organic from './variation.js';
 import * as growth from './growth.js';
 import * as g from './geometry.js';
 import * as bloom from './bloom_stage.js';
 import * as organs from '../botany/organs.js';
-import { add, sub, mul, max, min, range, startsWith } from '../lambda/core.js';
+import { add, sub, mul, max, min, range, startsWith, truthy } from '../lambda/core.js';
 
 export const ZERO = [0.0, 0.0, 0.0];
 export const GOLD = [1.0, 0.68, 0.05];
@@ -54,8 +54,10 @@ function surface(s, u, v, k) {
   const cleft = ['cleft', 'primrose'].includes(s.mark) ? Math.exp(-37.0 * v * v) : Math.cos(8.0 * v);
   const z = u - broad * tip * d * d * (s.mark === 'blotch' ? 0.61 : 0.27) - s.notch * tip * cleft - s.curl * 0.37 * tip;
   const dry = s.old ? u * u * (0.24 + 0.079 * Math.sin(k + v * 4.0)) : 0.0;
-  const y = s.curl * u * u + s.fold * (arc + 0.33 * broad * tip) * v * v + s.frill * wave * (0.36 * d * arc + 0.64 * tip) +
-    arc * (s.twist * v + 0.007 * vein) - dry * (1.0 - 0.21 * wave) + 0.018 * tip * Math.sin(k + 4.0 * v);
+  // A pointed, ruffled margin converges into a single tip.
+  const rim = truthy(s.taperedRim) ? min(1.0, arc * 3.6) : 1.0;
+  const y = s.curl * u * u + s.fold * (arc + 0.33 * broad * tip) * v * v + s.frill * wave * (0.36 * d * arc + 0.64 * tip) * rim +
+    arc * (s.twist * v + 0.007 * vein) - dry * (1.0 - 0.21 * wave * rim) + 0.018 * tip * Math.sin(k + 4.0 * v) * rim;
   // A petal at radius r owns the arc between its two neighbours. Ease the
   // crowded edges into a consistent over/under order around the ring.
   const loadAt = s.sector == null ? 0.0 : min(1.0, max(0.0, 1.37 - (s.sector.base + s.sector.run * u) / width));
@@ -70,6 +72,7 @@ function surface(s, u, v, k) {
   const spots = !bloom.ENABLED && s.mark === 'lily' && u > 0.16 && u < 0.64 && d < 0.83
     ? max(0.0, Math.sin(63 * u + Math.cos(11 * v)) * Math.cos(24 * v + 4 * Math.sin(35 * u)) - 0.68) * 2.7 : 0.0;
   const patterned = s.mark === 'poppy' ? mix(pigment, [0.12, 0.029, 0.09], min(1.0, max(0.0, 5.0 - 16.0 * u - 3.1 * d * d)))
+    : s.mark === 'veined' ? mul(pigment, 1.0 - 0.16 * (0.5 + 0.5 * Math.cos(4 * Math.PI * v)) ** 5.0 * arc)
     : bloom.ENABLED && s.mark === 'lily' ? tepal(s, pigment, u, d)
     : s.mark === 'lily' ? mix(pigment, [0.49, 0.031, 0.14], spots) : pigment;
   const bright = bloom.ENABLED && s.flower !== false;

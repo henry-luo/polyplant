@@ -1,4 +1,4 @@
-// Port of home_flora/kitchen_flowers.ls. Flower units for the Plant kitchen
+// Port of flora/kitchen_flowers.ls. Flower units for the Plant kitchen
 // crops. All distances are mm. Preserve the base of each ovary across
 // flowering, fruit set and senescence.
 import * as g from './geometry.js';

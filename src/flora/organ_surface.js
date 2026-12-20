@@ -1,4 +1,4 @@
-// Port of home_flora/organ_surface.ls: card silhouettes for Flora organs.
+// Port of flora/organ_surface.ls: card silhouettes for Flora organs.
 // Plant paints the shared atlas.
 import { add, sub, mul } from '../lambda/core.js';
 

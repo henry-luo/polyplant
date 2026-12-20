@@ -1,4 +1,4 @@
-// Port of home_flora/seed_surface.ls. Lengths in millimetres, linear RGB.
+// Port of flora/seed_surface.ls. Lengths in millimetres, linear RGB.
 // Local +Y runs from branch to tip. A shared swatch on the woody atlas keeps
 // tissue opaque at every level.
 import * as g from './geometry.js';

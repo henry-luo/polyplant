@@ -1,4 +1,4 @@
-// Port of home_flora/papaya.ls. Papaya flowers and fruit grow along +Y from
+// Port of flora/papaya.ls. Papaya flowers and fruit grow along +Y from
 // the same calyx.
 import * as g from './geometry.js';
 import * as b from './florist_bloom.js';

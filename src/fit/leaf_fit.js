@@ -1,4 +1,4 @@
-// Port of home_flora/tools/leaf_fit.hpp. Batched broad phase for
+// Port of flora/tools/leaf_fit.hpp. Batched broad phase for
 // contact.js. Return trial indices, never rounded matrices. The caller
 // applies the same two proposals and performs grounding and deformation.
 // Stage D returns angles for the same poses.

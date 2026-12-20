@@ -1,4 +1,4 @@
-// Port of home_flora/tools/mesh_buffers.hpp. Flat numeric streams in
+// Port of flora/tools/mesh_buffers.hpp. Flat numeric streams in
 // the order the viewer's PLY reader returns them: positions, normals,
 // colours, uvs, indices, then patch grids or an auxiliary stream.
 import { Vec, Box } from './vec.js';

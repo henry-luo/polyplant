@@ -1,4 +1,4 @@
-// Port of home_flora/kitchen_fruit.ls. A local +Y axis runs from the
+// Port of flora/kitchen_fruit.ls. A local +Y axis runs from the
 // persistent flower base to the style scar. Ribs, seams, seed swellings and
 // the husk are geometry at both scales.
 import * as life from '../botany/reproduction.js';
