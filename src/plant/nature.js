@@ -1,10 +1,11 @@
 // Port of plant/nature.ls: TreeGen nature/geometry.js dispatches named
-// forms before families. PolyPlant ports one nature asset, the climbing
-// rose (a tropical vine form). The other nature families, and the banana,
-// orchard, kitchen-garden and spice forms, are not ported.
+// forms before families. PolyPlant ports the kitchen-garden route and one
+// other nature asset, the climbing rose (a tropical vine form). The other
+// nature families, and the banana, orchard and spice forms, are not ported.
 import * as owners from '../botany/ownership.js';
 import * as stages from '../flora/brush_stages.js';
 import * as brush from '../botany/brush.js';
+import * as kitchen from './kitchen.js';
 import * as tropical from './tropical.js';
 import * as surface from './nature_surface.js';
 import { raise, error } from '../lambda/core.js';
@@ -21,6 +22,7 @@ export function family(sp) {
 }
 export function geometry(recipe, sp) {
   const kind = family(sp);
+  if (sp.specimen?.form !== 'banana' && kind === 'kitchen-garden') return kitchen.geometry(recipe, sp);
   if (sp.specimen?.form === 'banana' || kind !== 'tropical') raise(error(`Plant nature form ${sp.specimen?.form} is not ported to PolyPlant`));
   const p = brush.settings(recipe, sp);
   const grids = tropical.grow(p);

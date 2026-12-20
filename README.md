@@ -1,6 +1,6 @@
 # PolyPlant
 
-Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your browser with [three.js](https://threejs.org). Pick one of **924 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
+Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your browser with [three.js](https://threejs.org). Pick one of **978 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
 
 **[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)**
 
@@ -17,13 +17,13 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 
 | | |
 |---|---|
-| **Browse** | 924 presets: 477 trees, 272 shrubs, 138 grasses, 24 ferns, 7 crops and 6 climbers. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
+| **Browse** | 978 presets: 477 trees, 272 shrubs, 138 grasses, 61 crops, 24 ferns and 6 climbers. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
 | **Edit** | Change any scalar setting of a preset's recipe, grouped as Form, Leaves, Flowers and fruit, Bark and Detail. These include the seed, height, trunk radius, branching, lean and twist; leaf shape, size, margin, venation and colour; flower and fruit organs; bark type, ridges, peeling and lichen; and mesh and texture resolution. |
 | **Paint** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. |
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | The address bar always holds the preset and the settings you changed, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
-| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 924 presets, with a facts table and the live 3D model. Each page also has notes on the species, and 917 have a photo; the other 7 have no free photo of the right species. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. 925 pages also have notes on the species, and 918 of those have a photo; the other 7 have no free photo of the right species. The pages of 53 Kitchen Garden presets have no notes or photo yet. |
 
 ## Start here
 
@@ -34,7 +34,7 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 
 ## The plant library
 
-Plant's catalogue has 1,544 presets, including 234 imported from the PlantGen and ProcThreeTree collections. This release grows the 924 whose generation routes are ported so far, 189 of them imported.
+Plant's catalogue has 1,544 presets, including 234 imported from the PlantGen and ProcThreeTree collections. This release grows the 978 whose generation routes are ported so far, 189 of them imported. They include all 54 presets of the Kitchen Garden collection, from the carrot and the soybean to taro, okra and Brussels sprouts, which grow as gridded nature meshes with their flowers, fruit, pods and storage roots.
 
 | Kind | In PolyPlant | In Plant |
 |---|---:|---:|
@@ -42,14 +42,14 @@ Plant's catalogue has 1,544 presets, including 234 imported from the PlantGen an
 | Shrubs | 272 | 297 |
 | Grasses | 138 | 139 |
 | Ferns | 24 | 24 |
-| Crops | 7 | 120 |
+| Crops | 61 | 120 |
 | Climbers | 6 | 19 |
 | Herbs, tropical foliage, aquatic and marsh plants, bamboos, mosses, lichens and others | 0 | 176 |
-| **Total** | **924** | **1,544** |
+| **Total** | **978** | **1,544** |
 
 The remaining presets wait for these routes:
 
-- the gridded nature meshes of the urban, orchard, Kitchen Garden and Spices & Aromatics collections, and the banana (140 presets). The carrot moved to the Kitchen Garden in this release.
+- the gridded nature meshes of the urban, orchard and Spices & Aromatics collections, and the banana (86 presets)
 - the herb, tropical, aquatic, marsh, bamboo, moss, lichen and other forms, including imported sedges and horsetails (163)
 - conifer shoots and needle masks (114)
 - Australian scaffolds, such as the eucalypts (67)
@@ -126,7 +126,7 @@ Then open <http://localhost:8080>. Any static file server works, for example `py
 
 ```bash
 npm test            # builds one preset of each kind and checks the meshes and maps
-npm run test:all    # all 924 presets (several minutes)
+npm run test:all    # all 978 presets (several minutes)
 ```
 
 ## How PolyPlant follows PolyWorld
@@ -136,7 +136,12 @@ Plant is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and
 - **One module per source.** `src/plant/wood.js` is `plant/wood.ls`, with the same functions in the same order. The first comment of each module names its source, so a sync ports only the diffs of the files that changed. `src/botany/` holds the shared botany modules, `src/flora/` the Flora organs that Plant uses for flowers and fruit, `src/fit/` the organ fitter, and `src/lambda/` the small part of Lambda's runtime that the ports rely on.
 - **Tracking.** `sync.json` records the source commit and a hash of every source and data file as last ported. `node tools/sync.mjs status --source <checkout>` lists the sources that have changed since. `node tools/sync.mjs data` copies and derives the JSON tables, and `node tools/sync.mjs mark` records a finished sync.
 - **Coverage.** `node tools/presets.mjs --source <checkout>` grows every Plant preset with the current port and rewrites `data/plant/presets.json`. Run `node tools/sync.mjs data` afterwards to refresh the catalogue rows in `data/plant/species.json`.
-- **Parity.** These Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. PolyPlant itself has not yet been compared with PolyWorld preset by preset. For the latest sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones match PolyWorld to within 3e-14, including their painted textures.
+- **Parity.** `tests/parity.sh plant <ids>` grows the same presets in PolyWorld, through the Lambda harness in `tests/lambda/`, and in PolyPlant, through its mirror in `tests/harness/`, and compares the two numerically, painted textures included (relative tolerance, default 1e-6). `STAGE` sets the bloom stage. All 54 Kitchen Garden presets match PolyWorld to within 3e-11, at their default stage and when flowering (60), fruiting (160) and dry (250). The other Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. For the previous sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones matched PolyWorld to within 3e-14, including their painted textures.
+
+```bash
+POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 407,1800,1850
+STAGE=160 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 390,1802
+```
 
 ### Known differences
 
@@ -156,7 +161,7 @@ src/
   lambda/             Lambda runtime helpers used by the ports
   viewer/             three.js scene, page logic and generator worker
 data/                 catalogue and rule tables from PolyWorld
-tests/                smoke test
+tests/                smoke test and PolyWorld parity harness
 tools/                local server, sync, coverage and wiki tools
 docs/wiki/            species wiki: generated pages, text/ sources and photos.json
 docs/images/          gallery renders

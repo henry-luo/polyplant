@@ -21,4 +21,4 @@ It comes from sea beet, which grows on coasts of Europe and the Mediterranean. T
 It is easy to grow from seed in sun and well-drained soil and tolerates cool weather.
 
 ## Uses
-Its roots are boiled, roasted, pickled and made into borscht. Its red pigment, betanin, is used as a food colouring. Sugar beet gives about a fifth of the world's sugar. Compare the carrot and [[radish|radish]].
+Its roots are boiled, roasted, pickled and made into borscht. Its red pigment, betanin, is used as a food colouring. Sugar beet gives about a fifth of the world's sugar. Compare the [[carrot|carrot]] and [[radish|radish]].

@@ -1,7 +1,7 @@
 // Port of plant/crops.ls: TreeGen plants/crop-geometry.js. Track the
 // number of draws in each shoot separately so a stage change follows the
-// original random stream. PolyPlant ports the sunflower and the carrot
-// (Queen Anne's lace); cereal, vine and branching crop forms are not ported.
+// original random stream. PolyPlant ports the sunflower and the rosette crop
+// forms (rosette.js); cereal, vine and branching crop forms are not ported.
 import * as life from '../botany/reproduction.js';
 import * as m from '../botany/mesh.js';
 import * as grid from './grid_distance.js';

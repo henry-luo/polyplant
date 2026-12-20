@@ -22,4 +22,4 @@ It was domesticated in Europe and Asia in ancient times; radishes were eaten in 
 Small radishes are ready three to four weeks from sowing and are one of the easiest crops for children. They grow best in cool weather.
 
 ## Uses
-Radishes are eaten raw in salads, pickled and cooked. Daikon is a staple in Japanese, Korean and Chinese cooking, grated, pickled or simmered. Compare the [[cabbage|cabbage]], in the same family, and carrot.
+Radishes are eaten raw in salads, pickled and cooked. Daikon is a staple in Japanese, Korean and Chinese cooking, grated, pickled or simmered. Compare the [[cabbage|cabbage]], in the same family, and [[carrot|carrot]].

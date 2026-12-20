@@ -1,8 +1,8 @@
 // Port of plant/nature_surface.ls: TreeGen nature/texture.js. Stem,
 // lamina, petal and fruit share four relief tiles. Each surface takes its
-// pigment from the vertex stream. The fruit skins (fruit_skin.ls) of the
-// orchard, kitchen-garden, spice and banana forms are not ported.
+// pigment from the vertex stream.
 import * as bark from './bark.js';
+import * as skin from './fruit_skin.js';
 import * as mat from './materials.js';
 import { raise, error } from '../lambda/core.js';
 
@@ -11,7 +11,10 @@ function sample(p, data, tile, u, v) {
   const grain = bark.noise(data, u, v, 89, 101) - 0.5;
   const warp = bark.noise(data, u, v, 6, 9) - 0.5;
   const cloud = bark.noise(data, u, v, 12, 19) - 0.5;
-  if (tile === 3 && p.fruitSkin != null) raise(error('Plant fruit skins are not ported to PolyPlant'));
+  if (tile === 3 && p.fruitSkin != null) {
+    const q = skin.sample(p.fruitSkin, data, u, v, grain, cloud, warp);
+    return { ...q, ao: (205 + q.h * 55) / 255 };
+  }
   const elevation = 0.49 + 0.083 * grain + 0.15 * cloud + 0.23 * warp;
   const tone = 0.943 + 0.087 * cloud + 0.072 * grain + 0.096 * warp;
   let delta;
