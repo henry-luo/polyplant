@@ -23,7 +23,7 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | The address bar always holds the preset and the settings you changed, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
-| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. 925 pages also have notes on the species, and 918 of those have a photo; the other 7 have no free photo of the right species. The pages of 53 Kitchen Garden presets have no notes or photo yet. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. Every page also has notes on the species, and 971 have a photo; the other 7 have no free photo of the right species. |
 
 ## Start here
 
