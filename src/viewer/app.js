@@ -20,7 +20,8 @@ const bySlug = new Map(presets.map((p) => [p.slug, p]));
 const find = (key) => byId.get(Number(key)) ?? bySlug.get(String(key).toLowerCase()) ??
   presets.find((p) => p.name.toLowerCase() === String(key).toLowerCase());
 const state = { id: byId.has(0) ? 0 : presets[0].id, overrides: {}, fields: null, settings: null, model: null };
-$('#tagline').textContent = `${presets.length} procedural plants · view, edit, export`;
+if (matchMedia('(max-width: 900px)').matches) $('#search').placeholder = 'Search name or ID…';
+$('#tagline').textContent = `${presets.length} procedural plants`;
 
 // ---- Recipe fields (plant/controls.js), grouped for the panel ----
 // Options that need routes this release does not port.
@@ -117,23 +118,39 @@ for (const g of groups.GROUPS) {
   const n = presets.filter((p) => p.groups.includes(g)).length;
   if (n > 0) groupSelect.append(el('option', { value: g, textContent: `${g[0].toUpperCase() + g.slice(1)} (${n})` }));
 }
-function renderList() {
-  const text = $('#search').value.trim().toLowerCase(), group = groupSelect.value;
-  const list = $('#presets');
-  list.replaceChildren();
-  let count = 0;
+// Keep thumbnail nodes alive while filtering or switching models. In wiki
+// embeds the picker stays hidden and needs no images at all.
+const rows = new Map();
+if (!document.documentElement.classList.contains('embed')) {
   for (const p of presets) {
-    if (group && !p.groups.includes(group)) continue;
-    if (text && !text.split(/\s+/).every((word) => p.search.includes(word))) continue;
-    count++;
-    const item = el('li', { className: p.id === state.id ? 'active' : '', tabIndex: 0, title: p.groups.join(' · ') },
+    const item = el('li', { tabIndex: 0, role: 'button', title: [p.name, p.latin, ...p.groups].filter(Boolean).join(' · ') },
+      el('img', { alt: '', loading: 'lazy', decoding: 'async', width: 54, height: 54, src: `docs/cards/${p.id}.webp` }),
       el('span', { className: 'title', textContent: p.name }),
-      el('span', { className: 'num', textContent: `#${p.id}` }),
       el('span', { className: 'latin', textContent: p.latin }));
     item.dataset.id = p.id;
-    list.append(item);
+    rows.set(p.id, item);
+  }
+  $('#presets').append(...rows.values());
+}
+function highlight() {
+  const previous = $('#presets li.active');
+  previous?.classList.remove('active');
+  previous?.removeAttribute('aria-current');
+  const selected = rows.get(state.id);
+  selected?.classList.add('active');
+  selected?.setAttribute('aria-current', 'true');
+}
+function renderList() {
+  if (!rows.size) return;
+  const words = $('#search').value.trim().toLowerCase().split(/\s+/), group = groupSelect.value;
+  let count = 0;
+  for (const p of presets) {
+    const show = (!group || p.groups.includes(group)) && words.every(word => p.search.includes(word));
+    rows.get(p.id).hidden = !show;
+    if (show) count++;
   }
   $('#count').textContent = `${count} shown`;
+  highlight();
 }
 $('#presets').addEventListener('click', (e) => {
   const li = e.target.closest('li');
@@ -151,7 +168,7 @@ function select(id) {
   state.overrides = {};
   state.settings = null;
   state.fields = describe(id);
-  renderList();
+  highlight();
   generate({ frame: true });
 }
 
@@ -243,23 +260,72 @@ $('#rotate').addEventListener('change', (e) => { stage.autoRotate = e.target.che
 $('#background').addEventListener('input', (e) => stage.setBackground(e.target.value));
 $('#frame').addEventListener('click', () => stage.frame());
 
-// ---- Export ----
+// ---- Share and download ----
+let noticeTimer;
+function notify(message) {
+  const notice = $('#notice');
+  notice.textContent = message;
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 2200);
+}
+$('#share').addEventListener('click', async () => {
+  const link = location.href;
+  try {
+    await navigator.clipboard.writeText(link);
+    notify('Plant link copied');
+  } catch {
+    window.prompt('Copy this plant link', link);
+  }
+});
+const more = $('#more'), downloads = $('#downloads');
+function menu(open) {
+  downloads.hidden = !open;
+  more.setAttribute('aria-expanded', open);
+}
+more.addEventListener('click', () => menu(downloads.hidden));
+document.addEventListener('click', e => {
+  if (!downloads.hidden && !more.contains(e.target)) menu(false);
+});
+document.addEventListener('focusin', e => {
+  if (!downloads.hidden && !downloads.contains(e.target) && e.target !== more) menu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !downloads.hidden) { menu(false); more.focus(); }
+});
 function download(blob, name) {
   const a = el('a', { href: URL.createObjectURL(blob), download: name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 const baseName = () => `${byId.get(state.id).slug}-${state.settings?.seed ?? state.overrides.seed ?? 'plant'}`;
+let exporting = false;
+function enableDownloads(ready) {
+  // During generation the canvas may still contain the previous specimen.
+  $('#export-glb').disabled = $('#export-baked').disabled = exporting || !ready;
+  $('#screenshot').disabled = !ready;
+}
 async function exportGLB(bake) {
-  status(`Exporting ${bake ? 'baked' : 'instanced'} GLB…`);
   const name = `${baseName()}${stage.level ? '-L' + stage.level : ''}${bake ? '-baked' : ''}.glb`;
-  try { download(await stage.exportGLB({ bake }), name); status(''); } catch (e) { status(`Export failed: ${e.message}`, true); }
+  exporting = true;
+  enableDownloads(true);
+  status('Exporting GLB…');
+  try {
+    download(await stage.exportGLB({ bake }), name);
+    status('');
+  } catch (e) {
+    status(`Export failed: ${e.message}`, true);
+  } finally {
+    exporting = false;
+    enableDownloads(!busy && state.shown === state.id && !!state.model?.groups.length);
+  }
 }
 $('#export-glb').addEventListener('click', () => exportGLB(false));
 $('#export-baked').addEventListener('click', () => exportGLB(true));
 $('#export-recipe').addEventListener('click', () =>
   download(new Blob([JSON.stringify(recipe(), null, 1)], { type: 'application/json' }), `${baseName()}.json`));
 $('#screenshot').addEventListener('click', async () => download(await stage.screenshot(), `${baseName()}.png`));
+$('#load').addEventListener('click', () => $('#import-recipe').click());
 $('#import-recipe').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   e.target.value = '';
@@ -300,6 +366,7 @@ function generate({ frame = false } = {}) {
   if (busy) { worker.terminate(); worker = null; }
   if (!worker) spawn();
   busy = true;
+  enableDownloads(false);
   for (const button of document.querySelectorAll('#levels button')) button.disabled = true;
   const id = ++seq, started = performance.now(), title = byId.get(state.id).name;
   state.frameNext = state.frameNext || frame;
@@ -331,6 +398,7 @@ function receive(data) {
   const level = state.frameNext ? 0 : stage.level;
   stage.show(data, { frame: state.frameNext });
   displayLevel(level);
+  enableDownloads(data.groups.length > 0);
   state.frameNext = false;
   renderControls();
 }

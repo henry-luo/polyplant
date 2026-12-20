@@ -74,7 +74,7 @@ export class Stage {
       this.controls.update();
       if (!this.dirty) return;
       this.dirty = false;
-      if (this.billboard) this.billboard.quaternion.copy(this.camera.quaternion);
+      if (this.billboard) this.updateBillboard();
       renderer.render(scene, this.camera);
     });
   }
@@ -136,55 +136,74 @@ export class Stage {
       this.sun.shadow.needsUpdate = true;
     }
     this.dropBillboard();
-    if (level === 3) this.captureBillboard();
+    if (level === 3) this.createBillboard();
     this.level = level;
     this.dirty = true;
   }
-  // Bake one transparent view of the full specimen, independent of the
-  // backdrop and zoom. Keep the L0 sun shadow while the card faces the eye.
-  captureBillboard() {
-    const { scene, renderer, root, studio, ground } = this;
-    const box = this.box(), center = box.getCenter(new THREE.Vector3());
+  // A single reusable target supplies the two-triangle card. Keep the
+  // capture on the GPU during orbit. Only GLB export needs CPU pixels.
+  createBillboard() {
     const side = this.radius * 2.04;
-    const camera = new THREE.OrthographicCamera(-side / 2, side / 2, side / 2, -side / 2, 0, 2 * side);
-    camera.quaternion.copy(this.camera.quaternion);
-    camera.position.copy(center).addScaledVector(camera.getWorldDirection(new THREE.Vector3()), -side);
-    const size = 512, pixels = new Uint8Array(4 * size * size);
-    const target = new THREE.WebGLRenderTarget(size, size, { colorSpace: THREE.SRGBColorSpace });
-    const background = scene.background;
-    try {
-      scene.background = null;
-      ground.visible = studio.visible = false;
-      root.visible = true;
-      for (const mesh of root.children) mesh.material.wireframe = false;
-      renderer.setRenderTarget(target);
-      renderer.setClearAlpha(0);
-      renderer.render(scene, camera);
-      renderer.readRenderTargetPixels(target, 0, 0, size, size, pixels);
-    } finally {
-      renderer.setRenderTarget(null);
-      target.dispose();
-      renderer.setClearAlpha(1);
-      scene.background = background;
-      this.setBackdrop(this.backdrop);
-      this.setWireframe(this.wireframe);
-    }
-    const map = canvasMap(pixels, size, true);
-    const material = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, alphaTest: 0.43 });
+    const half = side / 2;
+    this.cardCamera = new THREE.OrthographicCamera(-half, half, half, -half, 0, 2 * side);
+    this.cardTarget = new THREE.WebGLRenderTarget(512, 512, { colorSpace: THREE.SRGBColorSpace });
+    const material = new THREE.MeshBasicMaterial({ map: this.cardTarget.texture, side: THREE.DoubleSide, alphaTest: 0.43 });
     const card = new THREE.Mesh(new THREE.PlaneGeometry(side, side), material);
     card.name = 'billboard';
-    card.position.copy(center);
-    card.quaternion.copy(camera.quaternion);
-    scene.add(card);
+    this.box().getCenter(card.position);
+    this.scene.add(card);
     this.billboard = card;
-    root.visible = false;
+    this.root.visible = false;
+    this.cardDirty = true;
+  }
+  updateBillboard() {
+    const { scene, renderer, root, studio, ground, billboard: card, cardCamera: camera } = this;
+    // Panning and zooming change the projected quad, not its image.
+    if (!this.cardDirty && 1 - Math.abs(camera.quaternion.dot(this.camera.quaternion)) < 1e-10) return;
+    camera.quaternion.copy(this.camera.quaternion);
+    camera.position.copy(card.position).addScaledVector(camera.getWorldDirection(new THREE.Vector3()), -camera.far / 2);
+    card.quaternion.copy(camera.quaternion);
+    const background = scene.background, alpha = renderer.getClearAlpha();
+    const target = renderer.getRenderTarget(), floor = ground.visible, gradient = studio.visible;
+    try {
+      scene.background = null;
+      card.visible = ground.visible = studio.visible = false;
+      root.visible = true;
+      for (const mesh of root.children) mesh.material.wireframe = false;
+      renderer.setRenderTarget(this.cardTarget);
+      renderer.setClearAlpha(0);
+      renderer.render(scene, camera);
+      this.cardDirty = false;
+    } finally {
+      renderer.setRenderTarget(target);
+      renderer.setClearAlpha(alpha);
+      scene.background = background;
+      ground.visible = floor;
+      studio.visible = gradient;
+      root.visible = false;
+      card.visible = true;
+      for (const mesh of root.children) mesh.material.wireframe = this.wireframe;
+    }
+  }
+  // Freeze the current angle for a static glTF. Export an independent
+  // material so the next orbit cannot overwrite the image being encoded.
+  exportCard() {
+    this.updateBillboard();
+    const { width, height } = this.cardTarget;
+    const pixels = new Uint8Array(4 * width * height);
+    this.renderer.readRenderTargetPixels(this.cardTarget, 0, 0, width, height, pixels);
+    const snapshot = this.billboard.clone();
+    snapshot.material = this.billboard.material.clone();
+    snapshot.material.map = canvasMap(pixels, width, true);
+    return snapshot;
   }
   dropBillboard() {
     const card = this.billboard;
     if (!card) return;
     this.scene.remove(card);
     card.geometry.dispose();
-    card.material.map.dispose();
+    this.cardTarget.dispose();
+    this.cardTarget = this.cardCamera = null;
     card.material.dispose();
     this.billboard = null;
     this.root.visible = true;
@@ -258,10 +277,7 @@ export class Stage {
     this.hemi.intensity = profile.fill;
     this.sun.intensity = profile.sun;
     this.scatter.value = profile.scatter;
-    if (this.billboard) {
-      this.dropBillboard();
-      this.captureBillboard();
-    }
+    this.cardDirty = true;
   }
   setBackdrop(mode) {
     this.dirty = true;
@@ -282,8 +298,9 @@ export class Stage {
   // Binary glTF in metres. Instanced organs use EXT_mesh_gpu_instancing
   // unless `bake` merges every instance into one mesh per organ group.
   async exportGLB({ bake = false } = {}) {
-    let source = this.billboard ?? this.root;
-    const merge = bake && !this.billboard;
+    const card = this.billboard && this.exportCard();
+    let source = card ?? this.root;
+    const merge = bake && !card;
     if (merge) {
       source = new THREE.Group();
       source.name = this.root.name;
@@ -307,6 +324,10 @@ export class Stage {
       return new Blob([result], { type: 'model/gltf-binary' });
     } finally {
       if (merge) source.traverse((o) => o.isMesh && o.geometry.dispose());
+      if (card) {
+        card.material.map.dispose();
+        card.material.dispose();
+      }
     }
   }
 }

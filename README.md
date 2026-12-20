@@ -21,16 +21,16 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | **Edit** | Change any scalar setting of a preset's recipe, grouped as Form, Leaves, Flowers and fruit, Bark and Detail. These include the seed, height, trunk radius, branching, lean and twist; leaf shape, size, margin, venation and colour; flower and fruit organs; bark type, ridges, peeling and lichen; and mesh and texture resolution. |
 | **Paint** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. |
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
-| **Share** | The address bar always holds the preset and the settings you changed, for example `#english-oak&height=14&seed=7`. |
+| **Share** | Click **Share** to copy a link with the preset and your edits, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
 | **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. Every page also has notes on the species, and 971 have a photo; the other 7 have no free photo of the right species. |
 
 ## Start here
 
 1. Open the [live demo](https://henry-luo.github.io/polyplant/), or [run PolyPlant locally](#run-it-locally).
-2. Pick a plant on the left. Filter by group, or search for `Quercus`, `maple`, `#412` or `mediterranean`.
+2. Pick a plant by thumbnail or name on the left. Filter by group, or search for `Quercus`, `maple`, `#412` or `mediterranean`.
 3. Move a slider. The plant regrows when you release it. **Randomise** picks a new seed, and **Reset** restores the preset.
-4. Export a GLB, or save the recipe JSON and load it again later.
+4. Click **Download GLB** in the top bar. Open its arrow menu for a baked GLB, recipe JSON or a PNG screenshot. Use **Load** next to **Recipe** to reopen a saved recipe.
 
 ### View and export detail
 
@@ -41,7 +41,7 @@ Opening a preset, an embedded wiki model or a recipe frames the whole plant at *
 | **L0 Full** | The original 3D specimen, including the individual leaf surfaces and the wood. |
 | **L1 Game** | A lighter mesh sampled from the same branches, foliage and surface grids. |
 | **L2 Mobile** | Coarser grids and fewer shoots and leaves on woody plants. |
-| **L3 Billboard** | A 512 × 512 transparent capture of L0 from the selected angle on a two-triangle plane. Available for nonempty specimens. The viewer turns the plane toward the camera. The GLB stores a static textured plane, so the receiving app controls billboarding. |
+| **L3 Billboard** | A two-triangle plane with a transparent 512 × 512 image. The viewer refreshes the image from L0 as you orbit or auto-rotate, and reuses it when you pan or zoom. The exported GLB captures the current angle as a static textured plane. Available for nonempty specimens. |
 
 Both GLB buttons export the displayed level. Recipe JSON and shared links keep the editable plant settings and reopen at L0. The viewer uses the solid plant for older `detail=cards` links.
 
@@ -143,6 +143,14 @@ Then open <http://localhost:8080>. Any static file server works, for example `py
 npm test            # builds one preset of each kind and checks the meshes and maps
 npm run test:all    # all 978 presets (several minutes)
 node tests/levels.mjs  # verify L0–L2 geometry, or add --all for the catalogue
+```
+
+The library loads 112 × 112 transparent WebP previews as you scroll. Each file in `docs/cards/` is rendered from the corresponding L0 preset. To check the viewer or regenerate previews, leave the local server running and run the optional browser tools in a second terminal. Set `PORT` if the server uses a port other than 8080.
+
+```bash
+npm install --no-save --package-lock=false puppeteer@24
+node tests/viewer.mjs --all  # orbit, downloads, sharing, search and all previews
+node tools/thumbnails.mjs 5117  # rebuild Goldback fern, or omit IDs to rebuild all
 ```
 
 ## How PolyPlant follows PolyWorld

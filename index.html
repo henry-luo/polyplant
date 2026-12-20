@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
 <title>PolyPlant · procedural trees, shrubs, grasses and ferns</title>
 <meta name="description" content="Browse, edit and export procedural trees, shrubs, grasses, ferns and crops in the browser with three.js.">
 <script>
@@ -25,14 +26,27 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     color: var(--ink); background: var(--bg);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 270px 1fr 300px; grid-template-rows: 44px 1fr; overflow: hidden; }
-  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 16px; margin: 0; letter-spacing: 0.02em; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 294px 1fr 300px; grid-template-rows: 60px 1fr; overflow: hidden; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 18px; background: var(--panel); border-bottom: 1px solid var(--line); position: relative; z-index: 1; }
+  header h1 { display: flex; align-items: center; font-size: 21px; margin: 0; letter-spacing: -.035em; }
+  header h1 img { margin-right: 7px; }
   header h1 span { color: var(--accent); }
   header .tag { color: var(--muted); }
-  header a { margin-left: auto; color: var(--muted); text-decoration: none; white-space: nowrap; }
-  header a + a { margin-left: 0; }
-  header a:hover { color: var(--accent); }
+  header a, header button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-weight: 600; padding: 0 6px; height: 36px; border: none; background: none; text-decoration: none; white-space: nowrap; color: #526457; }
+  header a { margin-left: auto; }
+  header a:hover, header button:hover { color: var(--accent); }
+  header svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .download { display: flex; position: relative; }
+  .download > button { background: #286344; color: white; }
+  .download > button:hover:not(:disabled), .download > button[aria-expanded=true] { background: #1b5034; }
+  #export-glb { padding: 0 14px; border-radius: 7px 0 0 7px; }
+  #more { border-radius: 0 7px 7px 0; border-left: 1px solid #ffffff45; width: 34px; }
+  #more[aria-expanded=true] svg { transform: rotate(180deg); }
+  #downloads, #notice { position: absolute; top: calc(100% + 7px); right: 0; border-radius: 9px; box-shadow: 0 6px 24px #122e2426; }
+  #downloads { padding: 5px; background: var(--panel); border: 1px solid var(--line); min-width: 184px; }
+  #downloads button { width: 100%; justify-content: flex-start; padding: 0 10px; font-weight: 500; color: var(--ink); }
+  #downloads button:hover { background: var(--accent-soft); }
+  #notice { right: 18px; background: #183d2c; color: white; padding: 8px 13px; }
   aside { background: var(--panel); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
   #picker { border-right: 1px solid var(--line); }
   #editor { border-left: 1px solid var(--line); overflow-y: auto; padding: 12px 14px 20px; }
@@ -40,12 +54,15 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
   input[type=search], select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfa; font: inherit; color: inherit; }
   #count { color: var(--muted); font-size: 11px; }
   #presets { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; flex: 1; }
-  #presets li { padding: 6px 12px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: 6px; border-left: 3px solid transparent; }
-  #presets li:hover, #presets li:focus { background: #f3f6f1; outline: none; }
+  #presets li { padding: 6px 12px; cursor: pointer; display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 11px; border-left: 3px solid transparent; }
+  #presets li[hidden] { display: none; }
+  #presets li:hover, #presets li:focus-visible { background: #f3f6f1; }
   #presets li.active { background: var(--accent-soft); border-left-color: var(--accent); }
-  #presets .title { font-weight: 550; }
-  #presets .num { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-  #presets .latin { grid-column: 1 / -1; font-style: italic; color: var(--muted); font-size: 11.5px; }
+  #presets img { grid-row: 1 / 3; width: 54px; height: 54px; border-radius: 8px; background: linear-gradient(145deg, #f4f6f1, #e8ede5); }
+  #presets li.active img { background: #f8fbf7; }
+  #presets span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  #presets .title { align-self: end; font-weight: 600; }
+  #presets .latin { align-self: start; font-style: italic; color: var(--muted); font-size: 12px; margin-top: 2px; }
   main { position: relative; min-width: 0; min-height: 0; }
   #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   #overlay { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(31,42,34,0.82); color: #fff; padding: 7px 14px; border-radius: 16px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
@@ -90,31 +107,72 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
   input[type=range] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
   .check { display: flex; align-items: center; gap: 6px; margin: 5px 0; font-size: 12px; }
   .check input[type=color] { margin-left: auto; width: 40px; height: 22px; border: 1px solid var(--line); border-radius: 4px; padding: 0; background: none; }
-  button, .button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfa; color: inherit; cursor: pointer; }
-  button:hover, .button:hover { border-color: var(--accent); color: var(--accent); }
+  button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfa; color: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
   button:disabled { opacity: 0.45; cursor: default; color: inherit; border-color: var(--line); }
   button.small { padding: 2px 8px; font-size: 11px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .button input { display: none; }
   #open-full { display: none; position: absolute; top: 10px; right: 12px; padding: 4px 10px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; text-decoration: none; }
   #open-full:hover { color: var(--accent); }
   .embed body { grid-template-columns: 1fr; grid-template-rows: 1fr; height: 100vh; overflow: hidden; }
   .embed header, .embed #picker, .embed #editor { display: none; }
   .embed main { height: auto; }
   .embed #open-full { display: block; }
-  @media (max-width: 560px) { header .tag { display: none; } }
+  @media (max-width: 760px) {
+    header { padding: 0 10px; gap: 8px; }
+    header .tag, header a span { display: none; }
+  }
+  @media (max-width: 490px) {
+    header { gap: 4px; }
+    header h1 { font-size: 17px; }
+    header h1 img { width: 27px; height: 27px; margin-right: 4px; }
+    #export-glb .download-label span { display: none; }
+    #export-glb { padding: 0 9px; }
+    #more { width: 30px; }
+  }
+  @media (max-width: 370px) {
+    header #share span { display: none; }
+    header a, header #share { padding: 0 4px; }
+    #export-glb { gap: 4px; padding: 0 7px; }
+    #hud { font-size: 11px; }
+  }
   @media (max-width: 900px) {
-    body { grid-template-columns: 1fr; grid-template-rows: 44px minmax(175px, 24vh) 48vh auto; overflow: auto; height: auto; }
+    body { grid-template-columns: 1fr; grid-template-rows: 54px minmax(180px, 24vh) 46vh auto; overflow: auto; height: auto; }
     #picker { border-right: 0; }
+    .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 42%); }
+    .filters input, .filters select { min-width: 0; }
+    #count { grid-column: 1 / -1; }
     #editor { border-left: 0; }
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>Poly<span>Plant</span></h1>
-  <span class="tag" id="tagline">procedural plants · view, edit, export</span>
-  <a href="https://github.com/henry-luo/polyplant" target="_blank" rel="noopener">GitHub</a>
+  <h1><img src="mark.svg" width="34" height="34" alt="">Poly<span>Plant</span></h1>
+  <span class="tag" id="tagline">Procedural plants</span>
+  <a href="https://github.com/henry-luo/polyplant" target="_blank" rel="noopener" aria-label="GitHub repository">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3c-3 1-4-1-5-2m11 5v-4c0-1-.3-1.5-.8-2C20 15 21 12 21 9c0-1.5-.5-2.6-1.4-3.6.2-1.1.2-2.2-.2-3.4-1.7.1-3 1-4 1.7a14 14 0 0 0-6.8 0C7.6 3 6.3 2.1 4.6 2c-.4 1.2-.4 2.3-.2 3.4C3.5 6.4 3 7.5 3 9c0 3 1 6 6.8 7-.5.5-.8 1-.8 2v1"/></svg>
+    <span>GitHub</span>
+  </a>
+  <button id="share" title="Copy link to this plant" aria-label="Share">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1 5-5a4.2 4.2 0 1 1 6 6l-3 3m-2 0-5 5a4.2 4.2 0 1 1-6-6l3-3"/></svg>
+    <span>Share</span>
+  </button>
+  <div class="download">
+    <button id="export-glb" title="Download the selected level as GLB" aria-label="Download GLB" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      <span class="download-label">Download <span>GLB</span></span>
+    </button>
+    <button id="more" aria-label="More download options" aria-controls="downloads" aria-expanded="false" title="More download options">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="downloads" role="group" aria-label="More download options" hidden>
+      <button id="export-baked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></svg>GLB (baked)</button>
+      <button id="export-recipe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H7q-2 0-2 2v5l-2 2 2 2v5q0 2 2 2h2M15 3h2q2 0 2 2v5l2 2-2 2v5q0 2-2 2h-2"/></svg>Recipe JSON</button>
+      <button id="screenshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Screenshot PNG</button>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
 </header>
 <aside id="picker">
   <div class="filters">
@@ -141,7 +199,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     <button data-level="0" aria-pressed="true" disabled>L0<small>Full</small></button>
     <button data-level="1" aria-pressed="false" disabled>L1<small>Game</small></button>
     <button data-level="2" aria-pressed="false" disabled>L2<small>Mobile</small></button>
-    <button data-level="3" aria-pressed="false" disabled title="Capture a camera-facing image of the full plant">L3<small>Billboard</small></button>
+    <button data-level="3" aria-pressed="false" disabled title="View a two-triangle billboard that updates as you orbit">L3<small>Billboard</small></button>
   </div>
   <div class="grid2 lighting">
     <label>Lighting
@@ -163,16 +221,9 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     <label class="check"><input type="checkbox" id="rotate"> Auto-rotate</label>
     <label class="check"><input type="checkbox" id="wireframe"> Wireframe</label>
   </div>
-  <h3>Recipe <span class="actions"><button class="small" id="randomise" title="New seed">Randomise</button><button class="small" id="reset">Reset</button></span></h3>
+  <h3>Recipe <span class="actions"><button class="small" id="load" title="Load recipe JSON">Load</button><button class="small" id="randomise" title="New seed">Randomise</button><button class="small" id="reset">Reset</button></span></h3>
   <div id="controls"></div>
-  <h3>Export</h3>
-  <div class="grid2">
-    <button id="export-glb" title="glTF binary with EXT_mesh_gpu_instancing">GLB</button>
-    <button id="export-baked" title="glTF binary with every instance merged">GLB (baked)</button>
-    <button id="export-recipe">Recipe JSON</button>
-    <label class="button" style="text-align:center">Load recipe<input type="file" id="import-recipe" accept=".json,application/json"></label>
-    <button id="screenshot">Screenshot</button>
-  </div>
+  <input type="file" id="import-recipe" accept=".json,application/json" hidden>
 </aside>
 <script type="module" src="src/viewer/app.js"></script>
 </body>
