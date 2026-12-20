@@ -3,7 +3,7 @@
 // bark and leaf maps that the generator returns. Lengths are metres.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { lights, leafLight, studioBackdrop } from './studio.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -12,54 +12,69 @@ export class Stage {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1.0;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer = renderer;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xe9ece6);
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.45;
     this.scene = scene;
     this.camera = new THREE.PerspectiveCamera(35, 1, 0.005, 200);
     this.camera.position.set(0.9, 0.7, 1.4);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.target.set(0, 0.25, 0);
-    this.hemi = new THREE.HemisphereLight(0xe4eeff, 0x5d5140, 0.9);
+    this.hemi = new THREE.HemisphereLight();
     scene.add(this.hemi);
-    const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+    const sun = new THREE.DirectionalLight(0xfff5e4);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.bias = -0.0002;
-    sun.shadow.normalBias = 0.01;
+    sun.shadow.bias = -0.00025;
+    sun.shadow.autoUpdate = false;
+    sun.shadow.needsUpdate = true;
     this.sun = sun;
     scene.add(sun, sun.target);
     const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshStandardMaterial({ color: 0xc9c3b6, roughness: 1 }));
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     this.ground = ground;
-    scene.add(ground);
+    this.studio = studioBackdrop(sun);
+    scene.add(ground, this.studio);
+    this.scatter = { value: 0 };
+    this.setLighting('open');
+    this.setBackdrop('studio');
+    this.setGround(true);
     this.root = new THREE.Group();
     this.root.name = 'plant';
     scene.add(this.root);
     this.maps = [];
     this.model = null;
+    this.level = 0;
     this.wireframe = false;
     this.autoRotate = false;
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = canvas.parentElement;
       renderer.setSize(w, h, false);
-      this.camera.aspect = w / Math.max(1, h);
+      const previous = this.frameScale();
+      this.camera.aspect = Math.max(1, w) / Math.max(1, h);
+      // Preserve orbit, pan and relative zoom when a panel or viewport changes size.
+      if (this.model) {
+        const target = this.controls.target;
+        this.camera.position.sub(target).multiplyScalar(this.frameScale() / previous).add(target);
+      }
+      this.dirty = true;
       this.camera.updateProjectionMatrix();
     };
     new ResizeObserver(resize).observe(canvas.parentElement);
     resize();
+    this.controls.addEventListener('change', () => { this.dirty = true; });
     renderer.setAnimationLoop(() => {
       this.controls.autoRotate = this.autoRotate;
       this.controls.update();
+      if (!this.dirty) return;
+      this.dirty = false;
+      if (this.billboard) this.billboard.quaternion.copy(this.camera.quaternion);
       renderer.render(scene, this.camera);
     });
   }
@@ -70,12 +85,6 @@ export class Stage {
     this.root.scale.setScalar(metres);
     const matrix = new THREE.Matrix4();
     for (const g of data.groups) {
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
-      geometry.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
-      geometry.setAttribute('color', new THREE.BufferAttribute(g.colors, 3));
-      if (g.uvs) geometry.setAttribute('uv', new THREE.BufferAttribute(g.uvs, 2));
-      geometry.setIndex(new THREE.BufferAttribute(g.indices, 1));
       const mat = g.material ?? {};
       // Bark repeats around and along the limbs.
       const own = mat.maps != null && g.uvs ? mapTextures(mat.maps, this.renderer, g.kind === 'wood') : null;
@@ -92,8 +101,9 @@ export class Stage {
         if (own.orm) material.roughnessMap = material.metalnessMap = material.aoMap = own.orm;
         if (mat.mask) material.alphaTest = mat.cutoff ?? 0.5;
       }
+      if (g.kind === 'foliage') leafLight(material, mat.transmission ?? 1, this.scatter);
       const count = g.matrices.length / 16;
-      const mesh = new THREE.InstancedMesh(geometry, material, count);
+      const mesh = new THREE.InstancedMesh(geometryOf(g), material, count);
       mesh.name = g.kind;
       for (let i = 0; i < count; i++) mesh.setMatrixAt(i, matrix.fromArray(g.matrices, 16 * i));
       mesh.instanceMatrix.needsUpdate = true;
@@ -103,10 +113,89 @@ export class Stage {
       this.root.add(mesh);
     }
     this.model = data;
+    // Measure the L0 mesh spheres so empty box corners do not shrink the preview.
+    const center = this.box().getCenter(new THREE.Vector3());
+    this.radius = 0.01;
+    for (const mesh of this.root.children) {
+      const sphere = mesh.boundingSphere;
+      const offset = sphere.center.clone().multiplyScalar(metres).distanceTo(center);
+      this.radius = Math.max(this.radius, sphere.radius * metres + offset);
+    }
     this.fitLights();
     if (frame) this.frame();
   }
+  setLevel(level) {
+    if (level === this.level) return;
+    const meshes = level === 3 ? 0 : level;
+    if (meshes !== (this.level === 3 ? 0 : this.level)) {
+      this.root.children.forEach((mesh, i) => {
+        mesh.geometry.dispose();
+        mesh.geometry = geometryOf(this.model.levels[meshes][i]);
+        mesh.computeBoundingSphere();
+      });
+      this.sun.shadow.needsUpdate = true;
+    }
+    this.dropBillboard();
+    if (level === 3) this.captureBillboard();
+    this.level = level;
+    this.dirty = true;
+  }
+  // Bake one transparent view of the full specimen, independent of the
+  // backdrop and zoom. Keep the L0 sun shadow while the card faces the eye.
+  captureBillboard() {
+    const { scene, renderer, root, studio, ground } = this;
+    const box = this.box(), center = box.getCenter(new THREE.Vector3());
+    const side = this.radius * 2.04;
+    const camera = new THREE.OrthographicCamera(-side / 2, side / 2, side / 2, -side / 2, 0, 2 * side);
+    camera.quaternion.copy(this.camera.quaternion);
+    camera.position.copy(center).addScaledVector(camera.getWorldDirection(new THREE.Vector3()), -side);
+    const size = 512, pixels = new Uint8Array(4 * size * size);
+    const target = new THREE.WebGLRenderTarget(size, size, { colorSpace: THREE.SRGBColorSpace });
+    const background = scene.background;
+    try {
+      scene.background = null;
+      ground.visible = studio.visible = false;
+      root.visible = true;
+      for (const mesh of root.children) mesh.material.wireframe = false;
+      renderer.setRenderTarget(target);
+      renderer.setClearAlpha(0);
+      renderer.render(scene, camera);
+      renderer.readRenderTargetPixels(target, 0, 0, size, size, pixels);
+    } finally {
+      renderer.setRenderTarget(null);
+      target.dispose();
+      renderer.setClearAlpha(1);
+      scene.background = background;
+      this.setBackdrop(this.backdrop);
+      this.setWireframe(this.wireframe);
+    }
+    const map = canvasMap(pixels, size, true);
+    const material = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, alphaTest: 0.43 });
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(side, side), material);
+    card.name = 'billboard';
+    card.position.copy(center);
+    card.quaternion.copy(camera.quaternion);
+    scene.add(card);
+    this.billboard = card;
+    root.visible = false;
+  }
+  dropBillboard() {
+    const card = this.billboard;
+    if (!card) return;
+    this.scene.remove(card);
+    card.geometry.dispose();
+    card.material.map.dispose();
+    card.material.dispose();
+    this.billboard = null;
+    this.root.visible = true;
+  }
   clear() {
+    this.dropBillboard();
+    this.dirty = true;
+    this.studio.material.uniforms.ground.value = false;
+    this.sun.shadow.needsUpdate = true;
+    this.level = 0;
+    this.model = null;
     for (const mesh of [...this.root.children]) {
       mesh.geometry.dispose();
       mesh.material.dispose();
@@ -126,40 +215,76 @@ export class Stage {
     const span = Math.max(size.x, size.y, size.z, 0.05);
     this.ground.scale.setScalar(Math.max(span * 1.6, 0.3));
     this.ground.position.y = Math.min(0, box.min.y) - 0.0005;
-    this.sun.position.copy(center).add(new THREE.Vector3(0.55, 1.0, 0.42).multiplyScalar(span * 2));
+    const uniforms = this.studio.material.uniforms;
+    uniforms.span.value = span;
+    uniforms.ground.value = this.showGround && !!this.root.children.length;
+    uniforms.floorY.value = this.ground.position.y;
+    this.sun.position.set(-1.35, 2.5, 1.85).multiplyScalar(span);
+    this.sun.shadow.normalBias = span * 0.0006;
+    this.sun.shadow.needsUpdate = true;
     this.sun.target.position.copy(center);
-    const cam = this.sun.shadow.camera, r = span * 0.9;
+    const cam = this.sun.shadow.camera, r = span * 1.45;
     cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r;
     cam.near = span * 0.2; cam.far = span * 5;
     cam.updateProjectionMatrix();
   }
-  // Frame the whole plant.
+  frameScale() {
+    const half = Math.atan(Math.tan(this.camera.fov * Math.PI / 360) * Math.min(this.camera.aspect, 1));
+    return 1.1 / Math.sin(half);
+  }
+  // Frame the whole plant at Plant's 28° yaw and 12° elevation.
   frame() {
-    const box = this.box();
-    const target = box.getCenter(new THREE.Vector3());
-    const radius = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 0.05);
-    const distance = radius / Math.sin((this.camera.fov * Math.PI) / 360) * 1.05;
-    const dir = new THREE.Vector3(0.48, 0.36, 0.8).normalize();
+    const target = this.box().getCenter(new THREE.Vector3());
+    const distance = (this.radius ?? 1) * this.frameScale();
+    this.dirty = true;
+    const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(78), THREE.MathUtils.degToRad(28));
     this.controls.target.copy(target);
     this.camera.position.copy(target).addScaledVector(dir, distance);
+    this.camera.lookAt(target);
     this.camera.near = distance / 200;
     this.camera.far = distance * 50;
     this.camera.updateProjectionMatrix();
   }
   setWireframe(on) {
+    this.dirty = true;
     this.wireframe = on;
     for (const mesh of this.root.children) mesh.material.wireframe = on;
   }
-  setGround(on) { this.ground.visible = on; }
-  setBackground(hex) { this.scene.background = new THREE.Color(hex); }
+  setLighting(mode) {
+    this.dirty = true;
+    const profile = lights[mode];
+    this.hemi.color.setHex(profile.sky);
+    this.hemi.groundColor.setHex(profile.ground);
+    this.hemi.intensity = profile.fill;
+    this.sun.intensity = profile.sun;
+    this.scatter.value = profile.scatter;
+    if (this.billboard) {
+      this.dropBillboard();
+      this.captureBillboard();
+    }
+  }
+  setBackdrop(mode) {
+    this.dirty = true;
+    this.backdrop = mode;
+    this.studio.visible = mode === 'studio';
+    this.ground.visible = mode === 'plain' && this.showGround;
+  }
+  setGround(on) {
+    this.dirty = true;
+    this.showGround = on;
+    this.ground.visible = on && this.backdrop === 'plain';
+    this.studio.material.uniforms.ground.value = on && !!this.model?.groups.length;
+  }
+  setBackground(hex) { this.scene.background.set(hex); this.dirty = true; }
   screenshot() {
     return new Promise((resolve) => this.renderer.domElement.toBlob(resolve, 'image/png'));
   }
   // Binary glTF in metres. Instanced organs use EXT_mesh_gpu_instancing
   // unless `bake` merges every instance into one mesh per organ group.
   async exportGLB({ bake = false } = {}) {
-    let source = this.root;
-    if (bake) {
+    let source = this.billboard ?? this.root;
+    const merge = bake && !this.billboard;
+    if (merge) {
       source = new THREE.Group();
       source.name = this.root.name;
       source.scale.copy(this.root.scale);
@@ -177,31 +302,44 @@ export class Stage {
         source.add(out);
       }
     }
-    const result = await new GLTFExporter().parseAsync(source, { binary: true });
-    if (bake) source.traverse((o) => o.isMesh && o.geometry.dispose());
-    return new Blob([result], { type: 'model/gltf-binary' });
+    try {
+      const result = await new GLTFExporter().parseAsync(source, { binary: true });
+      return new Blob([result], { type: 'model/gltf-binary' });
+    } finally {
+      if (merge) source.traverse((o) => o.isMesh && o.geometry.dispose());
+    }
   }
 }
+function geometryOf(g) {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(g.positions, 3));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(g.colors, 3));
+  if (g.uvs) geometry.setAttribute('uv', new THREE.BufferAttribute(g.uvs, 2));
+  geometry.setIndex(new THREE.BufferAttribute(g.indices, 1));
+  return geometry;
+}
+
 // Canvas-backed so GLTFExporter can encode them. Map row 0 is v = 0;
 // with flipY off it is also the first (top) row of the exported PNG,
 // which is where glTF places v = 0.
+function canvasMap(data, size, color) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const bytes = new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength);
+  canvas.getContext('2d').putImageData(new ImageData(bytes, size, size), 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  texture.flipY = false;
+  return texture;
+}
+
 function mapTextures(maps, renderer, repeat = false) {
-  const n = maps.size;
-  const make = (data, color) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = n;
-    canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength), n, n), 0, 0);
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
-    t.magFilter = THREE.LinearFilter;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    t.generateMipmaps = true;
+  const make = (key) => {
+    const t = canvasMap(maps[key], maps.size, key === 'albedo');
+    if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    t.flipY = false;
-    t.needsUpdate = true;
     return t;
   };
-  return Object.fromEntries([['albedo', true], ['normal', false], ['orm', false]]
-    .filter(([k]) => maps[k] != null).map(([k, color]) => [k, make(maps[k], color)]));
+  return Object.fromEntries(['albedo', 'normal', 'orm'].filter(k => maps[k]).map(k => [k, make(k)]));
 }

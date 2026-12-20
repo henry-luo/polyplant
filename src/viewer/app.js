@@ -24,7 +24,7 @@ $('#tagline').textContent = `${presets.length} procedural plants · view, edit, 
 
 // ---- Recipe fields (plant/controls.js), grouped for the panel ----
 // Options that need routes this release does not port.
-const HIDDEN = ['barkSource', 'leafSource', 'branchSketch', 'shader', 'growth', 'deadStubs', 'epiphytes', 'rootSite'];
+const HIDDEN = ['planes', 'barkSource', 'leafSource', 'branchSketch', 'shader', 'growth', 'deadStubs', 'epiphytes', 'rootSite'];
 // Trees and shrubs reach unported routes with these settings and values
 // (each was tried on sample presets of every kind). Bloom stages need
 // Plant's direct leaf painter, which this release does not port yet.
@@ -38,6 +38,9 @@ const WOODY_UNPORTED = {
 // The preset's recipe fields as this release can grow them.
 function describe(id) {
   const fields = controls.describe(id).fields;
+  // A whole-plant card is now a preview of the solid recipe. Never send
+  // the generator's legacy untextured "cards" path as an L0 specimen.
+  if (fields.detail) fields.detail.choices = fields.detail.choices.filter(c => c !== 'cards');
   if (!['tree', 'shrub'].includes(byId.get(id).kind)) return fields;
   return Object.fromEntries(Object.entries(fields).filter(([key]) => !WOODY_HIDDEN.includes(key)).map(([key, field]) =>
     [key, WOODY_UNPORTED[key] && field.choices ? { ...field, choices: field.choices.filter((c) => c === field.default || !WOODY_UNPORTED[key].includes(c)) } : field]));
@@ -45,7 +48,7 @@ function describe(id) {
 const FORM = ['seed', 'habit', 'variant', 'heightMode', 'height', 'radius', 'lean', 'bend', 'irregularity', 'branches', 'forks', 'start',
   'spread', 'lift', 'twist', 'droop', 'tipRadius', 'flare', 'surfaceRoots', 'trunkNoise', 'trunkNoiseScale', 'trunkSmooth', 'windAngle', 'coastalExposure'];
 const FLOWERS = ['bloomStage', 'sex', 'organ', 'organColour', 'organDensity', 'organSize'];
-const DETAIL = ['detail', 'curveRes', 'ringRes', 'resolution', 'barkResolution', 'planes'];
+const DETAIL = ['detail', 'curveRes', 'ringRes', 'resolution', 'barkResolution'];
 const BARK = ['bark', 'barkType', 'barkScale', 'barkTransition', 'youngBark', 'ridges', 'roughness', 'scars', 'lichen', 'weathering', 'spots',
   'grooveScale', 'grooveDepth', 'grainLean', 'peelAmount', 'peelLift', 'twigSmooth'];
 const SECTIONS = ['Form', 'Leaves', 'Flowers and fruit', 'Bark', 'Detail'];
@@ -208,6 +211,32 @@ $('#randomise').addEventListener('click', () => {
 });
 
 // ---- Display ----
+function displayLevel(level) {
+  const available = state.model?.levels.length === 3;
+  if (!available) level = 0;
+  stage.setLevel(level);
+  for (const button of document.querySelectorAll('#levels button')) {
+    button.disabled = !available;
+    button.setAttribute('aria-pressed', Number(button.dataset.level) === level);
+  }
+  $('#wireframe').disabled = level === 3;
+  if (!state.model) return;
+  const triangles = level === 3 ? 2 : stage.root.children.reduce((sum, mesh) => sum + mesh.geometry.index.count / 3 * mesh.count, 0);
+  const groups = level === 3 ? 1 : state.model.groups.length;
+  const instances = level === 3 ? 1 : stage.root.children.reduce((n, mesh) => n + mesh.count, 0);
+  const count = (n, name) => `${n.toLocaleString()} ${name}${n === 1 ? '' : 's'}`;
+  $('#stats').textContent = [`L${level}`, count(triangles, 'triangle'), count(groups, 'group'),
+    count(instances, 'instance'), `${(state.model.ms / 1000).toFixed(1)} s`].join(' · ');
+}
+$('#levels').addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (button && !button.disabled) displayLevel(Number(button.dataset.level));
+});
+$('#lighting').addEventListener('change', (e) => stage.setLighting(e.target.value));
+$('#backdrop').addEventListener('change', (e) => {
+  stage.setBackdrop(e.target.value);
+  $('#plain-color').hidden = e.target.value !== 'plain';
+});
 $('#wireframe').addEventListener('change', (e) => stage.setWireframe(e.target.checked));
 $('#ground').addEventListener('change', (e) => stage.setGround(e.target.checked));
 $('#rotate').addEventListener('change', (e) => { stage.autoRotate = e.target.checked; });
@@ -223,7 +252,8 @@ function download(blob, name) {
 const baseName = () => `${byId.get(state.id).slug}-${state.settings?.seed ?? state.overrides.seed ?? 'plant'}`;
 async function exportGLB(bake) {
   status(`Exporting ${bake ? 'baked' : 'instanced'} GLB…`);
-  try { download(await stage.exportGLB({ bake }), `${baseName()}${bake ? '-baked' : ''}.glb`); status(''); } catch (e) { status(`Export failed: ${e.message}`, true); }
+  const name = `${baseName()}${stage.level ? '-L' + stage.level : ''}${bake ? '-baked' : ''}.glb`;
+  try { download(await stage.exportGLB({ bake }), name); status(''); } catch (e) { status(`Export failed: ${e.message}`, true); }
 }
 $('#export-glb').addEventListener('click', () => exportGLB(false));
 $('#export-baked').addEventListener('click', () => exportGLB(true));
@@ -262,7 +292,7 @@ let worker = null, busy = false, seq = 0, timer = null;
 function spawn() {
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = (e) => receive(e.data);
-  worker.onerror = (e) => { busy = false; overlay(null); status(`Worker failed: ${e.message ?? 'see console'}`, true); };
+  worker.onerror = (e) => receive({ id: seq, ok: false, error: e.message ?? 'Worker failed' });
 }
 function generate({ frame = false } = {}) {
   writeHash();
@@ -270,6 +300,7 @@ function generate({ frame = false } = {}) {
   if (busy) { worker.terminate(); worker = null; }
   if (!worker) spawn();
   busy = true;
+  for (const button of document.querySelectorAll('#levels button')) button.disabled = true;
   const id = ++seq, started = performance.now(), title = byId.get(state.id).name;
   state.frameNext = state.frameNext || frame;
   state.pending = state.id;
@@ -287,6 +318,7 @@ function receive(data) {
   if (!data.ok) {
     // Keep the last model on screen only while it is still this preset.
     if (state.shown !== state.pending) { stage.clear(); state.model = null; state.shown = null; $('#stats').textContent = ''; }
+    displayLevel(stage.level);
     status(`Generation failed: ${data.error}`, true);
     return;
   }
@@ -294,11 +326,13 @@ function receive(data) {
   state.model = data;
   state.shown = state.pending;
   state.settings = data.settings;
+  // Presets and imports start in full view. Keep an explicit level on
+  // recipe edits so the user can compare the same mesh budget.
+  const level = state.frameNext ? 0 : stage.level;
   stage.show(data, { frame: state.frameNext });
+  displayLevel(level);
   state.frameNext = false;
   renderControls();
-  const instances = data.groups.reduce((n, g) => n + g.matrices.length / 16, 0);
-  $('#stats').textContent = `${data.triangles.toLocaleString()} triangles · ${data.groups.length} groups · ${instances.toLocaleString()} instances · ${(data.ms / 1000).toFixed(1)} s`;
 }
 function overlay(text) {
   $('#overlay').hidden = !text;

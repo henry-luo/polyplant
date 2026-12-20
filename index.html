@@ -53,7 +53,22 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
   .spinner { width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   #hud { position: absolute; left: 12px; bottom: 10px; right: 12px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; font-size: 12px; color: var(--muted); }
-  #status.warn { color: var(--warn); }
+  #hud span:not(:empty) { padding: 4px 9px; border-radius: 6px; background: rgba(26,39,32,.78); color: white; }
+  #hud #status.warn { background: #823918; }
+  #levels { display: flex; border: 1px solid var(--line); border-radius: 7px; }
+  #levels button { flex: 1; padding: 5px 0; border: 0; border-radius: 0; font-weight: 600; }
+  #levels button:first-child { border-radius: 6px 0 0 6px; }
+  #levels button:last-child { border-radius: 0 6px 6px 0; }
+  #levels button + button { border-left: 1px solid var(--line); }
+  #levels button[aria-pressed=true] { color: white; background: var(--accent); }
+  #levels small { display: block; font-weight: 400; font-size: 11px; }
+  .lighting { margin-top: 9px; }
+  .lighting label { font-size: 12px; }
+  .lighting select { margin-top: 3px; padding: 5px; }
+  .toggles { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 4px; }
+  .toggles .check { gap: 3px; }
+  .toggles input { margin: 0; accent-color: var(--accent); }
+  .check[hidden] { display: none; }
   h2 { font-size: 18px; margin: 0; }
   .species { margin-bottom: 10px; }
   .species .latin { font-style: italic; color: var(--muted); }
@@ -89,9 +104,8 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
   .embed #open-full { display: block; }
   @media (max-width: 560px) { header .tag { display: none; } }
   @media (max-width: 900px) {
-    body { grid-template-columns: 1fr; grid-template-rows: 44px 38vh 1fr auto; overflow: auto; height: auto; }
-    #picker { max-height: 30vh; border-right: 0; }
-    main { height: 60vh; }
+    body { grid-template-columns: 1fr; grid-template-rows: 44px minmax(175px, 24vh) 48vh auto; overflow: auto; height: auto; }
+    #picker { border-right: 0; }
     #editor { border-left: 0; }
   }
 </style>
@@ -122,14 +136,35 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     <div class="latin" id="preset-latin"></div>
     <div class="family" id="preset-groups"></div>
   </div>
+  <h3>Level of detail <button class="small" id="frame">Frame plant</button></h3>
+  <div id="levels" role="group" aria-label="Level of detail">
+    <button data-level="0" aria-pressed="true" disabled>L0<small>Full</small></button>
+    <button data-level="1" aria-pressed="false" disabled>L1<small>Game</small></button>
+    <button data-level="2" aria-pressed="false" disabled>L2<small>Mobile</small></button>
+    <button data-level="3" aria-pressed="false" disabled title="Capture a camera-facing image of the full plant">L3<small>Billboard</small></button>
+  </div>
+  <div class="grid2 lighting">
+    <label>Lighting
+      <select id="lighting">
+        <option value="open">Open daylight</option>
+        <option value="forest">Forest light</option>
+      </select>
+    </label>
+    <label>Background
+      <select id="backdrop">
+        <option value="studio">Studio</option>
+        <option value="plain">Plain</option>
+      </select>
+    </label>
+  </div>
+  <label class="check" id="plain-color" hidden>Background colour <input type="color" id="background" value="#e9ece6"></label>
+  <div class="toggles">
+    <label class="check"><input type="checkbox" id="ground" checked> Ground</label>
+    <label class="check"><input type="checkbox" id="rotate"> Auto-rotate</label>
+    <label class="check"><input type="checkbox" id="wireframe"> Wireframe</label>
+  </div>
   <h3>Recipe <span class="actions"><button class="small" id="randomise" title="New seed">Randomise</button><button class="small" id="reset">Reset</button></span></h3>
   <div id="controls"></div>
-  <h3>View</h3>
-  <label class="check"><input type="checkbox" id="ground" checked> Ground</label>
-  <label class="check"><input type="checkbox" id="rotate"> Auto-rotate</label>
-  <label class="check"><input type="checkbox" id="wireframe"> Wireframe</label>
-  <label class="check">Background <input type="color" id="background" value="#e9ece6"></label>
-  <div class="grid2" style="margin-top:6px"><button id="frame">Frame plant</button></div>
   <h3>Export</h3>
   <div class="grid2">
     <button id="export-glb" title="glTF binary with EXT_mesh_gpu_instancing">GLB</button>

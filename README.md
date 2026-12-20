@@ -32,6 +32,21 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 3. Move a slider. The plant regrows when you release it. **Randomise** picks a new seed, and **Reset** restores the preset.
 4. Export a GLB, or save the recipe JSON and load it again later.
 
+### View and export detail
+
+Opening a preset, an embedded wiki model or a recipe frames the whole plant at **L0 Full**. Use the buttons above the recipe to compare levels from the same camera. Editing a slider keeps your chosen level. Zooming never changes it.
+
+| Level | What you see and export |
+|---|---|
+| **L0 Full** | The original 3D specimen, including the individual leaf surfaces and the wood. |
+| **L1 Game** | A lighter mesh sampled from the same branches, foliage and surface grids. |
+| **L2 Mobile** | Coarser grids and fewer shoots and leaves on woody plants. |
+| **L3 Billboard** | A 512 × 512 transparent capture of L0 from the selected angle on a two-triangle plane. Available for nonempty specimens. The viewer turns the plane toward the camera. The GLB stores a static textured plane, so the receiving app controls billboarding. |
+
+Both GLB buttons export the displayed level. Recipe JSON and shared links keep the editable plant settings and reopen at L0. The viewer uses the solid plant for older `detail=cards` links.
+
+**Open daylight** and the **Studio** background are the defaults. Switch to **Forest light** for less sky fill, or **Plain** for a custom background colour and a flat floor. **Ground** controls the contact and cast shadows in Studio and the floor in Plain. **Frame plant** restores the initial view.
+
 ## The plant library
 
 Plant's catalogue has 1,544 presets, including 234 imported from the PlantGen and ProcThreeTree collections. This release grows the 978 whose generation routes are ported so far, 189 of them imported. They include all 54 presets of the Kitchen Garden collection, from the carrot and the soybean to taro, okra and Brussels sprouts, which grow as gridded nature meshes with their flowers, fruit, pods and storage roots.
@@ -127,6 +142,7 @@ Then open <http://localhost:8080>. Any static file server works, for example `py
 ```bash
 npm test            # builds one preset of each kind and checks the meshes and maps
 npm run test:all    # all 978 presets (several minutes)
+node tests/levels.mjs  # verify L0–L2 geometry, or add --all for the catalogue
 ```
 
 ## How PolyPlant follows PolyWorld
@@ -146,7 +162,7 @@ STAGE=160 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 
 ### Known differences
 
 - JavaScript's `Math.sin`, `Math.cos` and `Math.pow` can differ from the C library in the last bit, so a few leaves can sit at slightly different angles than in PolyWorld.
-- This release builds the full-detail level only. Plant's reduced distance meshes, card atlases, impostors, foliage mip chains, wind animation, shader graphs, forests and ground tiles are not included. The viewer draws bark and leaves with three.js's standard material rather than Plant's own shaders.
+- `plant.generate()` returns the original full-detail specimen. The viewer derives L1 and L2 from its mesh grids in the worker and captures L3 on demand. Multi-angle impostor atlases, automatic distance switching, Plant's foliage mip chains, wind animation, shader graphs, forests and ground tiles are not included. The viewer uses three.js standard materials with leaf transmission and a separate studio backdrop shader.
 
 ## Project structure
 
