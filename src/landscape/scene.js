@@ -221,12 +221,28 @@ export async function landscape(id, signal) {
       };
     }
     if (data.hiker) {
-      const hiker = await new GLTFLoader().parseAsync(array(data.hiker, Uint8Array).slice().buffer, '');
-      hiker.scene.rotation.y = 1.35;
-      hiker.scene.traverse(obj => { if (obj.isMesh) obj.castShadow = obj.receiveShadow = true; });
-      scene.add(hiker.scene);
-      mixer = new THREE.AnimationMixer(hiker.scene);
-      mixer.clipAction(THREE.AnimationClip.findByName(hiker.animations, 'Idle')).play();
+      const { levels, distances, clip } = data.hiker;
+      const loader = new GLTFLoader();
+      const models = await Promise.all(levels.map(range =>
+        loader.parseAsync(array(range, Uint8Array).slice().buffer, '')));
+      // Keep one active rig and animation clock across camera distance changes.
+      const actor = models[0].scene;
+      const lod = new THREE.LOD();
+      const body = actor.getObjectByName('LakesideHiker');
+      // Both PBR channels use the same embedded texture. Release it on scene changes.
+      textures.push(body.material.roughnessMap);
+      models.forEach((model, i) => {
+        const mesh = model.scene.getObjectByName('LakesideHiker');
+        mesh.skeleton = body.skeleton;
+        mesh.material = body.material;
+        mesh.castShadow = mesh.receiveShadow = true;
+        lod.addLevel(mesh, distances[i], .08);
+      });
+      actor.add(lod);
+      actor.rotation.y = 1.35;
+      scene.add(actor);
+      mixer = new THREE.AnimationMixer(actor);
+      mixer.clipAction(THREE.AnimationClip.findByName(models[0].animations, clip)).play();
     }
     signal.throwIfAborted();
   } catch (e) {

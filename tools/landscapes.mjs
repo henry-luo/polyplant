@@ -117,7 +117,12 @@ function pack(data) {
     draws.push({ kind: 'rock', name: g.kind, mesh: geometry(g.mesh, true), maps, instances: poses(g.poses) });
   }
   draws.push({ kind: 'ground', mesh: geometry(terrain), maps: data.contacts ? { rockContacts: png(data.contacts) } : {} });
-  const hiker = id === 'lakeside' ? add(read('asset/polyfork/models/hiker-visitor-d10aa5.glb')) : null;
+  let hiker = null;
+  if (id === 'lakeside') {
+    const { model, clip, distances } = json('plant2/characters.json')['lakeside-hiker'];
+    const levels = distances.map((_, i) => add(read(`asset/models/${model}.lod${i}.glb`)));
+    hiker = { levels, clip, distances };
+  }
   const header = Buffer.from(JSON.stringify({ id, site: plan.site, view, swatches, draws, hiker }));
   const prefix = Buffer.alloc(4);
   prefix.writeUInt32LE((header.length + 3) & ~3);

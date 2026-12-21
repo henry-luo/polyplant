@@ -53,6 +53,31 @@ try {
   for (const id of Object.keys(scenes)) {
     if (id !== 'lagoon') await click(id);
     await ready(id);
+    if (id === 'lakeside') {
+      const result = await page.evaluate(async () => {
+        const { controls, current } = await import('./src/viewer/landscapes.js');
+        const body = current.scene.getObjectByName('LakesideHiker');
+        const lod = body.parent;
+        const head = body.skeleton.getBoneByName('Head');
+        const start = head.quaternion.clone();
+        const steps = [];
+        for (const distance of [3, 10, 27, 3]) {
+          controls.target.set(0, .9, 0);
+          controls.object.position.set(0, 1.6, distance);
+          controls.update();
+          await new Promise(requestAnimationFrame);
+          await new Promise(requestAnimationFrame);
+          const visible = lod.levels.filter(l => l.object.visible);
+          if (visible.length !== 1 || visible[0].object.skeleton !== body.skeleton ||
+              visible[0].object.material !== body.material)
+            throw Error('Expected one hiker with the same skeleton and material at each distance');
+          steps.push(lod.getCurrentLevel());
+        }
+        return { steps, moving: !start.equals(head.quaternion) };
+      });
+      assert.deepEqual(result, { steps: [0, 1, 2, 0], moving: true });
+      await page.click('#reset');
+    }
     const before = await image();
     assert(before.length > 40000, 'Expected a detailed landscape');
     await page.mouse.move(600, 340);

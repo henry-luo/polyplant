@@ -164,7 +164,7 @@ node tools/thumbnails.mjs 5117  # rebuild Goldback fern, or omit IDs to rebuild 
 
 ### How the landscape demos work
 
-The [landscape viewer](https://henry-luo.github.io/polyplant/landscapes.html) loads one compressed scene at a time (about 7–15 MiB). Each contains Plant2’s original camera, terrain, plant meshes, materials and placement matrices. The browser draws repeated plants as instances, animates the breeze and water, and reflects the shoreline in a separate render pass. The lake and trail use Flora’s crossed flower cards, which can look flat at close range. The lagoon uses three-dimensional flowers.
+The [landscape viewer](https://henry-luo.github.io/polyplant/landscapes.html) loads one compressed scene at a time (about 7–16 MiB). Each contains Plant2’s original camera, terrain, plant meshes, materials and placement matrices. The browser draws repeated plants as instances, animates the breeze and water, and reflects the shoreline in a separate render pass. The lake and trail use Flora’s crossed flower cards, which can look flat at close range. The lagoon uses three-dimensional flowers.
 
 The packaged scenes run directly from this repository. To refresh them from a Homer checkout with a built Lambda runtime, run the following from PolyPlant. The packer uses the mesh simplifier from three.js to prepare lighter index buffers for distant plants. It also copies Plant2’s shaders.
 
@@ -222,8 +222,6 @@ docs/images/          gallery renders
 ## Credits
 
 Plant is a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d) (ProcThreeTree) by SamG-Coder and contributors, including its generation routes, its species catalogue and its rule tables. [NOTICE.md](NOTICE.md) has its MIT licence. The viewer uses [three.js](https://threejs.org).
-
-Lakeside includes [Hiker Visitor by Polyfork](https://polyfork.dev/asset/hiker-visitor-d10aa5), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [third-party notices](NOTICE.md#landscapes) for the asset credits.
 
 ## Licence
 
