@@ -42,6 +42,6 @@ distributed under the MIT License. It is not bundled in this repository.
 
 ## Landscapes
 
-The landscape packages use Plant2 and Flora2 vegetation, Flora2 flower
-projections and Rock meshes and textures generated in Homer. Plant2 and
+The landscape packages use Plant and Flora vegetation, Flora flower
+projections, and Rock meshes and textures generated in PolyWorld. Plant and
 Rock use the ProcThreeTree recipes credited above.

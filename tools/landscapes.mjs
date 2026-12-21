@@ -1,21 +1,47 @@
-// Pack Plant2's forest exports for static hosting. No dependencies in the viewer
+// Pack Plant's landscape exports for static hosting. No dependencies in the viewer
 // beyond three.js. See README for the native exporter and source directories.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+//   node tools/landscapes.mjs export POLYWORLD_DIRECTORY EXPORT_DIRECTORY   run Plant's exporter
+//   node tools/landscapes.mjs POLYWORLD_DIRECTORY EXPORT_DIRECTORY          pack the exports
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
-import { resolve, join } from 'node:path';
+import { basename, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { MeshoptSimplifier } from 'three/addons/libs/meshopt_simplifier.module.js';
+import { upstream } from './catalogue.mjs';
 
+const SCENES = ['lagoon', 'lakeside', 'autumn_trail'];
+const args = process.argv.slice(2);
+const exporting = args[0] === 'export';
+const [home, input] = exporting ? args.slice(1) : args;
+if (!home || !input) throw Error('Usage: node tools/landscapes.mjs [export] POLYWORLD_DIRECTORY EXPORT_DIRECTORY');
+// PolyWorld's Plant folder, its launcher and its Flora projection library
+// carry checkout-specific names; find them rather than spelling them here.
+const plant = upstream(resolve(home), 'plant/');
+assert(plant, `No Plant sources at ${home}`);
+const folder = plant.slice(0, -1);
+
+if (exporting) {
+  const launcher = readdirSync(home).find(f => f.endsWith(`_${folder}.sh`));
+  assert(launcher, `No Plant launcher in ${home}`);
+  mkdirSync(input, { recursive: true });
+  for (const scene of SCENES) {
+    const args = ['export-landscape', resolve(home, plant, 'examples', scene + '.json'), resolve(input, scene + '.json')];
+    console.log(launcher, ...args.map(a => basename(a)));
+    const run = spawnSync(resolve(home, launcher), args, { stdio: 'inherit' });
+    assert.equal(run.status, 0, `${scene} export failed`);
+  }
+  process.exit(0);
+}
+
+const { MeshoptSimplifier } = await import('three/addons/libs/meshopt_simplifier.module.js');
 await MeshoptSimplifier.ready;
 
-const [home, input] = process.argv.slice(2);
-if (!home || !input) throw Error('Usage: node tools/landscapes.mjs HOMER_DIRECTORY EXPORT_DIRECTORY');
 const out = fileURLToPath(new URL('../assets/scenes/', import.meta.url));
 mkdirSync(out, { recursive: true });
 const read = path => readFileSync(resolve(home, path));
 const json = path => JSON.parse(read(path));
-const flora = 'asset/models/homer-flora';
+const flora = 'asset/models/' + readdirSync(resolve(home, 'asset/models')).find(d => /^[a-z]+-flora$/.test(d) && existsSync(resolve(home, 'asset/models', d)));
 const labels = {
   cosmos: 'Cosmos', coneflower: 'Purple coneflower', 'botany-lupin': 'Lupin',
   'botany-queen-annes-lace': 'Queen Anne’s lace', 'botany-leucanthemum-vulgare': 'Oxeye daisy',
@@ -25,7 +51,7 @@ const labels = {
 const glsl = ['display', 'light', 'leaf.frag', 'bark.frag', 'grass.vert', 'ground.frag', 'rind.frag',
   'lakeside_bloom.vert', 'lakeside_bloom.frag', 'lakeside_rock.frag', 'lakeside.frag',
   'lagoon_noise', 'lagoon_sky.frag', 'lagoon_flower.vert', 'lagoon_flower.frag', 'lagoon.frag', 'autumn.frag'];
-const shaders = Object.fromEntries(glsl.map(k => [k, read('plant2/' + k + '.glsl').toString()]));
+const shaders = Object.fromEntries(glsl.map(k => [k, read(plant + k + '.glsl').toString()]));
 writeFileSync(join(out, 'shaders.json'), JSON.stringify(shaders, null, 2) + '\n');
 
 // A length-prefixed JSON directory followed by four-byte aligned array views.
@@ -75,7 +101,7 @@ function pack(data) {
     }
     return mesh;
   }
-  // Preserve Plant2's instance transforms, including tilted palms. Index each
+  // Preserve Plant's instance transforms, including tilted palms. Index each
   // shared mesh once even when the forest has many culling cells.
   for (const [i, model] of models.entries()) {
     const name = plan.models[i].species;
@@ -119,7 +145,7 @@ function pack(data) {
   draws.push({ kind: 'ground', mesh: geometry(terrain), maps: data.contacts ? { rockContacts: png(data.contacts) } : {} });
   let hiker = null;
   if (id === 'lakeside') {
-    const { model, clip, distances } = json('plant2/characters.json')['lakeside-hiker'];
+    const { model, clip, distances } = json(plant + 'characters.json')['lakeside-hiker'];
     const levels = distances.map((_, i) => add(read(`asset/models/${model}.lod${i}.glb`)));
     hiker = { levels, clip, distances };
   }

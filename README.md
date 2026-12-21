@@ -164,17 +164,14 @@ node tools/thumbnails.mjs 5117  # rebuild Goldback fern, or omit IDs to rebuild 
 
 ### How the landscape demos work
 
-The [landscape viewer](https://henry-luo.github.io/polyplant/landscapes.html) loads one compressed scene at a time (about 7–16 MiB). Each contains Plant2’s original camera, terrain, plant meshes, materials and placement matrices. The browser draws repeated plants as instances, animates the breeze and water, and reflects the shoreline in a separate render pass. The lake and trail use Flora’s crossed flower cards, which can look flat at close range. The lagoon uses three-dimensional flowers.
+The [landscape viewer](https://henry-luo.github.io/polyplant/landscapes.html) loads one compressed scene at a time (about 7–16 MiB). Each contains Plant’s original camera, terrain, plant meshes, materials and placement matrices. The browser draws repeated plants as instances, animates the breeze and water, and reflects the shoreline in a separate render pass. The lake and trail use Flora’s crossed flower cards, which can look flat at close range. The lagoon uses three-dimensional flowers.
 
-The packaged scenes run directly from this repository. To refresh them from a Homer checkout with a built Lambda runtime, run the following from PolyPlant. The packer uses the mesh simplifier from three.js to prepare lighter index buffers for distant plants. It also copies Plant2’s shaders.
+The packaged scenes run directly from this repository. To refresh them from a PolyWorld checkout with a built Lambda runtime, run the following from PolyPlant. `export` runs Plant’s native landscape exporter for the three scenes. The packer then uses the mesh simplifier from three.js to prepare lighter index buffers for distant plants. It also copies Plant’s shaders.
 
 ```bash
 npm install --no-save --package-lock=false three@0.187.0 puppeteer@24
-mkdir -p tmp/scenes
-for scene in lagoon lakeside autumn_trail; do
-  ../Homer/homer_plant2.sh export-landscape "../Homer/plant2/examples/$scene.json" "tmp/scenes/$scene.json"
-done
-node tools/landscapes.mjs ../Homer tmp/scenes
+node tools/landscapes.mjs export <checkout> tmp/scenes
+node tools/landscapes.mjs <checkout> tmp/scenes
 node tests/landscapes.mjs --capture  # refresh the README images with the local server running
 ```
 

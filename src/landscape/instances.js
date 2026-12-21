@@ -34,7 +34,7 @@ export function planting(scene, group, geometry, material, array, id) {
     far = batch(scene, reduced, material, count);
     far.count = 0;
   }
-  // Match Plant2's reflection pass. Only shoreline plants contribute.
+  // Match Plant's reflection pass. Only shoreline plants contribute.
   if (group.mirror) {
     const shore = batch(scene, geometry, material, count);
     shore.layers.set(1);
