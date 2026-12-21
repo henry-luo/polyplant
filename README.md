@@ -4,7 +4,7 @@ Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your brow
 
 **[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
 
-PolyPlant is the public release of **Plant**, the vegetation generator in [PolyWorld](https://github.com/henry-luo/polyworld). Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
+PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an open library that aims to become the largest collection of procedural 3D models: photorealistic, physically and biologically accurate, modular, highly configurable, animated and rich in metadata, and as easy for AI agents to use as for people. PolyPlant releases **Plant**, PolyWorld's vegetation generator. Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
 
 **[Landscape demos](https://henry-luo.github.io/polyplant/landscapes.html)** bring three Plant scenes to the browser. Click a picture to explore in 3D.
 
@@ -19,6 +19,18 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | English oak | Japanese maple | Weeping willow | Jacaranda | Horse chestnut |
 | ![Blue blossom](docs/images/blue-blossom.jpg) | ![Pampas grass](docs/images/pampas-grass.jpg) | ![Western sword fern](docs/images/western-sword-fern.jpg) | ![Common sunflower](docs/images/common-sunflower.jpg) | ![English ivy](docs/images/english-ivy.jpg) |
 | Blue blossom | Pampas grass | Western sword fern | Common sunflower | English ivy |
+
+## What makes PolyPlant different
+
+| | |
+|---|---|
+| **Photorealistic** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. Light passes through the leaves in the viewer. |
+| **True to life** | 978 presets with their English and Latin names, from the English oak to taro and okra. Bark ridges, peeling and lichen, leaf shape, margin and venation, and the flowers, fruit, pods and storage roots of 54 Kitchen Garden crops. |
+| **Modular** | Plant builds on PolyWorld's shared botany modules, and its crops use Flora's flower and fruit organs. [PolyFlora](https://github.com/henry-luo/polyflora) in turn grows Flora's flowers on 26 Plant hosts, and the landscapes plant both together. |
+| **Highly configurable** | Every preset is a recipe. Change any scalar setting, from the seed and height to the bark ridges and texture resolution, then share the result as a link or as JSON. |
+| **Animated** | The landscape demos animate the breeze and the water. |
+| **Rich in metadata** | Growth form, regions and habitats for every preset, and a wiki page with a facts table, an article and, for 971 species, a reference photo. |
+| **Human and AI friendly** | ES modules that run in the browser and in Node, with no build step. `plant.controls.describe(id)` lists every setting with its type, default, range and choices, and recipes are plain JSON. |
 
 ## What you can do
 
@@ -175,6 +187,32 @@ node tools/landscapes.mjs <checkout> tmp/scenes
 node tests/landscapes.mjs --capture  # refresh the README images with the local server running
 ```
 
+## Model standards
+
+PolyPlant follows [the standards that every PolyWorld model shares](https://github.com/henry-luo/polyworld#one-standard-for-every-model), with PolyFlora, PolyAqua and PolyAnimal.
+
+| | |
+|---|---|
+| **One catalogue** | Each preset has a stable number and slug, and one entry in [PolyWorld's shared catalogue](https://github.com/henry-luo/polyworld#one-catalog). A species that Plant and Flora can both grow resolves to that one entry. `data/plant/species.json` holds the rows of this release. |
+| **Levels of detail** | **L0 Full**, **L1 Game** and **L2 Mobile** come from the same branches, foliage and surface grids, and **L3 Billboard** is captured from L0. Every level keeps the plant's silhouette. |
+| **Units and axes** | Metres, right-handed, Y up. |
+| **Format** | glTF 2.0 with physically based materials. Instanced groups use `EXT_mesh_gpu_instancing`, and the baked GLB merges every instance for tools without it. |
+| **Provenance** | [NOTICE.md](NOTICE.md) credits the TreeGen routes, catalogue and rule tables. Each wiki photo credits its author and licence. |
+
+## Quality and testing
+
+PolyPlant goes through [PolyWorld's model QA](https://github.com/henry-luo/polyworld#model-qa-and-testing): automatic checks that measure every preset, then a review by eye against the real plant.
+
+| Check | What it proves |
+|---|---|
+| **Parity with PolyWorld** | `tests/parity.sh` grows the same presets in PolyWorld and in PolyPlant and compares them numerically, painted textures included. All 54 Kitchen Garden presets match to within 3e-11 at four stages. [More below](#how-polyplant-follows-polyworld). |
+| **Grow every preset** | `npm run test:all` grows all 978 presets end to end and checks every mesh, instance matrix and painted map. |
+| **Levels of detail** | `node tests/levels.mjs --all` checks the L0, L1 and L2 geometry of every preset. |
+| **Viewer and landscapes** | `node tests/viewer.mjs --all` checks orbiting, downloads, sharing, search and every preview in a headless browser. `node tests/landscapes.mjs` switches scenes, orbits, resizes and checks the renders. |
+| **Wiki** | `node tools/wiki.mjs --check` lists any preset without an article or a photo. |
+
+Tests cannot tell whether a plant looks right, so PolyWorld also compares models with photographs of the real species: the silhouette, proportions, colours and surface detail, at every level. The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) shows a photo beside every live model, so anyone can make the same comparison.
+
 ## How PolyPlant follows PolyWorld
 
 Plant is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and released from there. PolyWorld's sources are not public yet, so the sync tools below are for maintainers with a PolyWorld checkout.
@@ -215,6 +253,17 @@ tools/                local server, sync, coverage and wiki tools
 docs/wiki/            species wiki: generated pages, text/ sources and photos.json
 docs/images/          gallery renders
 ```
+
+## The PolyWorld family
+
+| Project | Subjects | Models |
+|---|---|---:|
+| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops and climbers | 978 |
+| [PolyFlora](https://github.com/henry-luo/polyflora) | Flowers, succulents, cacti, orchids, wildflowers, mushrooms, cones and nuts | 1,194 |
+| [PolyAqua](https://github.com/henry-luo/polyaqua) | Fish, corals, invertebrates, marine mammals, water plants and aquarium scenery | 626 |
+| [PolyAnimal](https://github.com/henry-luo/polyanimal) | Insects, arachnids, molluscs, reptiles, amphibians, myriapods and crustaceans, with their life stages | 1,553 |
+
+PolyWorld's shared catalogue holds 6,421 models, and 2,098 of them are still to be released. Coming soon are **PolyGarden**, to design gardens and walk through them, **PolyInterior**, with 600 interior designs from around the world, and **PolyStudio**, an offline editor for every PolyWorld model, developed in Lambda Script. [Read more on PolyWorld](https://github.com/henry-luo/polyworld#coming-soon).
 
 ## Credits
 
