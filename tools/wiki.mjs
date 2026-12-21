@@ -87,7 +87,7 @@ const genus = (name) => name.split(' ')[0];
 const label = (tag) => tag[0].toUpperCase() + tag.slice(1);
 const metres = (m) => `${+m.toFixed(1)} m`;
 
-function head(title, description) {
+function head(title, description, preset = '') {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,10 +95,22 @@ function head(title, description) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../topbar.css">
 <link rel="stylesheet" href="wiki.css">
 </head>
 <body>
-<nav class="top"><a class="brand" href="index.html">Poly<span>Plant</span> wiki</a><a href="../../">3D viewer</a><a href="https://github.com/henry-luo/polyplant">GitHub</a></nav>`;
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><img src="../../mark.svg" width="34" height="34" alt="">Poly<span>Plant</span> <small>Wiki</small></a>
+  <a class="editor-link" href="../../${preset ? '#' + esc(preset) : ''}">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></svg>
+    3D editor
+  </a>
+  <a href="https://github.com/henry-luo/polyplant" target="_blank" rel="noopener" aria-label="GitHub repository">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3c-3 1-4-1-5-2m11 5v-4c0-1-.3-1.5-.8-2C20 15 21 12 21 9c0-1.5-.5-2.6-1.4-3.6.2-1.1.2-2.2-.2-3.4-1.7.1-3 1-4 1.7a14 14 0 0 0-6.8 0C7.6 3 6.3 2.1 4.6 2c-.4 1.2-.4 2.3-.2 3.4C3.5 6.4 3 7.5 3 9c0 3 1 6 6.8 7-.5.5-.8 1-.8 2v1"/></svg>
+    <span>GitHub</span>
+  </a>
+</nav>`;
 }
 
 function photoFigure(p, photo) {
@@ -137,7 +149,7 @@ function page(p, i, text) {
   const lead = text ? plain(text.body.split(/\n\s*\n/)[0]) : `${p.name} (${p.latin}).`;
   const sentence = lead.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? lead;
   const family = text?.facts.family;
-  return `${head(`${p.name} (${p.latin}) · PolyPlant wiki`, sentence)}
+  return `${head(`${p.name} (${p.latin}) · PolyPlant Wiki`, sentence, p.slug)}
 <main class="species">
 <header>
 <h1>${esc(p.name)}</h1>
@@ -151,7 +163,7 @@ ${text ? article(text.body) : '<p class="missing">No description yet.</p>'}
 <section class="model">
 <h2>3D model</h2>
 <iframe src="../../?embed#${esc(p.slug)}" title="PolyPlant 3D model of ${esc(p.name)}" loading="lazy" allow="fullscreen"></iframe>
-<p class="hint">Drag to orbit, scroll to zoom. The plant is grown in your browser by PolyPlant; <a href="../../#${esc(p.slug)}">open it in the viewer</a> to change the recipe or export it as glTF.</p>
+<p class="hint">Drag to orbit, scroll to zoom. The plant is grown in your browser by PolyPlant; <a href="../../#${esc(p.slug)}">open it in the 3D editor</a> to change the recipe or export it as glTF.</p>
 </section>
 </main>
 <footer>
@@ -175,7 +187,7 @@ function index(texts) {
   const written = presets.filter((p) => photos[p.slug] && texts.get(p.slug)).length;
   const notes = written === presets.length ? 'a photo, notes on the species and the procedural 3D model, grown in your browser.'
     : `the procedural 3D model, grown in your browser, and a facts table. ${written} pages also have a photo and notes on the species.`;
-  return `${head(`PolyPlant wiki · ${presets.length} procedural plants`, 'Species pages for every PolyPlant preset: a photo, notes on the plant and its 3D model.')}
+  return `${head(`PolyPlant Wiki · ${presets.length} procedural plants`, 'Species pages for every PolyPlant preset: a photo, notes on the plant and its 3D model.')}
 <main class="index">
 <h1>PolyPlant species</h1>
 <p>One page for each of the ${presets.length} plants in <a href="../../">PolyPlant</a>: ${notes}</p>
@@ -197,11 +209,6 @@ const CSS = `:root { --ink: #1f2a22; --muted: #6b7568; --line: #d9ddd3; --accent
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.6 Georgia, 'Times New Roman', serif; color: var(--ink); background: #fff; }
 a { color: #2b6a8f; }
-nav.top { display: flex; gap: 18px; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--line); font: 14px system-ui, sans-serif; }
-nav.top a { color: var(--muted); text-decoration: none; }
-nav.top a:hover { color: var(--accent); }
-nav.top .brand { color: var(--ink); font-weight: 600; margin-right: auto; }
-nav.top .brand span { color: var(--accent); }
 main { max-width: 1100px; margin: 0 auto; padding: 8px 24px 24px; }
 h1 { font-weight: normal; font-size: 30px; margin: 18px 0 0; border-bottom: 1px solid var(--line); }
 h2 { font-weight: normal; font-size: 21px; margin: 22px 0 6px; border-bottom: 1px solid var(--line); }

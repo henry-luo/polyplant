@@ -2,11 +2,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.6 Georgia, 'Times New Roman', serif; color: var(--ink); background: #fff; }
 a { color: #2b6a8f; }
-nav.top { display: flex; gap: 18px; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--line); font: 14px system-ui, sans-serif; }
-nav.top a { color: var(--muted); text-decoration: none; }
-nav.top a:hover { color: var(--accent); }
-nav.top .brand { color: var(--ink); font-weight: 600; margin-right: auto; }
-nav.top .brand span { color: var(--accent); }
 main { max-width: 1100px; margin: 0 auto; padding: 8px 24px 24px; }
 h1 { font-weight: normal; font-size: 30px; margin: 18px 0 0; border-bottom: 1px solid var(--line); }
 h2 { font-weight: normal; font-size: 21px; margin: 22px 0 6px; border-bottom: 1px solid var(--line); }

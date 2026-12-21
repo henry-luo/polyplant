@@ -91,6 +91,7 @@ function writeHash() {
   history.replaceState(null, '', `#${byId.get(state.id).slug}${rest ? '&' + rest : ''}`);
   // In a frame (?embed), the link opens this plant in the full viewer.
   $('#open-full').href = `./${location.hash}`;
+  $('#wiki-link').href = `docs/wiki/${byId.get(state.id).slug}.html`;
 }
 function readHash() {
   const raw = location.hash.slice(1);

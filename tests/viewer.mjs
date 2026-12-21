@@ -24,6 +24,15 @@ try {
   await page.goto(`http://127.0.0.1:${process.env.PORT || 8080}/#english-oak&habit=pruned`);
   await page.waitForFunction(() => window.polyplant?.state.model && !document.querySelector('#export-glb').disabled);
   assert.equal(await page.evaluate(() => polyplant.stage.level), 0);
+  // Check the generated article without loading its photos or embedded model.
+  const wiki = await page.$eval('#wiki-link', async link => {
+    const html = await (await fetch(link.href)).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const editor = doc.querySelector('.editor-link');
+    return [link.textContent.trim(), link.pathname.split('/').pop(),
+      editor.textContent.trim(), new URL(editor.getAttribute('href'), link.href).hash];
+  });
+  assert.deepEqual(wiki, ['Wiki', 'english-oak.html', '3D editor', '#english-oak']);
   await page.click('#share');
   assert.equal(await page.evaluate(() => window.link), page.url());
   assert.match(page.url(), /habit=pruned/);
@@ -94,7 +103,7 @@ try {
     for (let i = 0; i < images.length; i += 12) await Promise.all(images.slice(i, i + 12).map(check));
     return images.length;
   }, process.argv.includes('--all'));
-  for (const width of [320, 390, 441, 491, 761]) {
+  for (const width of [320, 361, 371, 383, 390, 405, 441, 491, 541, 761, 871, 901]) {
     await page.setViewport({ width, height: 844 });
     assert.ok(await page.$eval('#more', el => el.getBoundingClientRect().right <= innerWidth), 'Download menu clipped at ' + width);
   }
