@@ -63,6 +63,31 @@ async function texture(bytes, key, repeat) {
   }
 }
 
+// The ground is a grid with finer spacing near the centre. Find the
+// containing cell, then interpolate on the same diagonal as the mesh.
+function terrainHeight(geometry) {
+  const p = geometry.attributes.position.array;
+  const columns = geometry.index.getX(1); // first triangle is [0, columns, 1]
+  const stride = 3 * columns;
+  function cell(value, axis, step, count) {
+    let lo = 0, hi = count - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (p[axis + step * mid] <= value) lo = mid;
+      else hi = mid;
+    }
+    return step * lo;
+  }
+  return (x, z) => {
+    const i = cell(x, 0, 3, columns) + cell(z, 2, stride, p.length / stride);
+    const u = THREE.MathUtils.clamp((x - p[i]) / (p[i + 3] - p[i]), 0, 1);
+    const v = THREE.MathUtils.clamp((z - p[i + 2]) / (p[i + stride + 2] - p[i + 2]), 0, 1);
+    const a = p[i + 1], b = p[i + 4], c = p[i + stride + 1], d = p[i + stride + 4];
+    return u + v <= 1 ? a + u * (b - a) + v * (c - a)
+      : d + (1 - u) * (c - d) + (1 - v) * (b - d);
+  };
+}
+
 function dispose(scene) {
   const materials = new Set(), geometries = new Set();
   scene.traverse(obj => {
@@ -152,7 +177,7 @@ export async function landscape(id, signal) {
   const clock = { value: 0 }, textures = [];
   const shared = daylight(data, sun, clock, mirror);
   const plants = [];
-  let mixer, depth;
+  let mixer, depth, heightAt;
   function destroy() {
     mixer?.stopAllAction();
     depth?.dispose();
@@ -182,6 +207,7 @@ export async function landscape(id, signal) {
     }
     for (const [i, d] of data.draws.entries()) {
       const g = d.kind === 'card' ? cards(d) : geometry(d.mesh, array);
+      if (d.kind === 'ground') heightAt = terrainHeight(g);
       const mat = material(glsl, id, shared, d, maps[i]);
       if (d.instances) plants.push(planting(scene, d, g, mat, array, id));
       else scene.add(new THREE.Mesh(g, mat));
@@ -243,5 +269,5 @@ export async function landscape(id, signal) {
     }
     depth.render(renderer, camera);
   }
-  return { scene, render, destroy, site, swatches, id };
+  return { scene, render, destroy, heightAt, site, swatches, id };
 }

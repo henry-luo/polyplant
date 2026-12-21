@@ -29,6 +29,14 @@ try {
     await page.waitForSelector('html[data-ready="' + id + '"]', { timeout: 60000 });
     assert.equal(await page.$eval('#tabs [aria-current=page]', a => a.hash), '#' + id);
     assert.equal((await page.$$('#legend li')).length, scenes[id]);
+    assert(await page.$eval('#orbit-tip', tip => {
+      const r = tip.getBoundingClientRect();
+      if (document.documentElement.classList.contains('capture')) return !r.width;
+      const key = document.querySelector('#key').getBoundingClientRect();
+      return tip.textContent === 'Drag to orbit, scroll to zoom' && r.right === innerWidth - 12 &&
+        r.bottom === innerHeight - 12 && (r.left > key.right || r.top > key.bottom) &&
+        document.elementFromPoint(r.left + 5, r.top + 5).id === 'view';
+    }), 'Orbit tip must be clear of the legend and pass drags through to the canvas');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(errors, []);
   };
@@ -53,6 +61,23 @@ try {
     await page.mouse.up();
     await page.mouse.wheel({ deltaY: -160 });
     assert(!before.equals(await image()), 'Expected an orbit and zoom');
+    await page.click('#reset');
+    // Orbit to the far side at full zoom-out and drag down to the lower stop.
+    // Autumn used to put the camera 1.35 m below the hillside here.
+    const pose = await page.evaluate(async () => {
+      const { controls, current } = await import('./src/viewer/landscapes.js');
+      const p = controls.object.position;
+      p.copy(controls.target);
+      p.z -= controls.maxDistance;
+      p.y -= 2;
+      controls.update();
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      return { clearance: p.y - current.heightAt(p.x, p.z), y: p.y,
+        zoomError: Math.abs(controls.getDistance() - controls.maxDistance) };
+    });
+    assert(pose.clearance >= .74 && pose.zoomError < 1e-5, id + ' must clear the terrain without changing zoom');
+    if (id === 'autumn') assert(pose.y > 4.14, 'Camera must be above the far hillside');
     await page.click('#reset');
     const elapsed = await page.evaluate(async () => {
       const t = performance.now();

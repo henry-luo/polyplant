@@ -25,9 +25,10 @@
   #site { color: #627062; }
   main { position: relative; min-height: 0; min-width: 0; }
   canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-  #overlay, #key, #reset { background: rgba(22,36,26,.82); color: white; position: absolute; padding: 9px 13px; border-radius: 9px; font-size: 12px; }
+  #overlay, #key, #reset, #orbit-tip { background: rgba(22,36,26,.82); color: white; position: absolute; padding: 9px 13px; border-radius: 9px; font-size: 12px; }
   #overlay { top: 16px; left: 50%; transform: translateX(-50%); border-radius: 20px; }
-  #reset { right: 12px; bottom: 12px; border: none; font: inherit; cursor: pointer; }
+  #orbit-tip { right: 12px; bottom: 12px; pointer-events: none; }
+  #reset { right: 12px; bottom: 55px; border: none; font: inherit; cursor: pointer; }
   #reset:hover { background: #204529; }
   #key { bottom: 12px; left: 12px; max-width: min(560px, calc(100% - 140px)); }
   summary { font-weight: 600; cursor: pointer; }
@@ -35,6 +36,7 @@
   #legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; box-shadow: 0 0 0 1px #fff5; }
   small { color: #dce6d9; }
   @media (max-width: 960px) { #site { display: none; } }
+  @media (max-width: 800px) { #key { bottom: 55px; } }
   @media (max-width: 660px) {
     #tabs a { padding: 0 8px; }
     .topbar .github { display: none; }
@@ -46,7 +48,7 @@
     #tabs a { flex: 1; }
     #key { max-width: calc(100% - 124px); }
   }
-  .capture header, .capture #key, .capture #reset { display: none; }
+  .capture header, .capture #key, .capture #reset, .capture #orbit-tip { display: none; }
   .capture body { grid-template-rows: 1fr; }
 </style>
 <script>
@@ -70,6 +72,7 @@ if (new URLSearchParams(location.search).has('capture')) document.documentElemen
   <div id="overlay" role="status">Loading landscape…</div>
   <details id="key" hidden><summary></summary><ul id="legend"></ul></details>
   <button id="reset" hidden>Reset view</button>
+  <span id="orbit-tip">Drag to orbit, scroll to zoom</span>
 </main>
 <script type="module" src="src/viewer/landscapes.js"></script>
 </body>

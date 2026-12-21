@@ -42,23 +42,50 @@ function frame() {
   camera.position.fromArray(eye.pos);
   controls.minDistance = 1.5;
   controls.maxDistance = current.id === 'lakeside' ? 60 : current.id === 'autumn' ? 30 : 38;
-  controls.maxPolarAngle = Math.PI * .6;
+  // Autumn opens looking slightly uphill. Keep that view at the lower stop.
+  controls.maxPolarAngle = Math.max(Math.PI / 2, camera.position.clone().sub(controls.target).angleTo(camera.up));
   controls.update();
   controls.enableDamping = true;
   dirty = true;
 }
 reset.onclick = frame;
 
+const orbit = new THREE.Spherical();
+const offset = new THREE.Vector3();
+function hasClearance(eye) {
+  return eye.y >= current.heightAt(eye.x, eye.z) + .75;
+}
+function keepAboveGround() {
+  const eye = camera.position, target = controls.target;
+  // A vertical pan can bury the orbit centre. Lift the whole orbit in
+  // that case, keeping the direction and zoom unchanged.
+  const lift = current.heightAt(target.x, target.z) + .1 - target.y;
+  if (lift > 0) {
+    target.y += lift;
+    eye.y += lift;
+  }
+  if (hasClearance(eye)) return;
+
+  // Move up the orbit arc until clear, preserving azimuth and distance.
+  // The ground directly above the target is safe even at minimum zoom.
+  orbit.setFromVector3(offset.subVectors(eye, target));
+  let safe = 0, blocked = orbit.phi;
+  for (let i = 0; i < 14; i++) {
+    orbit.phi = (safe + blocked) / 2;
+    eye.setFromSpherical(orbit).add(target);
+    if (hasClearance(eye)) safe = orbit.phi;
+    else blocked = orbit.phi;
+  }
+  orbit.phi = safe;
+  eye.setFromSpherical(orbit).add(target);
+  camera.lookAt(target);
+}
+
 function draw(now) {
   if (!current) return;
-  const { id } = current;
-  const d = controls.getDistance(), target = controls.target;
-  const floor = id === 'lakeside' ? .82 + 5.1 * THREE.MathUtils.smoothstep(-camera.position.z, 0, 22) :
-    id === 'autumn' ? 1.6 + .04 * d : 1.23 + .93 * THREE.MathUtils.smoothstep(Math.abs(camera.position.x), 3.3, 11.3);
-  target.y = Math.max(target.y, floor - .9 * controls.minDistance);
-  controls.maxPolarAngle = Math.acos(THREE.MathUtils.clamp((floor - target.y) / d, -.3, .98));
   controls.update();
   if (still && !dirty) return;
+  keepAboveGround();
   camera.updateMatrixWorld();
   current.render(renderer, camera, still ? 0 : (now - start) / 1000);
   dirty = false;
@@ -111,3 +138,5 @@ async function show() {
 renderer.setAnimationLoop(draw);
 window.addEventListener('hashchange', show);
 show();
+
+export { controls, current };
