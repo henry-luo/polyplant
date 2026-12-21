@@ -1,5 +1,7 @@
 // Display meshes from Plant's detail.ls and levels.ls. Work on the packed
 // L0 buffers so each level uses the same colours, atlas and placements.
+import * as cycle from '../flora/tree_cycle.js';
+import { entry } from '../plant/recipe.js';
 import { layouts } from '../plant/detail.js';
 import { budget } from '../plant/grid_distance.js';
 import { CLOSE_ONLY, KEEP_WIDTH } from '../botany/brush.js';
@@ -121,21 +123,61 @@ function canopy(model, wood, grids, factor) {
   const rows = s.curvedFans ? (close ? 8 : 5) : close ? 2 : 1, cols = s.curvedFans ? (close ? 96 : 48) : 2;
   const h = s.curvedFans ? Math.max(2, Math.round(rows * Math.sqrt(factor))) : 1;
   const w = s.curvedFans ? Math.max(6, Math.round(cols * Math.sqrt(factor))) : 1;
+  // Keep supporting shoots for fruit and cones, as in detail.finish.
+  const slots = s.bloomSlots ?? [];
+  const stride = s.bloomSupports || s.seedSites ? 1 : Math.max(1, Math.ceil(slots.length / 9));
+  const required = slots.length ? new Set(slots.filter((_, j) => j % stride === 0)) : null;
   const plans = [];
   for (let i = 0; i < model.leaves; i++) {
     const q = (s.pairedLeaflets ? Math.floor(i / 2) : i) * (s.rosettes ? 0.754877666 : 0.61803398875);
-    if (q - Math.floor(q) >= keep) continue;
+    if (q - Math.floor(q) >= keep && !required?.has(i)) continue;
     const anchor = paths && support(wood.positions, paths, s, i);
-    plans.push({ start: i * (rows + 1) * (cols + 1), rows, cols, h, w, anchor, scale });
+    plans.push({ slot: i, start: i * (rows + 1) * (cols + 1), rows, cols, h, w, anchor, scale });
   }
   return plans;
+}
+
+// Staged flowers and fruit are separate meshes appended to the L0 leaves.
+// A regular leaf grid cannot sample them. Rebuild them at this level's
+// budget from the surviving frames, retaining the original slot numbers.
+function foliage(model, mesh, plans, factor) {
+  const leaf = sample(mesh, plans);
+  const s = model.structure;
+  if (!s.bloomSlots || !plans.length) return leaf;
+  const leafFrames = [];
+  for (const { slot, anchor, scale } of plans) {
+    const frame = s.leafFrames.slice(11 * slot, 11 * slot + 11);
+    if (anchor) for (let i = 0; i < 3; i++) frame[i + 1] = anchor[i];
+    frame[8] *= scale;
+    frame[9] *= scale;
+    leafFrames.push(...frame);
+  }
+  const structure = { ...s, leafFrames, organs: s.nativeOrgans };
+  const layer = { mesh: { ...leaf, indices: Array.from(leaf.indices) } };
+  const reduced = { ...model, structure, groups: [model.groups[0], layer], leaves: plans.length, lod: factor };
+  const grown = cycle.grow(entry(model.id), reduced).groups[1].mesh;
+  return { positions: Float32Array.from(grown.positions), normals: Float32Array.from(grown.normals),
+    colors: Float32Array.from(grown.colors), uvs: Float32Array.from(grown.uvs), indices: Uint32Array.from(grown.indices) };
 }
 
 export function meshLevel(model, groups, level) {
   if (level === 0) return groups;
   const s = model.structure, factor = budget(level, false), step = Math.sqrt(factor), far = level === 2;
   const surfaces = s.surfaceGrids ?? s.patchGrids;
-  if (surfaces) return [sample(groups[0], patches(surfaces, step, far))];
+  if (surfaces) {
+    let plans = patches(surfaces, step, far);
+    // After the flowers drop, some crowns contain only short stems and
+    // narrow leaves. If both budgets reach the same grid minima, use the
+    // denser blade budget at L1 to retain the curve of each leaf.
+    if (!far && plans.every(b => b.h <= 2)) {
+      const mobile = patches(surfaces, Math.sqrt(budget(2, false)), true);
+      if (mobile.length === plans.length && plans.every((b, i) => b.h === mobile[i].h && b.w === mobile[i].w)) {
+        plans = patches(surfaces, Math.sqrt(budget(level, true)), false);
+      }
+    }
+    return [sample(groups[0], plans)];
+  }
   const grids = branches(model, step, far);
-  return groups.map((g) => sample(g, g.kind === 'wood' ? grids : canopy(model, groups[0], grids, factor)));
+  return groups.map((g) => g.kind === 'wood' ? sample(g, grids)
+    : foliage(model, g, canopy(model, groups[0], grids, factor), factor));
 }

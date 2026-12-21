@@ -1,6 +1,7 @@
 // Port of the meadows of plant/grass.ls: TreeGen plants/meadow.js and
 // surfaces.js. The draw cursor is independent of tessellation. Grow in unit
-// height, then scale each vertex. The Páramo tussock is not ported.
+// height, then scale each vertex.
+import * as L from '../lambda/core.js';
 import * as m from '../botany/mesh.js';
 import * as grid from './grid_distance.js';
 import * as v from '../lambda/scene/camera.js';
@@ -231,4 +232,113 @@ export function grow(recipe, s) {
   const heads = [];
   for (let i = 0; i <= b - 1; i++) heads.push(...head(p, s, i));
   return { wood: m.EMPTY, foliage: m.merge([...blades, ...heads]), leaves: n + b, structure: { surfaceGrids: grid.surfaces([...blades, ...heads]) }, method: 'meadow' };
+}
+
+// Páramo Grass uses the separate tussock.js stream. A mature clump has
+// drooping outer blades and nine branches per seed head, each with four grains.
+function tussock_leaf(p, s, i) {
+  const k = 1 + 12 * i;
+  const age = ((i + at(p, k)) / p?.blades) ** 0.4;
+  const a = p?.phase + i * m.TURN;
+  const root = m.radial(a, age * (0.064 + 0.066 * at(p, k + 1)));
+  const d = m.radial(a + 0.46 * (at(p, k + 2) - 0.5));
+  const reach = (0.046 + 0.35 * age) * (0.42 + 0.88 * at(p, k + 3));
+  const arch = (0.216 + 0.289 * at(p, k + 4)) * age ** 2.04;
+  const rise = (0.57 + 0.235 * at(p, k + 5)) * (1 - L.min(1.0, age ** 2.4 * 1.29)) + 0.051 * at(p, k + 6);
+  const straw = age > (L.truthy(p?.lush) ? 0.85 : 0.7) + 0.23 * (at(p, k + 7) - 0.5);
+  const c = L.mul(
+    L.add(p?.green, L.mul(L.sub(p?.gold, p?.green), L.truthy(straw) ? 0.44 + at(p, k + 8) * 0.56 : at(p, k + 8) * 0.34)),
+    vary(p, k + 9) - 0.19
+  );
+  return ribbon(
+    p,
+    root,
+    d,
+    reach,
+    rise,
+    arch,
+    s?.size * (0.45 + 0.82 * at(p, k + 10)),
+    c,
+    a,
+    1.1 * (at(p, k + 11) - 0.5),
+    8,
+    0.48,
+    0.49,
+    0.0
+  );
+}
+function tussock_head(p, i) {
+  const k = 1 + p?.blades * 12 + i * 94;
+  const a = p?.phase + i * m.TURN;
+  const foot = m.radial(a, 0.074 * at(p, k));
+  const axis = m.radial(a, 0.092 + 0.282 * at(p, k + 1), 0.77 + 0.21 * at(p, k + 2));
+  const c = L.mul(p?.gold, 0.53 + 0.51 * at(p, k + 3));
+  return [
+    tube(p, foot, L.add(foot, axis), 0.0024, 0.00053, c, 5),
+    ...(() => {
+      const items = [];
+      for (let j = 0, jEnd = 8; j <= jEnd; j++) {
+        const t = j / 9;
+        const r = k + 4 + 10 * j;
+        const start = L.add(foot, L.mul(axis, 0.72 + 0.26 * t));
+        const step = m.radial(a + m.TURN * j, (0.05 + 0.079 * at(p, r)) * (1 - 0.71 * t), 0.032 + 0.037 * at(p, r + 1));
+        for (const partValue of [
+          tube(p, start, L.add(start, step), 0.0012, 0.00056, c, 3),
+          ...(() => {
+            const items = [];
+            for (let b = 0, bEnd = 3; b <= bEnd; b++) {
+              const pos = L.add(start, L.mul(step, 0.4 + b * 0.2));
+              const q = r + 2 + b * 2;
+              const end = L.add(pos, m.radial(a + b * m.TURN, 0.012 * at(p, q), 0.009 + 0.018 * at(p, q + 1)));
+              items.push(tube(p, pos, end, 0.0028, 0.0005, c, 4));
+            }
+            return items;
+          })(),
+        ])
+          items.push(partValue);
+      }
+      return items;
+    })(),
+  ];
+}
+export function tussock(recipe, s) {
+  const h = recipe?.height * (recipe?.variant === 'short' ? 0.58 : 1.0);
+  const leaf = m.linear(recipe?.leaf);
+  const tip = m.linear(recipe?.tips);
+  const lush = recipe?.variant === 'lush';
+  const n = Math.trunc(Math.ceil(s?.count * recipe?.density * (L.truthy(lush) ? 1.35 : 1.0)));
+  const heads = Math.trunc(Math.ceil(recipe?.density * (recipe?.variant === 'seeded' ? 23 : L.truthy(lush) ? 4 : 11)));
+  const p = {
+    ...recipe,
+    phase: at(recipe, 0) * 2 * Math.PI,
+    blades: n,
+    lush,
+    h,
+    scale: (h * recipe?.spread) / s?.spread,
+    drift: recipe?.lean + (recipe?.variant === 'windswept' ? 0.3 : 0.0),
+    green: recipe?.variant === 'dry' ? L.add(leaf, L.mul(L.sub(tip, leaf), 0.78)) : leaf,
+    gold: tip,
+  };
+  const parts =
+    n === 0
+      ? []
+      : [
+          ...L.range(0, n - 1).map((i) => tussock_leaf(p, s, i)),
+          ...(() => {
+            const items = [];
+            for (let i = 0, iEnd = heads - 1; i <= iEnd; i++) {
+              for (const partValue of tussock_head(p, i)) items.push(partValue);
+            }
+            return items;
+          })(),
+        ];
+  return {
+    wood: m.EMPTY,
+    foliage: m.merge(parts),
+    leaves: n + heads,
+    structure: {
+      surfaceGrids: grid.surfaces(parts),
+    },
+    method: 'tussock',
+  };
 }

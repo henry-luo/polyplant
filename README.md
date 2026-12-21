@@ -1,6 +1,6 @@
 # PolyPlant
 
-Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your browser with [three.js](https://threejs.org). Pick one of **978 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
+Procedural plants, from conifers and palms to crops, mosses and orchids, grown in your browser with [three.js](https://threejs.org). Pick one of **1,544 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
 
 **[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
 
@@ -25,25 +25,25 @@ PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an ope
 | | |
 |---|---|
 | **Photorealistic** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. Light passes through the leaves in the viewer. |
-| **True to life** | 978 presets with their English and Latin names, from the English oak to taro and okra. Bark ridges, peeling and lichen, leaf shape, margin and venation, and the flowers, fruit, pods and storage roots of 54 Kitchen Garden crops. |
+| **True to life** | 1,544 presets with their English and Latin names, from the English oak to taro and okra. Bark ridges, peeling and lichen, leaf shape, margin and venation, and the flowers, fruit, pods and storage roots of 54 Kitchen Garden crops. |
 | **Modular** | Plant builds on PolyWorld's shared botany modules, and its crops use Flora's flower and fruit organs. [PolyFlora](https://github.com/henry-luo/polyflora) in turn grows Flora's flowers on 26 Plant hosts, and the landscapes plant both together. |
 | **Highly configurable** | Every preset is a recipe. Change any scalar setting, from the seed and height to the bark ridges and texture resolution, then share the result as a link or as JSON. |
 | **Animated** | The landscape demos animate the breeze and the water. |
-| **Rich in metadata** | Growth form, regions and habitats for every preset, and a wiki page with a facts table, an article and, for 971 species, a reference photo. |
+| **Rich in metadata** | Growth form, regions and habitats, with a wiki page and a live model for every preset. |
 | **Human and AI friendly** | ES modules that run in the browser and in Node, with no build step. `plant.controls.describe(id)` lists every setting with its type, default, range and choices, and recipes are plain JSON. |
 
 ## What you can do
 
 | | |
 |---|---|
-| **Browse** | 978 presets: 477 trees, 272 shrubs, 138 grasses, 61 crops, 24 ferns and 6 climbers. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
+| **Browse** | Choose from 1,544 presets across 20 plant types. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
 | **Edit** | Change any scalar setting of a preset's recipe, grouped as Form, Leaves, Flowers and fruit, Bark and Detail. These include the seed, height, trunk radius, branching, lean and twist; leaf shape, size, margin, venation and colour; flower and fruit organs; bark type, ridges, peeling and lichen; and mesh and texture resolution. |
 | **Paint** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. |
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | Click **Share** to copy a link with the preset and your edits, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
 | **Explore** | Visit the [landscapes](https://henry-luo.github.io/polyplant/landscapes.html). Drag to orbit, right-drag to pan and scroll or pinch to zoom. Open the planting list for species and counts. **Reset view** returns to the opening camera. |
-| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. Every page also has notes on the species, and 971 have a photo; the other 7 have no free photo of the right species. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 1,544 presets, with a facts table and the live 3D model. There are species notes on 978 pages and reference photos on 971. |
 
 ## Start here
 
@@ -69,37 +69,26 @@ Both GLB buttons export the displayed level. Recipe JSON and shared links keep t
 
 ## The plant library
 
-Plant's catalogue has 1,544 presets, including 234 imported from the PlantGen and ProcThreeTree collections. This release grows the 978 whose generation routes are ported so far, 189 of them imported. They include all 54 presets of the Kitchen Garden collection, from the carrot and the soybean to taro, okra and Brussels sprouts, which grow as gridded nature meshes with their flowers, fruit, pods and storage roots.
+PolyPlant grows all **1,544** presets in Plant’s catalogue, including 234 imported from PlantGen and ProcThreeTree. The [preset manifest](data/plant/presets.json) lists the IDs that grow at their default settings. The [species catalogue](data/plant/species.json) holds their recipes and metadata.
 
-| Kind | In PolyPlant | In Plant |
-|---|---:|---:|
-| Trees | 477 | 769 |
-| Shrubs | 272 | 297 |
-| Grasses | 138 | 139 |
-| Ferns | 24 | 24 |
-| Crops | 61 | 120 |
-| Climbers | 6 | 19 |
-| Herbs, tropical foliage, aquatic and marsh plants, bamboos, mosses, lichens and others | 0 | 176 |
-| **Total** | **978** | **1,544** |
+| Kind | Presets | Kind | Presets |
+|---|---:|---|---:|
+| Trees | 769 | Mosses | 15 |
+| Shrubs | 297 | Lichens | 14 |
+| Grasses | 139 | Bamboos | 9 |
+| Crops | 120 | Berries | 8 |
+| Herbs | 39 | Carnivorous plants | 6 |
+| Tropical plants | 28 | Plantation crops | 6 |
+| Ferns | 24 | Scrub | 5 |
+| Aquatic plants | 21 | Marine plants | 4 |
+| Climbers | 19 | Ornamentals | 2 |
+| Marsh plants | 18 | Liverworts | 1 |
 
-The remaining presets wait for these routes:
-
-- the gridded nature meshes of the urban, orchard and Spices & Aromatics collections, and the banana (86 presets)
-- the herb, tropical, aquatic, marsh, bamboo, moss, lichen and other forms, including imported sedges and horsetails (163)
-- conifer shoots and needle masks (114)
-- Australian scaffolds, such as the eucalypts (67)
-- palms, and palm and yucca crowns (65)
-- the other crop forms, such as cereals, legumes and fruiting vegetables (30)
-- special bark patterns, such as paper, mottled and rainbow bark (19)
-- other climber canopies (10), mangrove and hanging roots (6), and six routes used by a single preset each
-
-PolyWorld's version 2 Plant recipes, which grow a plant through its botanical lifecycle, are not ported either. They stop with a "not ported" error.
-
-`data/plant/presets.json` lists every preset in this release and, for the others, the route each one needs.
+Try [Coconut Palm](https://henry-luo.github.io/polyplant/#coconut-palm&bloomStage=160) for a fruiting crown, [Blue Spruce](https://henry-luo.github.io/polyplant/#blue-spruce) for projected needle sprays, [Watermelon](https://henry-luo.github.io/polyplant/#watermelon) for trailing vines or [Cushion Moss](https://henry-luo.github.io/polyplant/#cushion-moss) for dense ground cover. The orchard, urban, Kitchen Garden and Spices & Aromatics collections use gridded meshes for stems, leaves, flowers and produce.
 
 ## The species wiki
 
-`docs/wiki/` holds one static page per preset, plus an index with a search box. Each page shows a photo of the real plant, about 150 words on it under Description, Origin and habitat, Cultivation and Uses, a facts table and the PolyPlant model in a frame (`?embed#slug`, the viewer without its panels). A preset without a text says "No description yet."
+`docs/wiki/` holds one static page per preset, plus an index with a search box. Every page has a facts table and an embedded model (`?embed#slug`). Where available, the page includes species notes and a credited reference photo. Pages awaiting an article show “No description yet.”
 
 - **Text.** `docs/wiki/text/<slug>.md` holds each page's facts as `key: value` lines (`order`, `family`, `native`, `type`, `size`, `leaves`, `flowering`, `fruit`, `hardiness`, `light`, `also`, `photo`), then a `---` line, then the article in light Markdown. `[[slug]]` or `[[slug|words]]` links to another page.
 - **Photos.** `node tools/wiki-photos.mjs` finds a photo on Wikimedia Commons for each species that lacks one and records it, with its author and licence, in `docs/wiki/photos.json`. The pages link to the photos on Commons, and each caption credits its author. To choose a different photo, add `photo: File:Name.jpg` to the species' facts and run the tool again with its slug, for example `node tools/wiki-photos.mjs english-oak`. `photo: none` keeps a species without a photo when no correct free one exists. It pauses between requests to stay within Wikimedia's rate limit, so a full `--refresh` takes several minutes.
@@ -119,7 +108,7 @@ A recipe names a preset by its number (`id`) or name (`species`), plus any setti
 }
 ```
 
-`plant.controls.describe(id)` lists each setting of a preset with its type, default, range and choices. Settings that need routes not yet ported, such as material donors, branch sketches, shader graphs, growth simulation, dead stubs, epiphytes and root sites, are rejected with an error. On trees and shrubs, so are bloom stages, autumn colour, close-up detail, 2048- and 4096-pixel maps, and some habits, bark types and leaf shapes, such as storm-broken limbs, paper bark and needles. The viewer leaves these out.
+`plant.controls.describe(id)` lists each setting of a preset with its type, default, range and choices. The editor supports version 1 specimen recipes. Try `bloomStage` on a flowering preset to follow its flowers and fruit. The viewer omits material donors, branch sketches, shader graphs, growth simulation, dead stubs, epiphytes and root sites. Woody rigs also omit close-up crowns, maps above 1,024 pixels and some habits such as storm damage and uprooting. Botanical lifecycle recipes (version 2) remain outside this port.
 
 ## Use the models
 
@@ -160,8 +149,8 @@ node tools/serve.mjs
 Then open <http://localhost:8080> for the editor or <http://localhost:8080/landscapes.html> for the demos. Any static file server works, for example `python3 -m http.server`. Opening `index.html` directly from disk does not, because browsers block module workers on `file://`. Most presets grow in under a second.
 
 ```bash
-npm test            # builds one preset of each kind and checks the meshes and maps
-npm run test:all    # all 978 presets (several minutes)
+npm test            # checks the catalogue and builds one preset of each kind
+npm run test:all    # all 1,544 presets (several minutes)
 node tests/levels.mjs  # verify L0–L2 geometry, or add --all for the catalogue
 ```
 
@@ -206,12 +195,12 @@ PolyPlant goes through [PolyWorld's model QA](https://github.com/henry-luo/polyw
 | Check | What it proves |
 |---|---|
 | **Parity with PolyWorld** | `tests/parity.sh` grows the same presets in PolyWorld and in PolyPlant and compares them numerically, painted textures included. All 54 Kitchen Garden presets match to within 3e-11 at four stages. [More below](#how-polyplant-follows-polyworld). |
-| **Grow every preset** | `npm run test:all` grows all 978 presets end to end and checks every mesh, instance matrix and painted map. |
+| **Grow every preset** | `npm run test:all` grows all 1,544 presets end to end and checks every mesh, instance matrix and painted map. |
 | **Levels of detail** | `node tests/levels.mjs --all` checks the L0, L1 and L2 geometry of every preset. |
 | **Viewer and landscapes** | `node tests/viewer.mjs --all` checks orbiting, downloads, sharing, search and every preview in a headless browser. `node tests/landscapes.mjs` switches scenes, orbits, resizes and checks the renders. |
 | **Wiki** | `node tools/wiki.mjs --check` lists any preset without an article or a photo. |
 
-Tests cannot tell whether a plant looks right, so PolyWorld also compares models with photographs of the real species: the silhouette, proportions, colours and surface detail, at every level. The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) shows a photo beside every live model, so anyone can make the same comparison.
+Tests cannot tell whether a plant looks right, so PolyWorld also compares models with photographs of the real species: the silhouette, proportions, colours and surface detail, at every level. The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) includes reference photos where available.
 
 ## How PolyPlant follows PolyWorld
 
@@ -220,11 +209,11 @@ Plant is developed in PolyWorld, in Lambda Script. PolyPlant is synchronised and
 - **One module per source.** `src/plant/wood.js` is `plant/wood.ls`, with the same functions in the same order. The first comment of each module names its source, so a sync ports only the diffs of the files that changed. `src/botany/` holds the shared botany modules, `src/flora/` the Flora organs that Plant uses for flowers and fruit, `src/fit/` the organ fitter, and `src/lambda/` the small part of Lambda's runtime that the ports rely on.
 - **Tracking.** `sync.json` records the source commit and a hash of every source and data file as last ported. `node tools/sync.mjs status --source <checkout>` lists the sources that have changed since. `node tools/sync.mjs data` copies and derives the JSON tables, and `node tools/sync.mjs mark` records a finished sync.
 - **Coverage.** `node tools/presets.mjs --source <checkout>` grows every Plant preset with the current port and rewrites `data/plant/presets.json`. Run `node tools/sync.mjs data` afterwards to refresh the catalogue rows in `data/plant/species.json`.
-- **Parity.** `tests/parity.sh plant <ids>` grows the same presets in PolyWorld, through the Lambda harness in `tests/lambda/`, and in PolyPlant, through its mirror in `tests/harness/`, and compares the two numerically, painted textures included (relative tolerance, default 1e-6). `STAGE` sets the bloom stage. All 54 Kitchen Garden presets match PolyWorld to within 3e-11, at their default stage and when flowering (60), fruiting (160) and dry (250). The other Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. For the previous sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones matched PolyWorld to within 3e-14, including their painted textures. The latest sync updated the shared Flora organs and the fruit skins of the orchard trees; 10 presets, among them five orchard trees and three flowering shrubs, match PolyWorld to within 3e-12.
+- **Parity.** `tests/parity.sh plant <ids>` grows the same presets in PolyWorld, through the Lambda harness in `tests/lambda/`, and in PolyPlant, through its mirror in `tests/harness/`, and compares the two numerically, painted textures included (relative tolerance, default 1e-6). `STAGE` sets the bloom stage. All 54 Kitchen Garden presets match PolyWorld to within 3e-11, at their default stage and when flowering (60), fruiting (160) and dry (250). The other Plant modules were first ported for PolyFlora, where the generated meshes of its 26 Plant-hosted plants match PolyWorld to within 3e-10. For the previous sync, a sample of 8 imported presets (trees, shrubs, grasses and ferns) and 2 earlier ones matched PolyWorld to within 3e-14, including their painted textures. The expansion from 978 to 1,544 presets was checked against PolyWorld on 27 of the new presets at their default settings and 10 of those at stage 160. The largest relative difference was 8.83e-12.
 
 ```bash
-POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 407,1800,1850
-STAGE=160 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 390,1802
+POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 12,1403
+STAGE=160 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 380,402
 ```
 
 ### Known differences
@@ -240,7 +229,7 @@ landscapes.html       interactive landscape demos
 assets/scenes/        compressed scenes and shared Plant shaders
 src/
   plant.js            recipe → specimen, and the preset catalogue
-  plant/             Plant generator, one module per plant/*.ls
+  plant/              Plant generator, one module per plant/*.ls
   botany/             shared organ, patch and brush geometry (botany/*.ls)
   flora/              Flora organs that Plant mounts (flora/*.ls)
   fit/                organ fitter (port of the native mesh_fit helper)
@@ -258,12 +247,12 @@ docs/images/          gallery renders
 
 | Project | Subjects | Models |
 |---|---|---:|
-| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops and climbers | 978 |
+| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops, climbers, mosses and other plants | 1,544 |
 | [PolyFlora](https://github.com/henry-luo/polyflora) | Flowers, succulents, cacti, orchids, wildflowers, mushrooms, cones and nuts | 1,194 |
 | [PolyAqua](https://github.com/henry-luo/polyaqua) | Fish, corals, invertebrates, marine mammals, water plants and aquarium scenery | 626 |
 | [PolyAnimal](https://github.com/henry-luo/polyanimal) | Insects, arachnids, molluscs, reptiles, amphibians, myriapods and crustaceans, with their life stages | 1,553 |
 
-PolyWorld's shared catalogue holds 6,421 models, and 2,098 of them are still to be released. Coming soon are **PolyGarden**, to design gardens and walk through them, **PolyInterior**, with 600 interior designs from around the world, and **PolyStudio**, an offline editor for every PolyWorld model, developed in Lambda Script. [Read more on PolyWorld](https://github.com/henry-luo/polyworld#coming-soon).
+Coming soon are **PolyGarden**, to design gardens and walk through them, **PolyInterior**, with 600 interior designs from around the world, and **PolyStudio**, an offline editor for every PolyWorld model, developed in Lambda Script. [Read more on PolyWorld](https://github.com/henry-luo/polyworld#coming-soon).
 
 ## Credits
 

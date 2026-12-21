@@ -1,11 +1,9 @@
 // Port of plant/surface_grid.ls: the lattice, value noise, bark finishes
 // and the bark and leaf painters. PolyWorld packs each painted map top row
 // first for its PNG encoder. PolyPlant keeps source row zero first.
-// Stroke relief, conifer skins and the paper, ringed and layered barks
-// are not part of this port.
+import * as L from '../lambda/core.js';
 import * as rng from '../botany/random.js';
 import * as mask from './leaf_mask.js';
-import { raise, error } from '../lambda/core.js';
 
 const wrap = (i, n) => ((i % n) + n) % n;
 export function sample(data, u, v, w, h) {
@@ -251,12 +249,306 @@ export function shed(s, data, u, v, drift, grain, chip, grit) {
   return { channel: edge * s.contrast * 0.31, lift: 0.047 * drift + 0.016 * grain + s.contrast * (0.133 * patch.age - 0.09 * edge),
     stain: s.contrast * (patch.age - 0.47 - 0.14 * edge), fleck: patch.age, tint: patch.tint };
 }
-// Conifer skins, birch and larch bark, and the ridged barks of the other
-// Plant trees are not part of this port.
+function period(f, i) {
+  return f?.periods?.[i];
+}
+function larch(f, x, y, chip, grain, grit, face) {
+  const fine = f?.species === 'Tamarack';
+  const flaky = f?.species === 'Japanese Larch';
+  const plate = cells(
+    f?.data,
+    x + 0.008 * chip,
+    y,
+    period(f, L.truthy(fine) ? 24 : L.truthy(flaky) ? 19 : 14),
+    period(f, L.truthy(fine) ? 17 : L.truthy(flaky) ? 10 : 6)
+  );
+  const flake = sat((noise(f?.data, x, y, f?.periods?.[14], f?.periods?.[21]) + 0.1 * grit - 0.61) * 7);
+  return {
+    channel: sat(cut(plate, L.truthy(flaky) ? 0.21 : 0.29) * 0.91 + 0.27 * flake),
+    lift: 0.16 * face + 0.11 * chip + (L.truthy(flaky) ? 0.21 : 0.09) * cut(plate - 0.24, 0.21),
+    fleck: flake,
+    stain: 0.24 * grain + 0.16 * chip - 0.17 * flake,
+  };
+}
+function ridges(f, x, y, chip, grain, grit) {
+  if ((f?.type === 'reticulate' && f?.species === 'Ginkgo') || f?.type === 'fibrous') {
+    const giant = f?.species === 'Giant Sequoia';
+    const dawn = f?.species === 'Dawn Redwood';
+    const bald = f?.species === 'Bald Cypress';
+    const ginkgo = f?.species === 'Ginkgo';
+    const w = L.truthy(giant) ? 10 : L.truthy(dawn) ? 19 : L.truthy(bald) ? 22 : L.truthy(ginkgo) ? 16 : 14;
+    const g = cells(f?.data, x, y, f?.periods?.[w], period(f, L.truthy(ginkgo) ? 5 : L.truthy(bald) ? 4 : 2));
+    const seam = cut(g, L.truthy(giant) ? 0.43 : L.truthy(bald) ? 0.24 : 0.32);
+    const ribs = noise(
+      f?.data,
+      x + 0.006 * chip,
+      y,
+      period(f, L.truthy(ginkgo) ? 34 : L.truthy(giant) ? 77 : 96),
+      period(f, L.truthy(dawn) ? 13 : 7)
+    );
+    const channelLocal = sat(0.91 * seam + 0.33 * cut(ribs - 0.78, 0.17));
+    return {
+      lift: 0.14 * cut(g - 0.31, 0.3) + (L.truthy(ginkgo) ? 0.17 : 0.34) * (ribs - 0.5),
+      channel: channelLocal,
+      stain: 0.18 * grain + 0.26 * (ribs - 0.5) - 0.08 * seam,
+    };
+  } else {
+    const net = cells(f?.data, x + 0.021 * Math.sin(y * Math.PI * 4), y, f?.periods?.[17], f?.periods?.[5]);
+    const fork = cells(f?.data, x, y, f?.periods?.[28], f?.periods?.[8]);
+    return {
+      lift: 0.2 * cut(net - 0.24, 0.26),
+      channel: L.max(cut(net, 0.27), cut(fork, 0.17) * (0.53 + 0.65 * grain)),
+      stain: 0.0,
+    };
+  }
+}
+// plants/evergreen-bark.js. Integer repeat counts keep scars continuous
+// across the seam. Only the native finish of the donor uses these fields.
+function repeats(f, n) {
+  return L.min(253, f?.periods?.[n]);
+}
+function leaf_bases(f, x, y, u, v, drift, grain, chip, grit) {
+  const name = f?.species;
+  const canary = name === 'Canary Island Date Palm';
+  const silver = name === 'Silver Tree Fern';
+  const fern = L.truthy(silver) ? silver : name === 'Tasmanian Tree Fern';
+  const rows = repeats(f, L.truthy(fern) ? 4 : L.truthy(canary) ? 6 : 8);
+  const cols = repeats(f, L.truthy(fern) ? 7 : L.truthy(canary) ? 3 : 4);
+  const across = cols * (u + 0.074 * grain + 0.037 * chip) + 0.06 * grit + 0.14 * drift;
+  const along = rows * (v + 0.034 * drift + 0.021 * grain + 0.011 * chip) + 0.05 * grit;
+  const bow = (L.truthy(canary) ? 0.071 : 0.049) * Math.cos(4 * Math.PI * across) + 0.041 * Math.sin(2 * Math.PI * along);
+  const a = across + along + bow;
+  const b = along - across + bow;
+  const outer = L.max(seam_band(a, 0.14), seam_band(b, 0.14));
+  const bevel = L.max(seam_band(a - 0.1, 0.18), seam_band(b - 0.1, 0.18));
+  const top = a - Math.floor(a) + b - Math.floor(b) - 1;
+  const fibresLocal = noise(f?.data, x + 0.015 * Math.sin(4 * Math.PI * y), y, repeats(f, 85), repeats(f, 7)) - 0.5;
+  if (L.truthy(fern)) {
+    const sheath = sat(1.33 - Math.abs(a - Math.floor(a) - b + Math.floor(b)) * 2.6);
+    return {
+      channel: 0.47 * outer + 0.22 * (1 - sheath),
+      lift: 0.23 * bevel + 0.21 * sheath + 0.31 * fibresLocal,
+      stain: 0.66 * fibresLocal + 0.18 * top + (L.truthy(silver) ? 0.39 : 0.24) * bevel - 0.21 * outer,
+      fleck: bevel * sheath,
+    };
+  } else {
+    return {
+      channel: (L.truthy(canary) || name === 'Date Palm' ? 0.76 : 0.46) * outer,
+      lift: 0.186 * bevel + 0.194 * top + 0.19 * fibresLocal,
+      stain: 0.27 * top + 0.31 * bevel - 0.24 * outer + 0.43 * fibresLocal + 0.53 * drift,
+      fleck: sat(0.5 + 0.46 * top - outer),
+    };
+  }
+}
+function scar_rings(f, x, y, u, v, drift, grain, chip, grit) {
+  const name = f?.species;
+  const royal = name === 'Cuban Royal Palm';
+  const fir = name === 'Siberian Fir';
+  const dragon = name === "Dragon's Blood Tree";
+  const travel = name === 'Traveller’s Tree';
+  const rows = repeats(
+    f,
+    L.truthy(royal) ? 9 : L.truthy(fir) ? 16 : L.truthy(travel) ? 8 : name === 'Chilean Wine Palm' ? 15 : 12
+  );
+  const gaps = noise(f?.data, u, v, repeats(f, 9), repeats(f, 14));
+  const lines =
+    rows * v +
+    0.31 * grain +
+    0.096 * chip +
+    0.042 * grit +
+    0.23 * drift +
+    (L.truthy(travel) ? 0.51 * Math.cos(2 * Math.PI * u) : 0.0);
+  const cover = L.truthy(dragon) || L.truthy(fir) ? sat(6 * gaps - 3.51) : 0.67 + 0.46 * gaps;
+  const scar = seam_band(lines, L.truthy(royal) ? 0.079 : 0.14) * cover;
+  const lip = seam_band(lines - 0.105, 0.125) * cover;
+  const checks = seam_band(repeats(f, name === 'California Fan Palm' ? 26 : 17) * x + 0.18 * chip, 0.119) * sat(3 * drift + 0.22);
+  const seam = L.truthy(dragon)
+    ? sat(1 - 6 * cells(f?.data, x, y, repeats(f, 12), repeats(f, 4))) * sat(0.48 - 1.62 * drift)
+    : 0.0;
+  return {
+    channel: (L.truthy(royal) ? 0.24 : 0.56) * scar + (L.truthy(royal) || L.truthy(fir) ? 0.03 : 0.28) * checks + 0.68 * seam,
+    lift: (L.truthy(royal) ? 0.032 : 0.106) * lip + 0.058 * grain + 0.075 * drift,
+    stain: 0.17 * lip - 0.22 * scar + 0.142 * drift + 0.19 * (gaps - 0.5) - 0.1 * checks - 0.19 * seam,
+    fleck: lip,
+  };
+}
+function evergreen_skin(f, x, y, u, v, drift, grain, chip, grit, face) {
+  const name = f?.species;
+  if (
+    L.inn(name, ['Canary Island Date Palm', 'Date Palm', 'Bismarck Palm', 'Doum Palm', 'Silver Tree Fern', 'Tasmanian Tree Fern'])
+  ) {
+    return leaf_bases(f, x, y, u, v, drift, grain, chip, grit);
+  } else if (f?.type === 'ringed' || L.inn(name, ['Cuban Royal Palm', 'Siberian Fir', "Dragon's Blood Tree"])) {
+    return scar_rings(f, x, y, u, v, drift, grain, chip, grit);
+  } else if (L.inn(name, ['Monkey Puzzle', 'Kauri', 'Quiver Tree', 'Outeniqua Yellowwood'])) {
+    const puzzle = name === 'Monkey Puzzle';
+    const kauri = name === 'Kauri';
+    const quiver = name === 'Quiver Tree';
+    const islands =
+      noise(f?.data, x, y, repeats(f, L.truthy(quiver) ? 9 : 8), repeats(f, L.truthy(quiver) ? 7 : 8)) +
+      0.12 * chip +
+      0.049 * grit;
+    const plate = islands * (L.truthy(kauri) ? 3.7 : 3.1);
+    const g = L.truthy(puzzle) ? cells(f?.data, x, y, repeats(f, 9), repeats(f, 12)) : 0.0;
+    const seam = L.truthy(puzzle) ? sat(1 - 5.1 * g) : seam_band(plate, 0.112);
+    const lip = L.truthy(puzzle) ? sat(1 - Math.abs(g - 0.21) * 7) : seam_band(plate - 0.09, 0.108);
+    const age = L.truthy(puzzle) ? face : Math.floor(plate) / 3;
+    const scale = L.truthy(quiver) ? 0.72 : L.truthy(puzzle) ? 0.92 : L.truthy(kauri) ? 0.34 : 0.56;
+    return {
+      channel: scale * seam,
+      lift: 0.155 * lip + 0.14 * age + 0.09 * chip,
+      stain: (age - 0.5) * (L.truthy(kauri) ? 0.33 : 0.46) + 0.23 * lip - 0.21 * seam,
+      fleck: sat(age + lip * 0.41),
+    };
+  } else {
+    const yew = name === 'English Yew';
+    const folds = repeats(f, L.truthy(yew) ? 7 : 18) * x + 0.43 * drift + 0.083 * chip;
+    const split = seam_band(folds, 0.175) * sat(0.93 + 1.15 * grain);
+    const rim = seam_band(folds - 0.136, 0.19);
+    const fibre = noise(f?.data, x + 0.013 * grain, y, repeats(f, 82), repeats(f, 6)) - 0.5;
+    if (name === 'Windmill Palm') {
+      const locks = seam_band(37 * x + 15 * y + 0.48 * drift, 0.22) + seam_band(48 * x - 17 * y + 0.64 * grain, 0.18);
+      return {
+        channel: 0.34 * split + 0.13 * locks,
+        lift: 0.25 * fibre + 0.13 * locks,
+        stain: 0.52 * fibre + 0.19 * locks + 0.18 * grain - 0.15,
+      };
+    } else {
+      const scale = 2.67 * (noise(f?.data, x, y, repeats(f, 13), repeats(f, 3)) + 0.088 * chip);
+      const flap = seam_band(scale - 0.105, 0.135);
+      const flake = sat(Math.floor(scale) * 0.45);
+      return {
+        channel: 0.44 * seam_band(scale, 0.14) + 0.33 * split,
+        lift: 0.21 * flap + 0.19 * rim,
+        fleck: flake,
+        stain: 0.31 * flap + 0.46 * fibre + 0.41 * (flake - 0.48),
+      };
+    }
+  }
+}
+function birch(f, x, u, v, drift, grain, chip, grit, eye, rim) {
+  const river = f?.species === 'River Birch';
+  const white = f?.species === 'Himalayan Birch';
+  const yy = v + 0.016 * drift + 0.006 * grain + 0.0018 * grit;
+  const pore = noise(f?.data, u, yy, period(f, L.truthy(white) ? 11 : L.truthy(f?.aspen) ? 28 : 17), f?.periods?.[134]);
+  const dash = sat((pore + 0.078 * chip - (L.truthy(f?.aspen) ? 0.77 : 0.735)) * 9);
+  const lift = 0.047 * cut(pore - 0.71, 0.09) + 0.025 * chip;
+  if (L.truthy(f?.aspen)) {
+    return {
+      channel: 0.26 * dash + 0.39 * eye,
+      stain: -0.29 * dash - 0.54 * eye - 0.21 * rim,
+      lift,
+    };
+  } else {
+    const mountain = f?.species === 'Mountain Birch';
+    const silver = f?.species === 'Silver Birch';
+    const sheet =
+      noise(
+        f?.data,
+        x,
+        yy + (L.truthy(river) ? 0.039 : 0.013) * chip,
+        period(f, L.truthy(river) ? 11 : 6),
+        period(f, L.truthy(white) ? 9 : 15)
+      ) +
+      (L.truthy(river) ? 0.33 : 0.122) * chip +
+      0.096 * grit;
+    const tear = L.truthy(river) ? 0.55 : L.truthy(mountain) ? 0.64 : L.truthy(silver) ? 0.73 : 0.775;
+    const peeled = sat((sheet - tear) * 18);
+    const edge = cut(sheet - tear, 0.053);
+    const lip = cut(sheet - tear + 0.07, 0.086);
+    const dark = L.truthy(white) ? 0.12 : L.truthy(mountain) ? 0.55 : L.truthy(silver) ? 0.51 : 0.19;
+    return {
+      channel: 0.39 * dash + (L.truthy(river) ? 0.62 : 0.3) * edge + dark * 0.53 * peeled,
+      lift: lift + (L.truthy(river) ? 0.22 : L.truthy(white) ? 0.036 : 0.11) * lip - 0.067 * peeled,
+      stain: -dark * peeled - 0.3 * dash + 0.1 * lip - 0.047 + 0.12 * (sheet - 0.5),
+      fleck: peeled,
+    };
+  }
+}
+// Less common profiles share the same surface equations on trunk vertices and texture rows.
 export function special_pattern(f, x, y, u, v, drift, grain, chip, grit, face, eye, rim) {
-  if (f.evergreen || f.aspen || f.birch) raise(error('Plant bark ' + f.type + ' of ' + f.species + ' is not ported'));
-  if (['plate', 'furrowed', 'fine', 'paper', 'mottled', 'rainbow', 'ringed'].includes(f.type)) return null;
-  raise(error('Plant bark ' + f.type + ' of ' + f.species + ' is not ported'));
+  if (L.truthy(f?.evergreen)) {
+    return evergreen_skin(f, x, y, u, v, drift, grain, chip, grit, face);
+  } else if (L.truthy(f?.aspen) || L.truthy(f?.birch)) {
+    return birch(f, x, u, v, drift, grain, chip, grit, eye, rim);
+  } else if (L.inn(f?.type, ['plate', 'furrowed', 'fine', 'paper', 'mottled', 'rainbow', 'ringed'])) {
+    return null;
+  } else if (f?.type === 'scaly' && L.inn(f?.species, ['European Larch', 'Japanese Larch', 'Tamarack'])) {
+    return larch(f, x, y, chip, grain, grit, face);
+  } else {
+    return ridges(f, x, y, chip, grain, grit);
+  }
+}
+export function rings(v, drift, grain, chip, grit, fibre, thread, flake) {
+  const ring =
+    v * 13 +
+    0.23 * Math.sin(v * 12 * Math.PI) +
+    0.11 * Math.sin(v * 4 * Math.PI) +
+    0.26 * drift +
+    0.13 * grain +
+    0.075 * chip +
+    0.035 * grit;
+  const seam = ring - Math.floor(ring);
+  const scar = 1 - smooth(seam * 4.7);
+  const tear = smooth((fibre + thread * 0.35 + 0.24 * chip - 0.27) * 8);
+  return {
+    h: 0.32 + 0.29 * seam - 0.37 * scar + 0.18 * fibre - 0.14 * tear,
+    cavity: 0.68 * scar + 0.24 * tear,
+    exposed: 0.39 * tear + 0.28 * scar,
+    ash: 0.0,
+    value: 0.79 + 0.36 * seam + 0.31 * grain + 0.18 * thread + 0.26 * fibre + 0.24 * flake,
+  };
+}
+export function paper(data, x, u, v, drift, grain, chip, grit, scarHeight, dust, flake, pore, fibre) {
+  const yy = v + 0.022 * drift + 0.008 * grain + 0.002 * grit;
+  const slit = smooth((noise(data, u + 0.01 * chip, yy, 22, 173) + 0.1 * dust + 0.16 * flake - 0.735) * 7);
+  const peel = noise(data, x, yy, 9, 18) + 0.31 * chip + 0.21 * grit + 0.14 * pore;
+  const scar = smooth((peel - 0.71) * 11);
+  const crease = noise(data, u, yy + 0.002 * pore, 7, 89);
+  const strip = smooth((crease + chip * 0.24 - 0.72) * 12);
+  const curl = band(crease - 0.77, 19) * smooth(0.47 + grain + chip);
+  const lip = band(peel - 0.69, 22);
+  return {
+    h: 0.48 + 0.14 * grain - 0.31 * slit - 0.4 * scar + 0.19 * lip + 0.055 * fibre + 0.17 * curl - 0.11 * strip + scarHeight,
+    cavity: sat(0.88 * scar + 0.63 * slit + 0.24 * strip),
+    exposed: 0.52 * scar + 0.24 * slit + 0.18 * strip,
+    ash: 0.0,
+    value: 1.01 + 0.26 * drift + 0.13 * chip + 0.17 * lip - 0.19 * scar + 0.19 * curl,
+  };
+}
+const LAYERS = [
+  [0.61, 0.56, 0.77],
+  [0.88, 0.53, 0.36],
+  [1.09, 0.84, 0.49],
+  [0.81, 1.04, 0.57],
+  [0.43, 0.86, 0.69],
+  [0.68, 0.81, 0.82],
+];
+
+export function layered(data, rainbow, x, y, grain, drift, chip, grit, scar, streak, fibre, thread, flake, pore) {
+  if (L.truthy(rainbow)) {
+    const age = 0.64 * noise(data, x, y, 14, 3) + 0.36 * noise(data, x, y, 41, 5) + 0.18 * streak + 0.09 * fibre + 0.062 * flake;
+    const layer = sat(1.2 * age - 0.1) * 5.999;
+    const edge = band(layer - Math.floor(layer + 0.5), 5.5);
+    return {
+      h: 0.57 - 0.035 * Math.floor(layer) + 0.12 * edge + 0.084 * fibre + 0.047 * thread + scar,
+      cavity: 0.18 * edge,
+      exposed: (0.24 * layer) / 6,
+      ash: 0.0,
+      tint: LAYERS?.[Math.trunc(Math.floor(layer))],
+      value: 0.94 + 0.16 * drift + 0.14 * grain + 0.19 * streak + 0.18 * edge,
+    };
+  } else {
+    const layer = (0.61 * noise(data, x, y, 7, 5) + 0.29 * grain + 0.097 * chip + 0.037 * grit + 0.02 * pore) * 8;
+    const rim = band(layer - Math.floor(layer + 0.5), 7);
+    return {
+      h: 0.41 + 0.062 * Math.floor(layer) - 0.105 * rim + 0.062 * fibre + scar,
+      cavity: 0.21 * rim,
+      exposed: 0.81 * smooth(1.5 - layer * 0.52),
+      ash: 0.49 * smooth(layer - 1.8),
+      value: 0.61 + 0.15 * Math.floor(layer) + 0.11 * rim + 0.1 * drift + 0.12 * flake,
+    };
+  }
 }
 export function layer_tint(f, a) {
   if (f.type === 'lace' && f.species === 'Kauri') return [0.975 + 0.041 * a, 1.0, 0.982 + 0.041 * a];
@@ -276,7 +568,6 @@ export function bark_rows(p, f, n, first, stop) {
   const finish = f.finish, plainFine = f.plainFine && f.finish == null && !f.evergreen;
   const plainPaper = f.type === 'paper' && !f.birch, layeredSkin = ['mottled', 'rainbow'].includes(f.type);
   const plainRing = f.type === 'ringed' && !f.evergreen;
-  if (plainPaper || layeredSkin || plainRing) raise(error('Plant bark ' + f.type + ' is not ported'));
   const aspen = f.aspen, ringed = f.type === 'ringed', columns = aspen ? 2 : 4;
   const special = f.evergreen || f.aspen || f.birch || ['reticulate', 'fibrous', 'scaly'].includes(f.type);
   const ashScale = f.type === 'ironbark' ? 0.2 : 0.74;
@@ -339,6 +630,11 @@ export function bark_rows(p, f, n, first, stop) {
         shadow = 0.34 * line + 0.23 * mark;
         ash = (0.31 + 0.43 * drift) * (1 - young);
         tone0 = 0.97 + 0.36 * drift + 0.2 * chip + 0.19 * grain + 0.18 * streak + 0.12 * flake;
+      } else if (plainPaper || layeredSkin || plainRing) {
+        const q = plainPaper ? paper(data, x, u, v, drift, grain, chip, grit, scar, dust, flake, pore, fibre)
+          : plainRing ? rings(v, drift, grain, chip, grit, fibre, thread, flake)
+          : layered(data, f.type === 'rainbow', x, y, grain, drift, chip, grit, scar, streak, fibre, thread, flake, pore);
+        base = q.h; shadow = q.cavity; fresh = q.exposed; ash = q.ash * (1 - young); tone0 = q.value; layerTint = q.tint;
       } else if (finish != null || special) {
         const q = finish != null ? finish_pattern(finish, data, x, y, u, v, drift, grain, chip, grit, face)
           : special_pattern(f, x, y, u, v, drift, grain, chip, grit, face, sat(core + wound), rim);

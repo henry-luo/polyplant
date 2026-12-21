@@ -1,7 +1,10 @@
 // Port of plant/leaves.ls: TreeGen grow.js spray and blade. Plan the
 // variable length leaf stream once, then emit indexed grids in original
-// slot order, preserving rig links. Conifer shoots, palms, fans and yucca
-// rosettes are not part of this port.
+// slot order, preserving rig links.
+import * as yucca from './yucca.js';
+import * as palms from './palms.js';
+import * as fans from './fans.js';
+import * as shoots from './shoots.js';
 import * as m from '../botany/mesh.js';
 import * as rng from '../botany/random.js';
 import * as flora from '../flora/tree_organs.js';
@@ -21,7 +24,7 @@ function spray(p, id, line, site, seed, k) {
     cluster: site.cluster, start: site.start ?? null, phase: rng.draw(seed, k + 1) * 6.28,
     tint: site.tint * (1 + rng.signed(seed, k + 2) * (p.conifer != null ? 0.09 : 0.21)),
     next: k + 3 + p.draws * n };
-  if (p.conifer != null) unported('conifer shoots');
+  if (p.conifer != null) return shoots.start_spray(p, site_data);
   return site_data;
 }
 function plan(p, axes, acc, id) {
@@ -36,7 +39,9 @@ function plan(p, axes, acc, id) {
     : site.seed != null ? 0 : acc.cursor + skipped;
   let main;
   if (truthy(site.skip)) main = { next: first, n: 0, id };
-  else if (truthy(site.fan) || truthy(site.frond) || truthy(site.rosette)) unported('palm and rosette leaves');
+  else if (site.fan) main = { ...site, id, seed, line, n: 1, k: first, next: first + (p.curved ? 3 : 5 + p.tileDraws) };
+  else if (site.frond) main = { ...site, id, seed, line, k: first, next: first + (6 + p.tileDraws) * site.n };
+  else if (site.rosette) main = yucca.plan(p, site, id, line, seed, first);
   else if (truthy(site.scales)) {
     const count = Math.trunc(Math.floor(0.5 + p.density * p.spacing * (line.length - 1) * 8));
     main = { id, line, seed, k: first, n: count, scales: true, tint: site.tint, next: first + (6 + p.tileDraws) * count };
@@ -111,9 +116,10 @@ function tip_leaf(p, s, i) {
     cluster: s.cluster, tint: s.tint, width: p.profile.width, shade: k + 2, t: 1.0 };
 }
 function blade(p, s, i, slot) {
-  if (s.organs == null && (truthy(s.fan) || truthy(s.frond) || truthy(s.rosette) || truthy(s.scales) || p.conifer != null))
-    unported('palm, rosette and conifer leaves');
-  const source = s.organs != null ? s.organs[i] : truthy(s.tip) ? tip_leaf(p, s, i) : leaf(p, s, i);
+  const source = s.organs != null ? s.organs[i] : s.tip ? tip_leaf(p, s, i)
+    : s.fan ? fans.blade(p, s) : s.frond ? palms.leaflet(p, s, i)
+    : s.rosette ? yucca.blade(p, s, i) : s.scales ? grid.scale_leaf(p, s, i)
+    : p.conifer != null ? shoots.place(p, s, i) : leaf(p, s, i);
   const chance = p.gumFlowers ? (source.t > 0.58 ? 1.8 : 0.16) : 1.0;
   const extra = p.custom && !p.juvenile && rng.draw(p.seed + 4127, slot) < p.organDensity * chance;
   const youth = p.profile.youth;
@@ -135,8 +141,7 @@ function blade(p, s, i, slot) {
   const tint = p.atlas ? mul([1.0, 1.0, 1.0], shade * (1 + (ratio - 0.3) * 0.45))
     : [0, 1, 2].map((j) => Math.min(4.2, (p.green[j] + (p.tip[j] - p.green[j]) * ratio) / p.mix[j]) * shade);
   const roll = rng.draw(seed, k + 2);
-  if (p.palette != null && role == null) unported('autumn crowns');
-  const c = tint;
+  const c = p.palette != null && role == null ? autumn.pigment(p, b.base, roll, tint, shade) : tint;
   return { ...b, id: s.id, role, blossom: s.organs != null || extra, n, c, curl: (2 * roll - 1) * 0.12 + 0.085,
     size: sun ? b.size * (p.shape === 'magnolia' ? 1.23 : 0.83) : b.size,
     crease, roll: twig ? roll : null, width: flower ? 0.52 : b.width };
@@ -201,7 +206,8 @@ function canopy(p, axes, cards) {
     const plans = specs.plans.flatMap((s, k) => {
       if (!(s.n > 0)) return [];
       if (s.organs != null) return [{ n: s.n, ready: Array.from({ length: s.n }, (_, i) => blade(p, s, i, offsets[k] + i)) }];
-      if (cones && !p.juvenile) unported('conifer cones');
+      if (cones && !p.juvenile) return [{ ...s, cones: Array.from({ length: s.n }, (_, i) =>
+        rng.draw(p.seed + 4127, offsets[k] + i) < p.organDensity ? blade(p, s, i, offsets[k] + i) : null) }];
       if (customCards) return [{ ...s, offset: offsets[k] }];
       return [s];
     });
@@ -214,19 +220,20 @@ function canopy(p, axes, cards) {
     }
     return { parameters: p, plans };
   }
-  if (p.curved) unported('fan palms');
-  const raw = specs.plans.flatMap((s, k) => (s.n > 0 ? Array.from({ length: s.n }, (_, i) => blade(p, s, i, offsets[k] + i)) : []));
+  const raw = specs.plans.flatMap((s, k) => (s.n > 0 ? Array.from({ length: s.n }, (_, i) =>
+    p.curved ? fans.blade(p, s) : blade(p, s, i, offsets[k] + i)) : []));
   const blades = p.axillary && !p.juvenile ? axils(p, specs.plans, raw) : raw;
   const regular = balanced && !p.bush && !p.custom && p.conifer == null &&
     blades.every((b) => !b.blossom && b.crease == null && !b.dry && b.tile == null && b.plane == null);
   if (regular) return grid.build(p, blades);
-  if (blades.some((b) => b.crease != null)) unported('conifer shoots');
-  const pts = cards ? [] : blades.flatMap((b, slot) => vertices(p, b, slot));
+  const pts = cards ? [] : blades.flatMap((b, slot) => p.curved ? fans.vertices(p, b, slot)
+    : b.crease != null ? shoots.vertices(p, b) : vertices(p, b, slot));
   const faces = m.quads(p.rows, p.cols);
   const stride = (p.rows + 1) * (p.cols + 1);
   if (cards) unported('card emitters');
   return { mesh: m.buffer(pts, blades.flatMap((b, slot) => faces.map((f) => f + slot * stride))),
-    frames: blades.flatMap((b, slot) => [slot, ...b.base, ...frame(b), b.width * b.size * 2, b.size, b.role != null ? 2 : b.crease != null ? 1 : 0]),
+    frames: blades.flatMap((b, slot) => [slot, ...b.base, ...frame(b),
+      p.curved ? b.size * (b.fanDry ? 0.98 : 1.52) : b.width * b.size * 2, p.curved ? b.size * 0.87 : b.size, b.role != null ? 2 : b.crease != null ? 1 : 0]),
     links: blades.map((b) => [b.id, b.t]),
     organs: blades.flatMap((b, slot) => (b.role != null ? [{ slot, role: b.role, origin: b.origin ?? null, primary: slot - (b.plane ?? 0) }] : [])) };
 }

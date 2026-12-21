@@ -1,7 +1,11 @@
 // Port of plant/structure.ls: TreeGen grow.js crowns. Plan the scaffold
-// limbs in growth order, then their forks and terminal shoots. Palms,
-// yuccas, conifer whorls, Australian scaffolds, drawn branch sketches and
-// grown (simulated) crowns are not part of this port.
+// limbs in growth order, then their forks and terminal shoots.
+import * as yucca from './yucca.js';
+import * as palms from './palms.js';
+import * as fans from './fans.js';
+import * as shoots from './shoots.js';
+import * as evergreen from './evergreen.js';
+import * as australian from './australian.js';
 import * as axis from './axes.js';
 import * as broadleaf from './broadleaf.js';
 import * as m from '../botany/mesh.js';
@@ -148,8 +152,8 @@ function budget(p) {
   const first = 4 + drawn + (p.species === 'Sweet Orange' ? 2
     : rise_override || (p.layered && !p.cedar && !p.maple) || p.swiss || p.patula || p.jack || p.bristle ? 1 : 0) +
     (p.treeForm?.arch != null || p.ginkgo || p.willow || p.chain || p.silver || p.stone || ((p.spire || p.redwood || p.larch) && p.woodland == null) ? 0 : 1);
-  if (p.puzzle || p.coast != null || p.parana || p.norfolk) unported('evergreen whorls');
-  const total = first + 37 + fork_draws * p.forks;
+  const total = p.puzzle ? 68 + 28 * p.forks
+    : p.coast != null || p.parana || p.norfolk ? evergreen.draws(p) : first + 37 + fork_draws * p.forks;
   return { first, drawn, fork_draws, total };
 }
 // A fractured stem consumes a different number of random values. Plan
@@ -167,8 +171,8 @@ function plan(p, offset, tiers, b, acc, i) {
   const extra = p.form == null ? 0 : i % p.leaderCount === 0 ? 2 : 3;
   const roots = broken || snag || p.habit === 'pollarded' ? 0 : leaders.root_draws(p, u);
   const omit = p.isPalm && ((p.habit === 'pollarded' && i % 3 !== 0) || (p.habit === 'pruned' && u < 0.28));
-  if (p.isPalm || p.yucca || p.quiver || p.dragon) unported('palm and yucca crowns');
-  const next = k + extra + roots + (omit ? 2 : broken ? 73 : p.habit === 'pollarded' ? 487 : snag ? b.first + 37 + 23 : b.total);
+  const next = k + extra + roots + (omit ? 2 : broken ? 73 : p.isPalm ? palms.draws(p)
+    : p.habit === 'pollarded' ? 487 : p.yucca || p.quiver || p.dragon ? yucca.draws(p, k) : snag ? b.first + 37 + 23 : b.total);
   return { cursor: next, items: [...acc.items, { i, tier, seed, k, u, a, broken, snag, roots, omit }] };
 }
 function envelope(p, u, arc, band) {
@@ -241,25 +245,25 @@ function initial_rise(p, u, a, band, base, k, drawn, left, jitter) {
 }
 function branch(p, trunk, stem, item, b) {
   const i = item.i, tier = item.tier, u = item.u;
-  if (p.form != null) unported('Australian scaffolds');
-  const a = item.a;
-  const k = item.k;
+  const arm = p.form != null ? australian.bough(p, trunk, i % p.leaderCount, p.leaderCount, item) : null;
+  const a = arm?.a ?? item.a;
+  const k = item.k + (arm == null ? 0 : stem === 0 ? 2 : 3);
   const first = b.first, drawn = b.drawn, fork_draws = b.fork_draws, tiers = p.woodland?.tiers ?? null;
   const band = tiers != null ? (Math.floor(u * tiers) + 0.45 + 0.17 * rng.signed(p.seed, k + 2)) / tiers
     : p.kapok ? (Math.floor(u * 4) + 0.4 + 0.15 * rng.signed(p.seed, k + 2)) / 4
     : p.layered ? (Math.floor(u * 6) + 0.46 + 0.14 * rng.signed(p.seed, k + 2)) / 6 : u;
   const level = tier != null ? u + (tier.t - u) * 0.2 : p.nativeBoughs ? u + (band - u) * 0.26 : band;
-  const t = p.high ? 0.74 + 0.21 * p.start + u * (0.25 - 0.21 * p.start)
+  const t = arm != null ? arm.fraction : p.high ? 0.74 + 0.21 * p.start + u * (0.25 - 0.21 * p.start)
     : p.start + (0.986 - p.start) * (p.woodland?.bole != null ? 0.33 + 0.67 * level : level);
   const base = axis.at(trunk.axis, t);
   const arc = Math.sin(Math.PI * u);
   const profile = envelope(p, u, arc, band) * (p.species === 'River Birch' ? 0.76 : 1.0) *
     (p.crown != null ? p.crown.lower + (p.crown.upper - p.crown.lower) * u : 1.0);
-  const reach = p.height * p.spread * profile * (0.87 + (0.11 + 0.28 * p.irregularity) * rng.signed(p.seed, k + drawn + 2));
+  const reach = arm != null ? arm.reach : p.height * p.spread * profile * (0.87 + (0.11 + 0.28 * p.irregularity) * rng.signed(p.seed, k + drawn + 2));
   const left = p.height - base[1];
   const jitter = rng.signed(p.seed, k + drawn + 4);
   const initial = initial_rise(p, u, a, band, base, k, drawn, left, jitter);
-  const rise = initial * (p.bristle ? 0.67 + 0.52 * jitter : p.jack ? 0.74 + 0.42 * jitter : 1.0) -
+  const rise = arm != null ? arm.rise : initial * (p.bristle ? 0.67 + 0.52 * jitter : p.jack ? 0.74 + 0.42 * jitter : 1.0) -
     reach * or(p.woodland?.lowerDrop, 0.0) * (1 - u) ** 2;
   if (p.growth != null) unported('grown crowns');
   const expansion = 1.0;
@@ -268,9 +272,10 @@ function branch(p, trunk, stem, item, b) {
     : p.species === 'Lenga Beech' ? 0.58 : p.species === 'Snow Gum' ? 0.43 : 0.0;
   const step = add(m.radial(a, reach * (p.umbrella ? 0.96 : 0.77), rise * (p.umbrella ? 0.97 : 0.83)),
     [reach * (bias + (p.blackPine ? 0.36 : p.swept ? 0.56 : 0.0)), 0.0, 0.0]);
-  const radius = p.radius * Math.sqrt(expansion) * (p.high || p.woodland?.bole != null ? 0.46 - 0.2 * u : 0.48 - 0.405 * u) *
+  const radius = arm != null ? p.radius * arm.radius : p.radius * Math.sqrt(expansion) * (p.high || p.woodland?.bole != null ? 0.46 - 0.2 * u : 0.48 - 0.405 * u) *
     (p.spire || p.redwood ? 0.44 : p.oak || p.species === 'American Sycamore' ? 1.04 : 1.0);
-  const arch = p.treeForm?.arch != null ? p.treeForm.arch : p.silver ? 0.13 + 0.16 * (1 - u) * p.droop : p.ginkgo ? -0.093 * (1 - u)
+  const arch = arm != null ? p.form.bend * (0.112 * rng.signed(p.seed, k + first - 1) + (p.form.fill ? 0.073 : -0.026))
+    : p.treeForm?.arch != null ? p.treeForm.arch : p.silver ? 0.13 + 0.16 * (1 - u) * p.droop : p.ginkgo ? -0.093 * (1 - u)
     : p.woodland != null ? p.woodland.arch * (1 - 0.55 * u) + 0.027 * rng.signed(p.seed, k + first - 1) : p.chain ? 0.18 : p.willow ? 0.24
     : p.stone || p.larch || p.patula ? -0.12 : p.spire || p.redwood ? -0.09
     : (p.oak ? 0.094 - 0.123 * u : 0.0) - 0.012 + 0.087 * rng.signed(p.seed, k + first - 1);
@@ -284,7 +289,7 @@ function branch(p, trunk, stem, item, b) {
     const size = Math.min(radius * 0.38, (axis.taper(radius, 0.68, 1, p.tipRadius) * 0.9) / 1.28);
     const limb = axis.limb(p, k + first + 38, axis.at(main.axis, 0.68), prong, size, 7, 6, 2, -0.07);
     forks = [{ limb: { ...limb, fraction: 0.68 }, shoots: [] }];
-  } else forks = Array.from({ length: p.forks }, (_, f) => fork(p, main, u, a, length, k + first + 37 + item.roots + f * fork_draws, i, f));
+  } else forks = Array.from({ length: p.forks }, (_, f) => fork(arm == null ? p:{ ...p, edge: arm.edge }, main, u, a, length, k + first + 37 + item.roots + f * fork_draws, i, f));
   const back = cumsum([1 + hanging.length, ...forks.map((q) => 1 + q.shoots.length)]);
   return [{ ...main, fraction: t, stem, ...(p.whorls && p.shape === 'redbud' && !bare && !item.snag
     ? { spray: { skip: true, whorls: true, cluster: base, tint: 1.19 } } : {}) },
@@ -292,28 +297,33 @@ function branch(p, trunk, stem, item, b) {
 }
 export function grow(recipe) {
   const host = leaders.grow(recipe);
-  if (recipe.form != null && recipe.branchSketch?.trunk == null) unported('Australian scaffolds');
-  if (recipe.yucca && recipe.branchSketch?.trunk == null) unported('yucca rosettes');
-  const base = host;
+  const base = recipe.form != null ? australian.scaffold(recipe, host) : recipe.yucca ?
+    { ...host, axes: [{ ...host.axes[0], spray: { rosette: true, a: 0, tilt: 0 } }, ...host.axes.slice(1)] } : host;
   const p = { ...recipe, leaderCount: base.stems.length, first: base.cursor + 1,
     tipDraws: recipe.willow || recipe.silver ? 30 : recipe.thorn || recipe.patula || recipe.larch || recipe.dawn || recipe.gumFork ? 15 : 14 };
   const offset = rng.signed(p.seed, base.cursor) * Math.PI;
-  if ((p.spire || p.shortFork || p.profile.spruce != null) && p.nativeBoughs && p.woodland?.tiers == null) unported('conifer shoot tiers');
-  const tiers = null;
+  const tiers = (p.spire || p.shortFork || p.profile.spruce != null) && p.nativeBoughs && p.woodland?.tiers == null ? shoots.tiers(p) : null;
   const b = budget(p);
   if (p.growth != null) unported('grown crowns');
   let layout = { cursor: p.first, items: [] };
   for (let i = 0; i <= p.branches - 1; i++) layout = plan(p, offset, tiers, b, layout, i);
   if (p.branchSketch != null) unported('drawn branch sketches');
-  if (p.traveller || p.fanPalm || p.isPalm || p.coast != null || p.yucca || p.quiver || p.dragon || p.puzzle || p.parana || p.norfolk)
-    unported('palm, yucca and evergreen crowns');
+
   const axes = [...base.axes, ...layout.items.flatMap((item) => {
     const stem = base.stems[item.i % base.stems.length];
     if (item.omit) return [];
     if (item.broken) return conditions.broken(p, base.axes[0], item.k, item.u, item.a);
+    if (p.traveller) return fans.paddle(p, base.axes[0], item);
+    if (p.fanPalm) return fans.fan(p, base.axes[stem], stem, item);
+    if (p.isPalm) return palms.frond(p, base.axes[stem], stem, item);
     if (p.habit === 'pollarded') return conditions.pollard(p, base.axes[0], item.k, item.u, item.a);
+    if (p.coast != null) return evergreen.monterey(p, base.axes[0], item);
+    if (p.yucca || p.quiver || p.dragon) return yucca.arm(p, base.axes[0], item);
+    if (p.puzzle) return evergreen.whorl(p, base.axes[0], item, offset);
+    if (p.parana || p.norfolk) return evergreen.araucaria(p, base.axes[0], item, offset);
     return branch(p, base.axes[stem], stem, item, b);
   })];
   const stalks = p.species === 'Cannonball Tree' && p.paired && !p.juvenile ? leaders.stalks(p, base.axes[0], layout.cursor) : [];
+  if (p.isPalm) return axes;
   return [...axes, ...stalks, ...stubs.grow(p, base.axes[0], offset)];
 }

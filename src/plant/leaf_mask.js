@@ -1,6 +1,7 @@
 // Port of plant/leaf_mask.ls: shared leaf silhouettes for close-up
 // contours, painted rows and workers. Keep mesh and recipe dependencies out
 // of the numeric texture loop.
+import * as L from '../lambda/core.js';
 import * as flora from '../flora/organ_surface.js';
 import { add, sub, mul } from '../lambda/core.js';
 
@@ -266,9 +267,108 @@ export function silhouette(p, b, f, x, side, k, arch, speck, serration) {
   return Math.min(0.94 - (b.bend ?? 0.0) * arch, form_width(form, f, side, k, arch, teeth) + toothed + 0.004 * (speck - 0.5));
 }
 
-// Fan, paddle, pleated, fern and succulent blades are not part of this port.
-export function exotic(p) {
-  throw new Error('Plant ' + p.shape + ' leaf masks are not ported');
+function fan(x, f, side, k, serration, ginkgo) {
+  const a = Math.atan2(x * 0.88, f - 0.16);
+  const r = Math.sqrt((x * 0.88) ** 2 + (f - 0.16) ** 2);
+  const notch = L.truthy(ginkgo)
+    ? (0.114 + 0.09 * k) * Math.exp(-x * 12) + 0.014 * Math.sin(a * 13 + side * k)
+    : (0.11 + 0.042 * k) * Math.exp(-x * 12);
+  const rim = 0.805 + 0.013 * Math.sin(a * 39 + k) - notch + serration * 0.32;
+  const branch = Math.abs(Math.sin(a * 17));
+  const split = clamp((r - 0.16) * 3.6);
+  return {
+    inside: a < (L.truthy(ginkgo) ? 1.36 - 0.054 * k : 1.19) + 0.06 * side && r < rim,
+    t: 0.19 * r,
+    vein: !L.truthy(ginkgo)
+      ? 0.56 * Math.exp(-Math.abs(Math.sin(a * 29)) * 7) + 0.32 * Math.exp(-Math.abs(Math.sin(a * 58)) * 6)
+      : 0.75 * Math.exp(-Math.abs(branch - 0.69 * split) * 9) +
+        0.41 * Math.exp(-Math.abs(Math.abs(Math.cos(a * 34)) - 0.7 * clamp((r - 0.45) * 3.7)) * 9) * split,
+  };
+}
+export function exotic(p, b, f, z, side, k, v, arch, serration, stem) {
+  const x = Math.abs(z);
+  if (p?.shape === 'fan') {
+    return fan(x, f, side, k, serration, b?.blade === 'Ginkgo');
+  } else if (p?.shape === 'paddle') {
+    const cut = (f - 0.069 * x) * 27 + k * 0.7 + 0.018 * Math.sin(35 * x);
+    const edgeLocal = L.truthy(b?.blade)
+      ? 0.862 * arch ** 0.24 * (1.05 - 0.16 * f + side * 0.055)
+      : 0.94 * arch ** 0.38 * (0.83 + 0.27 * f);
+    const line = Math.floor(cut + 0.5);
+    const gap = Math.cos(line * 14.9 + k + side * 1.87);
+    const tear = L.truthy(b?.blade)
+      ? gap > 0.14 && x > 0.18 + 0.46 * (1 - gap) && Math.abs(cut - line) < (0.053 + 0.28 * x * x) * gap
+      : Math.abs(cut - line) < 0.057 && x > 0.28 + 0.51 * Math.cos(line * 14.9 + k);
+    return {
+      inside: (v > 0 && v < 0.83 && x < 0.058) ||
+        (f > 0 && f < 1 && x < edgeLocal && (x < 0.17 || !L.truthy(tear))),
+      t: 0.0,
+      vein: 1.45 * Math.exp(-x * 66) + 0.47 * Math.exp(-Math.abs(Math.sin(cut * PI)) * 8),
+    };
+  } else if (p?.shape === 'pleated') {
+    const dy = (v - 0.16) * 1.3;
+    const a = Math.atan2(z, dy);
+    const r = Math.sqrt(x * x + dy * dy);
+    const phase = a * (L.or(b?.fingers, 21) + k) + 0.08 * Math.sin(27 * r);
+    const notch = Math.abs(Math.sin(phase));
+    const part = Math.floor(phase / PI + 0.5);
+    const edgeLocal = L.truthy(b?.blade)
+      ? 0.924 +
+        0.029 * Math.cos(4.7 * part + k) -
+        0.032 * Math.abs(a) -
+        L.or(b?.split, 0.42) * (1 + 0.097 * Math.cos(7.1 * part)) * notch ** 9 -
+        0.056 * notch ** 2 -
+        0.067 * Math.exp(-notch * 11)
+      : 0.941 + 0.024 * Math.sin(13 * a + k) - L.or(b?.split, 0.3) * notch ** 13 - 0.065 * notch;
+    return {
+      inside: Math.abs(a) < 1.47 && r < edgeLocal,
+      t: 0.28 * notch + 0.14 * r,
+      vein: 0.57 * notch + 0.34 * Math.exp(-Math.abs(Math.sin(phase * 4)) * 7),
+    };
+  } else if (p?.shape === 'fern' && b?.blade == null) {
+    const y = (f - 0.16 * x) * L.or(b?.pairs, 14) + 0.15 * side + 0.09 * Math.sin(14 * x + k);
+    const d = Math.abs(y - Math.floor(y + 0.5));
+    const extent = arch ** 0.57 * (1.25 - 0.67 * f);
+    return {
+      inside: L.truthy(stem)
+        ? stem
+        : v > 0 && v < 1 && (x < 0.036 || (y > 0.32 && x < extent && d < 0.405 - 0.16 * x + 0.058 * Math.sin(56 * x + y))),
+      t: 0.0,
+      vein: 0.73 * Math.exp(-x * 66) + 0.43 * Math.exp(-d * 24),
+    };
+  } else if (p?.shape === 'fern') {
+    const silver = b?.blade === 'Silver Tree Fern';
+    const y = (f - x * (L.truthy(silver) ? 0.104 : 0.16)) * L.or(b?.pairs, 14) + side * 0.22 + 0.064 * Math.sin(10 * x + k);
+    const d = Math.abs(y - Math.floor(y + 0.5));
+    const extent = arch ** (L.truthy(silver) ? 0.5 : 0.41) * (1.2 - 0.73 * f);
+    const tip = x / L.max(0.001, extent);
+    const groove = (0.5 + 0.5 * Math.cos((x - d * 0.074) * (L.truthy(silver) ? 61 : 79) + side + y)) ** 3;
+    const edgeLocal = (L.truthy(silver) ? 0.413 : 0.46) * (1 - tip ** 3) - (L.truthy(silver) ? 0.13 : 0.22) * groove;
+    return {
+      inside: v > 0 && v < 1 && (x < 0.037 || (y > 0.43 && x < extent && d < edgeLocal)),
+      t: 0.0,
+      vein: 0.91 * Math.exp(-x * 66) + 0.68 * Math.exp(-d * 16) + 0.18 * groove,
+    };
+  } else if (p?.shape === 'succulent') {
+    const limit = L.truthy(b?.blade)
+      ? 0.88 * (1 - f ** 1.6) * (0.96 + 0.31 * f) + serration * 0.72
+      : 0.83 * (1 - f * f) * (0.69 + 0.74 * f) + serration * 0.3;
+    return {
+      inside: v > 0 && v < 1 && x < limit,
+      t: 0.0,
+      vein: 0.4 * x + 0.48 * Math.exp(-Math.abs(limit - x) * 31),
+    };
+  } else {
+    const dy = (f - 0.209) * 1.68;
+    const a = Math.atan2(z, dy);
+    const r = Math.sqrt(x * x + dy * dy);
+    const vein = Math.exp(-x * 66) + 0.78 * Math.exp(-Math.abs(Math.sin(6 * a)) * r * 19);
+    return {
+      inside: f > 0 && f < 1 && r < 0.737 + 0.524 * Math.cos(a) - 0.054 * Math.cos(3 * a),
+      vein,
+      t: 0.69 * vein,
+    };
+  }
 }
 // The scale mask replaces alpha and veins, retaining the underlying
 // blade's gradient and outline for edge colour even in transparent texels.
@@ -281,7 +381,41 @@ export function sword(p, b, f, arch, serration) {
     : 0.91 * (1 - f) * (1 + f * 0.54) * (truthy(b.scales) ? 1.0 : 0.67 + 0.038 * (b.ribs ?? 8) + 0.18 * arch);
   return edge + (b.teeth > 0 ? 0.54 * serration : 0.0);
 }
-// Juniper fans and needle sprays are not part of this port.
-export function needles() {
-  throw new Error('Plant needle masks are not ported');
+// TreeGen foliage.js needles. Juniper fans are analytic masks. The
+// three-dimensional pine and spruce sprays are projected separately.
+export function needles(b, x, v, side, k) {
+  if (L.truthy(b?.scales)) {
+    return scales(b, x, v, side, k);
+  } else {
+    const pairs = L.or(b?.pairs, 15);
+    const tuft = L.or(b?.tuft, 1);
+    const rise = L.or(b?.rise, 0.32);
+    const stem = 1 - rise * 0.96;
+    const pitch = (stem - 0.065) / pairs;
+    const row = (v - 0.065 - rise * x - 0.038 * x * x * side - 0.027 * x * (1 - x) * Math.sin(7 * v + k)) / pitch + 0.16 * side;
+    const cap = clamp((v - stem + pitch) / (1 - stem + pitch));
+    const a = Math.atan2(x, cap);
+    const fanLocal = a * (tuft === 1 ? 21 : 26) + 0.56 * Math.sin(5 * a + k + side) + 0.31 * cap;
+    const end = 0.82 + 0.125 * Math.cos(4.9 * Math.floor(fanLocal / PI + 0.5) + k + side) - 0.19 * x;
+    const crown = cap > 0 && a < 0.64 && cap < end && Math.abs(Math.sin(fanLocal)) * cap < 0.59 * clamp((end - cap) * 7);
+    const veins = (() => {
+      const items = [];
+      for (let j = 0, jEnd = tuft - 1; j <= jEnd; j++) {
+        const local = row + ((j + 0.5) / tuft - 0.5) * x * (tuft > 2 ? 2.05 : 1.05) + 0.19 * Math.sin(v * 15 + side + k) * x;
+        const id = Math.floor(local + 0.5);
+        const jitter = Math.sin(13.53 * id + 22.7 * j + k + side);
+        const length = (0.792 + 0.158 * jitter) * (0.66 + 0.34 * Math.sin((PI * (id + 0.5)) / pairs));
+        const d = Math.abs(local - id + 0.26 * jitter * x + 0.105 * Math.sin(5.7 * id + k));
+        const width = (tuft === 1 ? 0.37 : tuft === 2 ? 0.237 : 0.12) * clamp((length - x) * 8 + 0.03);
+        if (!(id >= 0 && id < pairs && x <= length && d < width)) continue;
+        items.push(0.59 * (1 - d / width));
+      }
+      return items;
+    })();
+    return {
+      inside: L.truthy(crown) || (x < 0.037 * (1 - 0.64 * cap) && v >= 0 && v < 0.961) || L.len(veins) > 0,
+      t: 0.0,
+      vein: L.max([0.0, ...veins]) + 0.42 * Math.exp(-x * 54),
+    };
+  }
 }

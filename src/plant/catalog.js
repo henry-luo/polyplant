@@ -107,7 +107,7 @@ function full(sp, recipe, options) {
   if (recipe.detail !== 'cards') {
     if (sp.kind === 'fern') return finish(sp, options, recipe, fern.grow(recipe, sp.profile), retained);
     if (sp.kind === 'crop') return finish(sp, options, recipe, crops.grow(recipe, sp.profile), retained);
-    if (sp.name === 'Páramo Grass') raise(error('The Plant tussock is not ported to PolyPlant'));
+    if (sp.name === 'Páramo Grass') return finish(sp, options, recipe, grass.tussock(recipe, sp.profile), retained);
     const blades = sp.meadow ? grass.grow(recipe, sp.profile) : wild.grow(recipe, sp.profile);
     return finish(sp, options, recipe, blades, retained);
   }

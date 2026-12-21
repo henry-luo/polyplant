@@ -26,14 +26,10 @@ $('#tagline').textContent = `${presets.length} procedural plants`;
 // ---- Recipe fields (plant/controls.js), grouped for the panel ----
 // Options that need routes this release does not port.
 const HIDDEN = ['planes', 'barkSource', 'leafSource', 'branchSketch', 'shader', 'growth', 'deadStubs', 'epiphytes', 'rootSite'];
-// Trees and shrubs reach unported routes with these settings and values
-// (each was tried on sample presets of every kind). Bloom stages need
-// Plant's direct leaf painter, which this release does not port yet.
-const WOODY_HIDDEN = ['bloomStage', 'sex', 'autumn'];
+// These overrides still require the scaffold simulation, close-up crowns
+// or a larger bark painter. Gridded trees and shrubs use their own controls.
 const WOODY_UNPORTED = {
   habit: ['dead', 'charred', 'lightning', 'storm', 'snow', 'moss', 'pollarded', 'uprooted'],
-  barkType: ['paper', 'mottled', 'ringed', 'rainbow'],
-  shape: ['needle', 'pine', 'scale', 'fan', 'fern', 'pleated', 'succulent', 'paddle', 'seagrape'],
   detail: ['closeup'], resolution: [2048, 4096], barkResolution: [2048, 4096],
 };
 // The preset's recipe fields as this release can grow them.
@@ -42,8 +38,9 @@ function describe(id) {
   // A whole-plant card is now a preview of the solid recipe. Never send
   // the generator's legacy untextured "cards" path as an L0 specimen.
   if (fields.detail) fields.detail.choices = fields.detail.choices.filter(c => c !== 'cards');
-  if (!['tree', 'shrub'].includes(byId.get(id).kind)) return fields;
-  return Object.fromEntries(Object.entries(fields).filter(([key]) => !WOODY_HIDDEN.includes(key)).map(([key, field]) =>
+  const sp = recipes.entry(id);
+  if (recipes.gridded(sp) || !['tree', 'shrub'].includes(sp.kind)) return fields;
+  return Object.fromEntries(Object.entries(fields).map(([key, field]) =>
     [key, WOODY_UNPORTED[key] && field.choices ? { ...field, choices: field.choices.filter((c) => c === field.default || !WOODY_UNPORTED[key].includes(c)) } : field]));
 }
 const FORM = ['seed', 'habit', 'variant', 'heightMode', 'height', 'radius', 'lean', 'bend', 'irregularity', 'branches', 'forks', 'start',

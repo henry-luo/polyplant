@@ -5,7 +5,8 @@ import * as plant from '../src/plant.js';
 import { meshLevel } from '../src/viewer/levels.js';
 
 const cases = process.argv.includes('--all') ? plant.SPECIES.map(sp => [sp.id]) :
-  [[5117], [0], [1010], [113], [388], [1800], [559], [0, { habit: 'winter' }], [5117, { density: 0 }]];
+  [[5117], [0], [3], [12], [12, { bloomStage: 160 }], [28], [402], [498], [1403], [1504, { seed: 347, bloomStage: 180 }], [1700], [1900, { bloomStage: 160 }],
+    [1010], [113], [388], [1800], [559], [0, { habit: 'winter' }], [5117, { density: 0 }]];
 let failures = 0;
 for (const [id, settings] of cases) {
   try {
@@ -33,6 +34,12 @@ for (const [id, settings] of cases) {
     }
     assert.ok(counts[0] > counts[1] && counts[1] > counts[2], counts.join('/'));
     if (id === 5117) assert.deepEqual(counts, [121932, 58326, 40788]);
+    // Retain the palm's fruit clusters through both reductions. The native
+    // fronds alone are substantially smaller at each level.
+    if (id === 12) assert.deepEqual(counts, settings?.bloomStage === 160 ? [64986, 20892, 13654] : [31316, 9582, 5204]);
+    if (id === 3) assert.equal(counts[0], 182888); // Blue Spruce shoots
+    if (id === 402) assert.equal(counts[0], 80274); // Watermelon vines
+    if (id === 1403) assert.equal(counts[0], 7588); // Andean orchid
     console.log(id, model.method, counts.join('/'));
   } catch (error) {
     failures++;

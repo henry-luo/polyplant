@@ -1,6 +1,7 @@
 // Port of plant/growth.ls: private growth parameters, following grow.js
 // specimen and height.js. Keep the caller's resolved adult settings for
-// replay. Palms and root sites are not part of this port.
+// replay. Root sites are not part of this port.
+import * as palms from './palms.js';
 import * as blade from './leaf_design.js';
 import * as broadleaf from './broadleaf.js';
 import * as traits from './recipe.js';
@@ -40,7 +41,6 @@ export function evaluate(sp, recipe, adult_height = null, noise = null, blade_pr
   const grounded = recipe.rootSite != null || (!bush && recipe.habit !== 'uprooted' && sp.surfaceRoots !== false);
   const form = traits.defaults(sp).shape;
   const palm = !bush && ['frond', 'paddle', 'pleated', 'fern'].includes(form);
-  if (palm) raise(error('Plant palms are not ported'));
   const wax = sp.name === 'Quindío Wax Palm';
   const oak = ['English Oak', 'Northern Red Oak'].includes(sp.name);
   const willow = ['Weeping Willow', 'Ghaf Tree'].includes(sp.name), apple = sp.name === 'Apple Tree', ginkgo = sp.name === 'Ginkgo';
@@ -70,7 +70,7 @@ export function evaluate(sp, recipe, adult_height = null, noise = null, blade_pr
   return { ...p, height: h, radius: p.radius * (p.branchSketch?.trunk?.width ?? 1.0), spread: p.spread * lateral,
     leafSize: p.leafSize * leafScale * Math.min(1.0 / ratio, palm ? 2.5 : 5.0),
     density: palm && lateral !== 1 && (p.shape === 'frond' || sp.feather != null || wax) ? p.density * spacing : p.density,
-    isPalm: palm, palmHeight: null, feather: sp.feather ?? null, wax,
+    isPalm: palm, palmHeight: palm ? sp.caudexRatio ?? palms.height(p, lateral) : null, feather: sp.feather ?? null, wax,
     treeFern: form === 'fern', fanPalm: form === 'pleated', curved: form === 'pleated' && p.shape === 'pleated' && ['none', 'native'].includes(p.organ), traveller: form === 'paddle', acai: sp.name === 'Açaí Palm',
     spacing, buds, shoots, lateral, span: h * lateral, narrow: p.spread < 0.2,
     spire, conifer, pine: profile.pine != null, nativeLayout: p.arrangement === 'native',

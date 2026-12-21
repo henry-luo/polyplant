@@ -1,7 +1,7 @@
 // Port of plant/wood.ls: TreeGen grow.js limb rings. Keep the original
 // growth paths in the rig. curveRes changes tessellation after attachments
-// have been determined. Site seating and palm trunks are not part of
-// this port.
+// have been determined. Site seating is outside this port.
+import * as palms from './palms.js';
 import * as m from '../botany/mesh.js';
 import * as bark from './bark.js';
 import * as v from '../lambda/scene/camera.js';
@@ -78,7 +78,7 @@ function ring(p, b, pos, f, t, loops, height, angles) {
     const shoulder = 0.48 + 0.17 * Math.sin(phase), crown = Math.max(0.0, (t - 0.77) / 0.23);
     rad = b.radius * (shoulder + (1.5 - shoulder) * (1 - t) ** 2 + 0.083 * Math.sin(11 * t + phase)) * Math.sqrt(Math.max(0.035, 1 - crown * crown));
   } else if (trunk && brush != null) rad = b.radius * (brush.taper + (1 - brush.taper) * (1 - t) ** 0.84);
-  else if (trunk && truthy(p.isPalm)) unported('palm trunks');
+  else if (trunk && truthy(p.isPalm)) rad = b.radius * palms.radius(p, t, b.end);
   else if (trunk && p.species === 'Australian Boab') rad = b.radius * (1.24 + 0.61 * Math.sin(Math.PI * t * 1.34)) * (1 - 0.98 * t ** 8);
   else if (trunk && p.species === 'Kauri') rad = b.radius * (1.28 - 0.17 * t) * (1 - t ** 9);
   else if (trunk && truthy(p.high)) rad = b.radius * (1.58 - 0.34 * t) * (1 - 0.97 * t ** 18);
@@ -101,7 +101,6 @@ function ring(p, b, pos, f, t, loops, height, angles) {
   if (level > 0 && !truthy(b.knee) && !truthy(b.ivory) && p.site == null && !['uprooted', 'charred'].includes(p.habit))
     return branch_ring(p, b, pos, f, t, loops, height, rad, age0, angles);
   if (p.site != null) unported('site seated trees');
-  if (truthy(b.ivory) || p.habit === 'lightning' || p.habit === 'charred') unported('ivory, lightning and charred trunks');
   const sway = level > 0 ? 0.0 : Math.sin(9 * t + phase);
   const ripplePhase = level > 0 ? 0.0 : Math.sin(41 * t);
   const vertical = f.d / height + phase;
@@ -131,7 +130,8 @@ function ring(p, b, pos, f, t, loops, height, angles) {
     const age = Math.max(upper, age0);
     const relief = trunk && truthy(p.field.active)
       ? Math.min(0.019 * p.barkScale, rad * 0.065) * bark.relief(p.field, uv[0], uv[1]) * (p.barkDevelopment == null ? 1.0 : p.barkDevelopment) * (1 - age) : 0.0;
-    const gap = 0.0;
+    const splitAngle = trunk && p.habit === 'lightning' ? a + 1.27 + 0.28 * Math.sin(t * 13) + 0.13 * Math.sin(t * 59) : null;
+    const gap = splitAngle == null ? 0 : Math.max(0, 1 - Math.abs(Math.atan2(Math.sin(splitAngle), Math.cos(splitAngle))) / 0.24);
     const pt = add(pos, mul(n, (k - 0.42 * gap) * rad + relief));
     const y = p.habit === 'uprooted' ? pt[1] : trunk && t === 0 && truthy(p.grounded) ? 0.0 : Math.max(0.0, pt[1]);
     const clearance = y;
@@ -139,7 +139,9 @@ function ring(p, b, pos, f, t, loops, height, angles) {
     const ao = occlusion * (0.68 + 0.32 * Math.min(1.0, clearance / (0.06 * p.height)));
     const c = mul(mul([1 - 0.52 * moss, 1 + 0.09 * moss, 1 - 0.45 * moss], ao * (1 + stain * 0.49)),
       add(mul(p.young, age * (upper > 0.001 ? 1.0 : 0.38)), 1.0));
-    const tint = trunk && t > 0.86 && p.species === 'Cuban Royal Palm' ? mul(c, [0.37, 0.73, 0.23]) : c;
+    const barkTint = b.ivory ? mul([8.6, 9.1, 9.0], 0.56 + 0.44 * t) : gap > 0.04 ? mul([1.64, 1.24, 0.56], gap > 0.76 ? 0.096 : 1.0) : c;
+    const tint = trunk && t > 0.86 && p.species === 'Cuban Royal Palm' ? mul(barkTint, [0.37, 0.73, 0.23])
+      : p.habit === 'charred' ? mul(barkTint, 0.59 + 0.31 * Math.cos(a * 8 + t * 7) + 0.18 * Math.sin(t * 93)) : barkTint;
     const slope = 0.12 * curve + 0.1 * Math.cos(wave) + flare * 0.39 * Math.sin(9 * a + 2 * t);
     const normal = m.unit(add(add(add(n, mul(f.x, -slope * sa)), mul(f.y, slope * ca)), tangent));
     return { p: [pt[0], y, pt[2]], n: normal, c: tint, uv, age };
@@ -160,7 +162,7 @@ function limb(p, b, trunk, id) {
   const height = p.barkType === 'ringed' ? 2.8 * p.barkScale : Math.min(1.14 * p.barkScale, Math.max(0.15, circ * 1.6));
   const angles = p.circles[String(b.sides)];
   const pts = path.flatMap((pos, i) => ring(p, b, pos, frames.rings[i], i / rows, loops, height, angles));
-  const result = junction.join(trunk, b, path, b.level < 2 ? pts.map(quantize) : pts, height);
+  const result = junction.join(trunk, p.isPalm ? { ...b, noCollar: true } : b, path, b.level < 2 ? pts.map(quantize) : pts, height);
   const rooted = b.root != null || truthy(b.pinned);
   return { ...result, rows: rows + result.extra, sides: b.sides, level: b.level, path, axis: b.axis, radius: b.radius, loops,
     stroke: b.stroke ?? null, stub: b.stub ?? null, initialRoot: b.initialRoot ?? null, root: rooted,

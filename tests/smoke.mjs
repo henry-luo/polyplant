@@ -16,12 +16,13 @@ for (const id of ids) {
     const m = plant.generate(plant.recipe(id));
     const problems = [];
     if (!m.groups.length) problems.push('no groups');
+    if (!Number.isInteger(m.triangles) || m.triangles <= 0) problems.push('empty or incomplete geometry');
     for (const g of m.groups) {
       const n = g.mesh.positions.length / 3;
-      if (!Number.isInteger(n) || !finite(g.mesh.positions) || !finite(g.mesh.normals)) problems.push(`${g.kind}: bad positions/normals`);
-      if (g.mesh.colors.length !== 3 * n) problems.push(`${g.kind}: colour count`);
-      if (g.mesh.uvs && g.mesh.uvs.length !== 2 * n) problems.push(`${g.kind}: uv count`);
-      if (g.mesh.indices.some((i) => i < 0 || i >= n)) problems.push(`${g.kind}: index out of range`);
+      if (!Number.isInteger(n) || g.mesh.normals.length !== 3 * n || !finite(g.mesh.positions) || !finite(g.mesh.normals)) problems.push(`${g.kind}: bad positions/normals`);
+      if (g.mesh.colors.length !== 3 * n || !finite(g.mesh.colors)) problems.push(`${g.kind}: bad colours`);
+      if (!g.mesh.uvs || g.mesh.uvs.length !== 2 * n || !finite(g.mesh.uvs)) problems.push(`${g.kind}: bad UVs`);
+      if (g.mesh.indices.some((i) => !Number.isInteger(i) || i < 0 || i >= n)) problems.push(`${g.kind}: index out of range`);
       if (g.matrices.some((mat) => mat.length !== 16 || !finite(mat))) problems.push(`${g.kind}: bad matrix`);
       const maps = g.material?.maps;
       if (maps != null && ['albedo', 'normal', 'orm'].some((k) => maps[k] != null && maps[k].length !== 4 * maps.size * maps.size)) problems.push(`${g.kind}: map size`);

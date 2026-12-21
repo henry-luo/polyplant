@@ -103,10 +103,29 @@ try {
     for (let i = 0; i < images.length; i += 12) await Promise.all(images.slice(i, i + 12).map(check));
     return images.length;
   }, process.argv.includes('--all'));
+  // Check an edited palm in the actual worker and export the mobile mesh.
+  await page.evaluate(() => { location.hash = 'coconut-palm&bloomStage=160'; });
+  await page.waitForFunction(() => polyplant.state.shown === 12);
+  assert.equal(await page.evaluate(() => polyplant.state.settings.bloomStage), 160);
+  await page.click('[data-level="2"]');
+  await page.click('#export-glb');
+  await page.waitForFunction(() => Object.keys(window.files).some(name => name.endsWith('-L2.glb')));
+  const mobile = await page.evaluate(async () => {
+    const name = Object.keys(window.files).find(file => file.endsWith('-L2.glb'));
+    const bytes = await window.files[name].arrayBuffer();
+    const view = new DataView(bytes);
+    const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 20, view.getUint32(12, true))));
+    const triangles = gltf.meshes.flatMap(mesh => mesh.primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
+    return [view.getUint32(0, true), triangles];
+  });
+  assert.deepEqual(mobile, [0x46546c67, 13654]);
+  await page.evaluate(() => { location.hash = 'phragmipedium-besseae'; });
+  await page.waitForFunction(() => polyplant.state.shown === 1403);
+  assert.equal(await page.evaluate(() => polyplant.state.model.triangles), 7588);
   for (const width of [320, 361, 371, 383, 390, 405, 441, 491, 541, 761, 871, 901]) {
     await page.setViewport({ width, height: 844 });
     assert.ok(await page.$eval('#more', el => el.getBoundingClientRect().right <= innerWidth), 'Download menu clipped at ' + width);
   }
   assert.deepEqual(errors, []);
-  console.log('PASS L3 orbit, GLB, share, recipe, preset search and', checked, 'decoded previews');
+  console.log('PASS L3 orbit, GLB, share, recipe, preset search, staged palm L2, orchid and', checked, 'decoded previews');
 } finally { await browser.close(); }

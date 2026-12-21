@@ -81,6 +81,7 @@ export function wrapped(rows, n, wood) {
 // PolyWorld also builds a filtered mip chain for alpha-tested foliage
 // (foliage_mips). PolyPlant lets the renderer build standard mipmaps.
 export function foliage(rows, n, shader, packed = null) {
-  if (shader != null || packed != null) raise(error('Packed and shaded foliage maps are not ported to PolyPlant'));
+  if (packed != null) return { ...swatch(rows, n, true, false, packed, shader), mipmaps: null };
+  if (shader != null) raise(error('Plant shader graphs are not supported in PolyPlant'));
   return { ...wrapped(rows, n, false), mipmaps: null };
 }

@@ -1,9 +1,8 @@
 // Port of plant/blade_grid.ls. The balanced card has two rows of three
 // vertices. Generate the attributes directly in mesh order, retaining the
-// blade's full frame. Conifer whorls, twigs and scales are not part of
-// this port.
+// blade's full frame.
 import * as rng from '../botany/random.js';
-import { raise, error } from '../lambda/core.js';
+import * as L from '../lambda/core.js';
 
 function inv(x, y, z) {
   const r = Math.sqrt(x * x + y * y + z * z);
@@ -26,12 +25,250 @@ function bank(side, dir, angle) {
   const d = (u * x + v * y + w * z) * (1 - c);
   return [x * c + (v * z - w * y) * s + u * d, y * c + (w * x - u * z) * s + v * d, z * c + (u * y - v * x) * s + w * d];
 }
-export function scale_leaf() {
-  raise(error('Plant scale leaves are not ported'));
+function cross_unit(a, b) {
+  return unit(a?.[1] * b?.[2] - a?.[2] * b?.[1], a?.[2] * b?.[0] - a?.[0] * b?.[2], a?.[0] * b?.[1] - a?.[1] * b?.[0]);
+}
+// A complete whorl shares one anchor and pitch. Keep the original
+// six draws per card even for the last, partially populated whorl.
+function whorls(p, s) {
+  const seed = s?.seed;
+  const step = p?.draws;
+  const start = s?.k;
+  const count = s?.n;
+  const g = p?.whorl;
+  const groups = Math.trunc(Math.ceil(count / g));
+  const line = s?.line;
+  const segments = L.len(line) - 1;
+  const first = L.max(L.or(s?.start, 0.0), L.truthy(p?.profile?.tipSpray) ? 0.68 : 0.045);
+  const axis = s?.tangent;
+  const flank = s?.flank;
+  const normal = s?.normal;
+  const green = p?.green;
+  const tip = p?.tip;
+  const mix = p?.mix;
+  const width = p?.profile?.width * p?.conifer?.aspect;
+  const variation = Number(p?.variation);
+  const span = Number(p?.shootLength);
+  const tone = Number(s?.tint);
+  const anchors = (() => {
+    const items = [];
+    for (let group = 0, groupEnd = groups - 1; group <= groupEnd; group++) {
+      const alongLocal = ((group + 0.5) * count) / groups;
+      const t = first + ((1 - first) * alongLocal) / count;
+      const h = t * segments;
+      const j = L.min(segments - 1, Math.trunc(Math.floor(h)));
+      items.push({
+        t,
+        base: L.add(line?.[j], L.mul(L.sub(line?.[j + 1], line?.[j]), h - j)),
+        angle: s?.phase + group * Math.PI * 0.5,
+        drop: p?.droop * (1 - t * 0.54),
+      });
+    }
+    return items;
+  })();
+  return (() => {
+    const items = [];
+    for (let i = 0, iEnd = count - 1; i <= iEnd; i++) {
+      items.push(
+        (() => {
+          const k = start + i * step;
+          const anchor = anchors?.[L.idiv(i, g)];
+          const angle = anchor?.angle + ((i % g) * 2 * Math.PI) / g;
+          const sa = Math.sin(angle);
+          const ca = Math.cos(angle);
+          const d = L.add(
+            L.add(L.mul(axis, 0.6 + 0.23 * rng.signed(seed, k) + 0.45 * anchor?.t), L.mul(flank, ca * 0.8)),
+            L.mul(normal, sa * 0.8)
+          );
+          const dir = unit(d?.[0], d?.[1] - anchor?.drop, d?.[2]);
+          const across = L.add(L.mul(flank, -sa), L.mul(normal, ca));
+          const dot = across?.[0] * dir?.[0] + across?.[1] * dir?.[1] + across?.[2] * dir?.[2];
+          const a = L.sub(across, L.mul(dir, dot));
+          const side = bank(unit(a?.[0], a?.[1], a?.[2]), dir, rng.signed(seed, k + 1) * 0.79);
+          const size = span * (1 + rng.signed(seed, k + 2) * 0.14);
+          const crease = cross_unit(side, dir);
+          const n = unit(
+            crease?.[0] * 0.43 + dir?.[0] * 0.29,
+            crease?.[1] * 0.43 + 0.77 + dir?.[1] * 0.29,
+            crease?.[2] * 0.43 + dir?.[2] * 0.29
+          );
+          const shade = (0.945 + 0.074 * rng.signed(seed, k + 3)) * tone;
+          const ratio = (0.25 + 0.23 * rng.draw(seed, k + 4)) * variation;
+          return {
+            base: anchor?.base,
+            dir,
+            side,
+            width,
+            size,
+            t: anchor?.t,
+            id: s?.id,
+            n,
+            crease,
+            roll: rng.draw(seed, k + 5),
+            curl: 0.0,
+            c: L.range(0, 2).map((j) => tint(green?.[j], tip?.[j], mix?.[j], ratio, shade)),
+          };
+        })()
+      );
+    }
+    return items;
+  })();
+}
+function twigs(p, s) {
+  if (p?.whorl > 1) {
+    return whorls(p, s);
+  }
+  const seed = s?.seed;
+  const variation = Number(p?.variation);
+  const green = p?.green;
+  const tip = p?.tip;
+  const mix = p?.mix;
+  const line = s?.line;
+  const segments = L.len(line) - 1;
+  const count = s?.n;
+  const axis = s?.tangent;
+  const flank = s?.flank;
+  const normal = s?.normal;
+  const chords = (() => {
+    const items = [];
+    for (let j = 0, jEnd = segments - 1; j <= jEnd; j++) {
+      const a = line?.[j];
+      const b = line?.[j + 1];
+      const d = unit(b?.[0] - a?.[0], b?.[1] - a?.[1], b?.[2] - a?.[2]);
+      const q = L.add(d, L.mul(L.sub(axis, d), 0.36));
+      items.push(unit(q?.[0], q?.[1], q?.[2]));
+    }
+    return items;
+  })();
+  const pine = p?.pine;
+  const phase = Number(s?.phase);
+  const sign = Math.cos(phase) < 0 ? -1.0 : 1.0;
+  const first = L.max(L.or(s?.start, 0.0), L.truthy(p?.profile?.tipSpray) ? 0.68 : L.truthy(pine) ? 0.24 : 0.045);
+  const width = p?.profile?.width * p?.conifer?.aspect;
+  const droop = Number(p?.droop);
+  const span = Number(s?.size);
+  const step = p?.draws;
+  const start = s?.k;
+  const tone = Number(s?.tint);
+  const cones = s?.cones;
+  return L.range(0, count - 1).map((i) =>
+    cones != null && cones?.[i] != null
+      ? cones?.[i]
+      : (() => {
+          const k = start + i * step;
+          const leader = i === count - 1;
+          const t = L.truthy(leader) ? 1.0 : first + ((1 - first) * (i + rng.draw(seed, k))) / count;
+          const h = t * segments;
+          const j = L.min(segments - 1, Math.trunc(Math.floor(h)));
+          const base = L.add(line?.[j], L.mul(L.sub(line?.[j + 1], line?.[j]), h - j));
+          const jitter = rng.signed(seed, k + 1);
+          const hand = i % 2 === 1 ? -sign : sign;
+          const sweep = L.truthy(leader) ? jitter * 0.07 : hand * (1.12 - 0.54 * t + 0.32 * jitter);
+          const lift = L.truthy(pine)
+            ? 0.39 - 0.55 * droop + rng.signed(seed, k + 2) * 0.36
+            : 0.31 * t - 0.53 * droop + rng.signed(seed, k + 2) * 0.37;
+          const d = L.add(L.add(chords?.[j], L.mul(flank, sweep)), L.mul(normal, lift));
+          const dir = unit(d?.[0], d?.[1], d?.[2]);
+          const angle =
+            (L.truthy(pine) ? 0.84 : 0.64) * Math.sin(phase + i * 2.4) + (L.truthy(pine) ? 0.19 : 0.24) * rng.signed(seed, k + 3);
+          const side = bank(cross_unit(dir, normal), dir, angle);
+          const size = span * (L.truthy(leader) ? 1.06 : 0.83 + 0.11 * t) * (1 + 0.21 * rng.signed(seed, k + 4));
+          const crease = cross_unit(side, dir);
+          const n = unit(
+            crease?.[0] * 0.43 + dir?.[0] * 0.29,
+            crease?.[1] * 0.43 + 0.77 + dir?.[1] * 0.29,
+            crease?.[2] * 0.43 + dir?.[2] * 0.29
+          );
+          const shade = (0.945 + 0.074 * rng.signed(seed, k + 5)) * (tone * (0.91 + 0.16 * t));
+          const ratio = (0.25 + 0.23 * rng.draw(seed, k + 6)) * variation;
+          return {
+            base,
+            dir,
+            side,
+            width,
+            size,
+            t,
+            id: s?.id,
+            n,
+            crease,
+            roll: rng.draw(seed, k + 7),
+            curl: 0.0,
+            c: L.truthy(p?.atlas)
+              ? L.mul([1.0, 1.0, 1.0], L.mul(shade, L.add(1, L.mul(L.sub(ratio, 0.3), 0.45))))
+              : L.range(0, 2).map((jLocal) => tint(green?.[jLocal], tip?.[jLocal], mix?.[jLocal], ratio, shade)),
+          };
+        })()
+  );
+}
+// Monkey Puzzle leaves follow the entire arm. Each scale is oriented
+// along a short section of the axis, which may cross a segment boundary.
+function along(line, segments, t) {
+  const h = t * segments;
+  const j = L.min(segments - 1, Math.trunc(Math.floor(h)));
+  const a = line?.[j];
+  const b = line?.[j + 1];
+  const d = h - j;
+  return [a?.[0] + (b?.[0] - a?.[0]) * d, a?.[1] + (b?.[1] - a?.[1]) * d, a?.[2] + (b?.[2] - a?.[2]) * d];
+}
+export function scale_leaf(p, s, i) {
+  const k = s?.k + i * (6 + p?.tileDraws);
+  const seed = s?.seed;
+  const t = (i + rng.draw(seed, k)) / s?.n;
+  const segments = L.len(s?.line) - 1;
+  const base = along(s?.line, segments, t);
+  const tip = along(s?.line, segments, L.min(1.0, t + 0.02));
+  const d = unit(tip?.[0] - base?.[0], tip?.[1] - base?.[1], tip?.[2] - base?.[2]);
+  const n = Math.abs(d?.[1]) > 0.95 ? unit(0.0, d?.[2], L.neg(d?.[1])) : unit(-d?.[2], 0.0, d?.[0]);
+  const a = bank(n, d, i * 2.4 + 0.042 * rng.signed(seed, k + 1));
+  const side = [d?.[1] * a?.[2] - d?.[2] * a?.[1], d?.[2] * a?.[0] - d?.[0] * a?.[2], d?.[0] * a?.[1] - d?.[1] * a?.[0]];
+  return {
+    base,
+    dir: unit(d?.[0] + a?.[0] * 0.84, d?.[1] + a?.[1] * 0.84, d?.[2] + a?.[2] * 0.84),
+    side,
+    size: p?.scale * (1.06 + 0.2 * rng.signed(seed, k + 2)),
+    cluster: s?.line?.[0],
+    tint: s?.tint,
+    width: p?.profile?.width,
+    shade: k + 3,
+    t,
+  };
+}
+function scales(p, s) {
+  const seed = s?.seed;
+  const variation = Number(p?.variation);
+  const green = p?.green;
+  const tip = p?.tip;
+  const mix = p?.mix;
+  return (() => {
+    const items = [];
+    for (let i = 0, iEnd = s?.n - 1; i <= iEnd; i++) {
+      items.push(
+        (() => {
+          const b = scale_leaf(p, s, i);
+          const k = b?.shade;
+          const d = b?.dir;
+          const v = L.sub(L.add(b?.base, L.mul(d, b?.size * 0.58)), b?.cluster);
+          const out = unit(v?.[0], v?.[1], v?.[2]);
+          const normal = unit(out?.[0] + d?.[0] * 0.32, out?.[1] + 0.65 + d?.[1] * 0.32, out?.[2] + d?.[2] * 0.32);
+          const shade = (0.945 + 0.22 * rng.signed(seed, k)) * s?.tint;
+          const ratio = (0.63 * rng.draw(seed, k + 1) + 0.06) * variation;
+          return {
+            ...b,
+            id: s?.id,
+            n: normal,
+            curl: rng.signed(seed, k + 2) * 0.12 + 0.085,
+            c: L.range(0, 2).map((j) => tint(green?.[j], tip?.[j], mix?.[j], ratio, shade)),
+          };
+        })()
+      );
+    }
+    return items;
+  })();
 }
 export function spray(p, s) {
   if (s.ready != null) return s.ready;
-  if (s.scales || p.conifer != null) raise(error('Plant conifer foliage is not ported'));
+  if (s.scales) return scales(p, s);
+  if (p.conifer != null) return twigs(p, s);
   const seed = s.seed, start = s.k, count = s.n;
   const tangent = s.tangent, cluster = s.cluster;
   const scale = p.sprayScale, phase = s.phase, variation = p.variation;

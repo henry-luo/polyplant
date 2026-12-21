@@ -1,6 +1,6 @@
 // Port of plant/recipe.ls: TreeGen rules.js and catalog.js. Defaults and
-// control ranges are declarative. PolyPlant carries the catalogue rows of
-// the Plant hosts only (data/plant/species.json, made by tools/sync.mjs).
+// control ranges are declarative. tools/sync.mjs derives the full
+// preset catalogue in data/plant/species.json.
 // Material donors, branch sketches, shader graphs, growth sites, dead
 // stubs, epiphytes and root sites are not part of this port.
 import SPECIES_DATA from '../../data/plant/species.json' with { type: 'json' };

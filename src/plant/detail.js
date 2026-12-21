@@ -65,5 +65,8 @@ export function finish(sp, model, options, card_maps = null) {
   const raw = reduce_model(sp, model, options);
   if (!active || raw.leaves === 0) return fruit_focus(raw);
   const staged = cycle.grow(sp, { ...raw, structure: { ...raw.structure, ...plan } });
-  return { ...staged, bounds: specimen.placed_bounds(staged.groups) };
+  // The viewer reduces the original leaf slots before rebuilding the
+  // staged crown. Preserve which slots started out as native organ cards.
+  const structure = { ...staged.structure, nativeOrgans: raw.structure.organs ?? [] };
+  return { ...staged, structure, bounds: specimen.placed_bounds(staged.groups) };
 }
