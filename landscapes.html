@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="topbar.css">
+<title>PolyPlant landscapes</title>
+<meta name="description" content="Explore a tropical lagoon, a lakeside wildflower meadow and an autumn woodland trail in 3D.">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: #f4f5f1; color: #1f2a22; font: 13px/1.4 system-ui, sans-serif; }
+  header.topbar .brand span { display: inline; }
+  #tabs { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #f4f5f1; border: 1px solid #e2e5dd; }
+  #tabs a { height: 30px; padding: 0 13px; border-radius: 6px; }
+  #tabs a[aria-current=page] { background: #fff; color: #3d7a4f; box-shadow: 0 1px 3px #1f2a2224; }
+  #site { color: #627062; }
+  main { position: relative; min-height: 0; min-width: 0; }
+  canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #overlay, #key, #reset { background: rgba(22,36,26,.82); color: white; position: absolute; padding: 9px 13px; border-radius: 9px; font-size: 12px; }
+  #overlay { top: 16px; left: 50%; transform: translateX(-50%); border-radius: 20px; }
+  #reset { right: 12px; bottom: 12px; border: none; font: inherit; cursor: pointer; }
+  #reset:hover { background: #204529; }
+  #key { bottom: 12px; left: 12px; max-width: min(560px, calc(100% - 140px)); }
+  summary { font-weight: 600; cursor: pointer; }
+  #legend { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 6px 0 0; gap: 3px 15px; }
+  #legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; box-shadow: 0 0 0 1px #fff5; }
+  small { color: #dce6d9; }
+  @media (max-width: 960px) { #site { display: none; } }
+  @media (max-width: 660px) {
+    #tabs a { padding: 0 8px; }
+    .topbar .github { display: none; }
+    #key { max-height: 64%; overflow: auto; }
+  }
+  @media (max-width: 550px) {
+    header.topbar { display: grid; height: auto; grid-template-columns: 1fr auto; padding: 6px 9px; }
+    #tabs { grid-area: 2 / 1 / 3 / 3; }
+    #tabs a { flex: 1; }
+    #key { max-width: calc(100% - 124px); }
+  }
+  .capture header, .capture #key, .capture #reset { display: none; }
+  .capture body { grid-template-rows: 1fr; }
+</style>
+<script>
+if (new URLSearchParams(location.search).has('capture')) document.documentElement.classList.add('capture');
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Poly<span>Plant</span></a>
+  <nav id="tabs" aria-label="Landscapes">
+    <a href="#lagoon">Lagoon</a>
+    <a href="#lakeside">Lakeside</a>
+    <a href="#autumn">Autumn trail</a>
+  </nav>
+  <span id="site"></span>
+  <a class="editor-link" href="./">3D editor</a>
+  <a class="github" href="https://github.com/henry-luo/polyplant" target="_blank" rel="noopener">GitHub</a>
+</header>
+<main>
+  <canvas id="view" aria-label="3D landscape"></canvas>
+  <div id="overlay" role="status">Loading landscape…</div>
+  <details id="key" hidden><summary></summary><ul id="legend"></ul></details>
+  <button id="reset" hidden>Reset view</button>
+</main>
+<script type="module" src="src/viewer/landscapes.js"></script>
+</body>
+</html>

@@ -2,9 +2,16 @@
 
 Procedural trees, shrubs, grasses, ferns, crops and climbers, grown in your browser with [three.js](https://threejs.org). Pick one of **978 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
 
-**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)**
+**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
 
 PolyPlant is the public release of **Plant**, the vegetation generator in [PolyWorld](https://github.com/henry-luo/polyworld). Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
+
+**[Landscape demos](https://henry-luo.github.io/polyplant/landscapes.html)** bring three Plant scenes to the browser. Click a picture to explore in 3D.
+
+| | | |
+|:-:|:-:|:-:|
+| [![A path through hibiscus and palms to a turquoise lagoon](docs/images/landscape-lagoon.jpg)](https://henry-luo.github.io/polyplant/landscapes.html#lagoon) | [![A hiker among wildflowers beside a forest stream](docs/images/landscape-lakeside.jpg)](https://henry-luo.github.io/polyplant/landscapes.html#lakeside) | [![A winding path between golden birches and red maples](docs/images/landscape-autumn.jpg)](https://henry-luo.github.io/polyplant/landscapes.html#autumn) |
+| [Tropical lagoon](https://henry-luo.github.io/polyplant/landscapes.html#lagoon) · palm grove | [Lakeside wildflowers](https://henry-luo.github.io/polyplant/landscapes.html#lakeside) · forest clearing | [Autumn trail](https://henry-luo.github.io/polyplant/landscapes.html#autumn) · birch woodland |
 
 | | | | | |
 |:-:|:-:|:-:|:-:|:-:|
@@ -23,6 +30,7 @@ PolyPlant is the public release of **Plant**, the vegetation generator in [PolyW
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | Click **Share** to copy a link with the preset and your edits, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
+| **Explore** | Visit the [landscapes](https://henry-luo.github.io/polyplant/landscapes.html). Drag to orbit, right-drag to pan and scroll or pinch to zoom. Open the planting list for species and counts. **Reset view** returns to the opening camera. |
 | **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 978 presets, with a facts table and the live 3D model. Every page also has notes on the species, and 971 have a photo; the other 7 have no free photo of the right species. |
 
 ## Start here
@@ -137,7 +145,7 @@ cd polyplant
 node tools/serve.mjs
 ```
 
-Then open <http://localhost:8080>. Any static file server works, for example `python3 -m http.server`. Opening `index.html` directly from disk does not, because browsers block module workers on `file://`. Most presets grow in under a second.
+Then open <http://localhost:8080> for the editor or <http://localhost:8080/landscapes.html> for the demos. Any static file server works, for example `python3 -m http.server`. Opening `index.html` directly from disk does not, because browsers block module workers on `file://`. Most presets grow in under a second.
 
 ```bash
 npm test            # builds one preset of each kind and checks the meshes and maps
@@ -149,8 +157,25 @@ The library loads 112 × 112 transparent WebP previews as you scroll. Each file 
 
 ```bash
 npm install --no-save --package-lock=false puppeteer@24
+node tests/landscapes.mjs      # switch scenes, orbit, resize and check the renders
 node tests/viewer.mjs --all  # orbit, downloads, sharing, search and all previews
 node tools/thumbnails.mjs 5117  # rebuild Goldback fern, or omit IDs to rebuild all
+```
+
+### How the landscape demos work
+
+The [landscape viewer](https://henry-luo.github.io/polyplant/landscapes.html) loads one compressed scene at a time (about 7–15 MiB). Each contains Plant2’s original camera, terrain, plant meshes, materials and placement matrices. The browser draws repeated plants as instances, animates the breeze and water, and reflects the shoreline in a separate render pass. The lake and trail use Flora’s crossed flower cards, which can look flat at close range. The lagoon uses three-dimensional flowers.
+
+The packaged scenes run directly from this repository. To refresh them from a Homer checkout with a built Lambda runtime, run the following from PolyPlant. The packer uses the mesh simplifier from three.js to prepare lighter index buffers for distant plants. It also copies Plant2’s shaders.
+
+```bash
+npm install --no-save --package-lock=false three@0.187.0 puppeteer@24
+mkdir -p tmp/scenes
+for scene in lagoon lakeside autumn_trail; do
+  ../Homer/homer_plant2.sh export-landscape "../Homer/plant2/examples/$scene.json" "tmp/scenes/$scene.json"
+done
+node tools/landscapes.mjs ../Homer tmp/scenes
+node tests/landscapes.mjs --capture  # refresh the README images with the local server running
 ```
 
 ## How PolyPlant follows PolyWorld
@@ -170,12 +195,14 @@ STAGE=160 POLYWORLD_ROOT=<checkout> LAMBDA_ROOT=../Lambda tests/parity.sh plant 
 ### Known differences
 
 - JavaScript's `Math.sin`, `Math.cos` and `Math.pow` can differ from the C library in the last bit, so a few leaves can sit at slightly different angles than in PolyWorld.
-- `plant.generate()` returns the original full-detail specimen. The viewer derives L1 and L2 from its mesh grids in the worker and captures L3 on demand. Multi-angle impostor atlases, automatic distance switching, Plant's foliage mip chains, wind animation, shader graphs, forests and ground tiles are not included. The viewer uses three.js standard materials with leaf transmission and a separate studio backdrop shader.
+- `plant.generate()` returns the original full-detail specimen. The viewer derives L1 and L2 from its mesh grids in the worker and captures L3 on demand. Multi-angle impostor atlases, automatic distance switching, Plant's foliage mip chains, wind animation, shader graphs, forests and ground tiles are outside the specimen editor. The specimen viewer uses three.js standard materials with leaf transmission and a separate studio backdrop shader.
 
 ## Project structure
 
 ```
 index.html            viewer page (importmap for three.js)
+landscapes.html       interactive landscape demos
+assets/scenes/        compressed scenes and shared Plant shaders
 src/
   plant.js            recipe → specimen, and the preset catalogue
   plant/             Plant generator, one module per plant/*.ls
@@ -183,6 +210,7 @@ src/
   flora/              Flora organs that Plant mounts (flora/*.ls)
   fit/                organ fitter (port of the native mesh_fit helper)
   lambda/             Lambda runtime helpers used by the ports
+  landscape/          scene loading, lighting, materials and reflections
   viewer/             three.js scene, page logic and generator worker
 data/                 catalogue and rule tables from PolyWorld
 tests/                smoke test and PolyWorld parity harness
@@ -194,6 +222,8 @@ docs/images/          gallery renders
 ## Credits
 
 Plant is a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d) (ProcThreeTree) by SamG-Coder and contributors, including its generation routes, its species catalogue and its rule tables. [NOTICE.md](NOTICE.md) has its MIT licence. The viewer uses [three.js](https://threejs.org).
+
+Lakeside includes [Hiker Visitor by Polyfork](https://polyfork.dev/asset/hiker-visitor-d10aa5), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [third-party notices](NOTICE.md#landscapes) for the asset credits.
 
 ## Licence
 

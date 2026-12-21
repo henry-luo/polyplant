@@ -39,3 +39,16 @@ SOFTWARE.
 The viewer loads [three.js](https://threejs.org) 0.187.0 and its addons from
 the jsDelivr CDN at run time. three.js is © 2010–2026 three.js authors and is
 distributed under the MIT License. It is not bundled in this repository.
+
+## Landscapes
+
+The landscape packages use Plant2 and Flora2 vegetation, Flora2 flower
+projections and Rock meshes and textures generated in Homer. Plant2 and
+Rock use the ProcThreeTree recipes credited above.
+
+The Lakeside package includes the free low-poly mesh and animation clips of
+[Hiker Visitor by Polyfork](https://polyfork.dev/asset/hiker-visitor-d10aa5)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The original GLB is stored unchanged inside the compressed scene. The viewer
+rotates the hiker and plays the Idle clip. The same character appears in the
+Lakeside screenshot. See [Polyfork licensing](https://polyfork.dev/licensing).
