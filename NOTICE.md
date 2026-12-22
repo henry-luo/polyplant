@@ -45,7 +45,7 @@ three.js math and geometry classes and the fflate decoder in
 
 ## SeedThree
 
-The five presets in `data/seedthree/` follow the Plant2 recipes. Their CPU
+The five presets in `data/seedthree/` follow PolyWorld's Plant recipes. Their CPU
 branch, spray, leaf, fruit and random-number routines in `src/seedthree/`
 adapt [SeedThree](https://github.com/SkyeShark/SeedThree/tree/27638ed0e13d2f72ce2e4e807db2710020ae2c14)
 by SkyeShark under the [MIT license](SEEDTHREE-LICENSE.txt).
@@ -55,8 +55,8 @@ used for the lime, plane and walnut maps. The worker uses 256 × 256 layers
 for color, normals and roughness.
 
 `tools/build-seedthree.mjs` reads a checkout of that revision and bundles
-the worker dependencies with esbuild. `tools/seedthree-data.mjs` reads the
-Plant2 definitions and source assets and resamples the maps with sharp.
+the worker dependencies with esbuild. `tools/seedthree-data.mjs` reads
+PolyWorld's Plant definitions and source assets and resamples the maps with sharp.
 
 ## Landscapes
 

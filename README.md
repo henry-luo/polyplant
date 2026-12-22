@@ -73,7 +73,7 @@ PolyPlant grows all **1,549 presets** across **20 plant types** in Plant’s cat
 
 Search for **SeedThree** or open [Athel Tamarisk](https://henry-luo.github.io/polyplant/#athel-tamarisk), [Common Lime](https://henry-luo.github.io/polyplant/#common-lime), [London Plane](https://henry-luo.github.io/polyplant/#london-plane), [Walnut](https://henry-luo.github.io/polyplant/#walnut) or [Blackbrush](https://henry-luo.github.io/polyplant/#blackbrush). The first four use Weber–Penn branching with editable crown shape, trunk count, branch angles and leaf density. Blackbrush divides its stems at forks and lets you vary their spread, repulsion and foliage sprays. Each uses the bark and foliage maps supplied with its recipe.
 
-A Plant2 recipe such as `{"version":1,"generator":"seedthree","plant":{"id":"blackbrush","seed":27,"stems":9}}` opens directly in the editor. The other IDs are `tamarisk`, `commonLime`, `londonPlane` and `walnut`. All five support L0, L1 and L2. At seed 27 the triangle totals match Plant2 at each level. Blackbrush has small differences in the placement and joining of forks between the two implementations.
+A Plant recipe such as `{"version":1,"generator":"seedthree","plant":{"id":"blackbrush","seed":27,"stems":9}}` opens directly in the editor. The other IDs are `tamarisk`, `commonLime`, `londonPlane` and `walnut`. All five support L0, L1 and L2. At seed 27 the triangle totals match PolyWorld's Plant at each level. Blackbrush has small differences in the placement and joining of forks between the two implementations.
 
 | Kind | Presets | Kind | Presets |
 |---|---:|---|---:|

@@ -1,6 +1,6 @@
 // Port of plant/urban.ls.
 // Woody plants, hedges and vines own their growth and branch sites here.
-// Work in millimetres until the grid bridge converts to the Plant2 mesh.
+// Work in millimetres until the grid bridge converts to the Plant mesh.
 import * as L from '../lambda/core.js';
 import * as g from '../flora/geometry.js';
 import * as p from '../flora/petals.js';

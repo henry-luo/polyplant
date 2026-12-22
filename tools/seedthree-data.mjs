@@ -1,4 +1,4 @@
-// Inputs: exported Plant2 definitions and the Homer root. Bake compact
+// Inputs: exported Plant definitions and the PolyWorld checkout. Bake compact
 // linear normal/ORM and sRGB cutout layers. Decode on first use only.
 import { createRequire } from 'node:module';
 import { deflateSync } from 'node:zlib';

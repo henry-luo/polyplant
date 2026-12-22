@@ -1,4 +1,4 @@
-// Homer Plant2 seedthree.ls. Lengths in metres. The seed includes the
+// Mirrors PolyWorld's plant/seedthree.ls. Lengths in metres. The seed includes the
 // source species name and independent streams for every placement pass.
 import { defaultParams, generateSkeleton } from './weber-penn.js';
 import { buildBranchGeometry } from './branch-mesh.js';

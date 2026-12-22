@@ -1,4 +1,4 @@
-// Homer Plant2 seed 27, L0/L1/L2 placed triangle counts (including fruit).
+// PolyWorld's Plant output for seed 27: L0/L1/L2 placed triangle counts (including fruit).
 import assert from 'node:assert/strict';
 import { generate, recipe, SPECIES } from '../src/plant.js';
 const expected = {

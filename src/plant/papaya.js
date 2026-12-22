@@ -1,6 +1,6 @@
 // Port of plant/papaya.ls.
 // Carica papaya. The trunk, petioles and axils share one stem axis.
-// As in orchard.ls, coordinates are in mm until the Plant2 bridge.
+// As in orchard.ls, coordinates are in mm until the Plant bridge.
 import * as L from '../lambda/core.js';
 import * as g from '../flora/geometry.js';
 import * as p from '../flora/petals.js';
