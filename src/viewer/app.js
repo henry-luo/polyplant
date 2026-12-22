@@ -17,7 +17,7 @@ const presets = plant.SPECIES.map((sp) => ({
 })).sort((a, b) => a.name.localeCompare(b.name));
 const byId = new Map(presets.map((p) => [p.id, p]));
 const bySlug = new Map(presets.map((p) => [p.slug, p]));
-const find = (key) => byId.get(Number(key)) ?? bySlug.get(String(key).toLowerCase()) ??
+const find = (key) => byId.get(key) ?? byId.get(Number(key)) ?? bySlug.get(String(key).toLowerCase()) ??
   presets.find((p) => p.name.toLowerCase() === String(key).toLowerCase());
 const state = { id: byId.has(0) ? 0 : presets[0].id, overrides: {}, fields: null, settings: null, model: null };
 if (matchMedia('(max-width: 900px)').matches) $('#search').placeholder = 'Search name or ID…';
@@ -43,9 +43,9 @@ function describe(id) {
   return Object.fromEntries(Object.entries(fields).map(([key, field]) =>
     [key, WOODY_UNPORTED[key] && field.choices ? { ...field, choices: field.choices.filter((c) => c === field.default || !WOODY_UNPORTED[key].includes(c)) } : field]));
 }
-const FORM = ['seed', 'habit', 'variant', 'heightMode', 'height', 'radius', 'lean', 'bend', 'irregularity', 'branches', 'forks', 'start',
+const FORM = ['seed', 'levels', 'crownShape', 'branchDensity', 'branchAngle', 'gnarliness', 'trunks', 'trunkThickness', 'stems', 'stemSplay', 'armLength', 'forkGenerations', 'branchiness', 'armFalloff', 'forkSpread', 'forkRadiusKeep', 'branchRepel', 'habit', 'variant', 'heightMode', 'height', 'radius', 'lean', 'bend', 'irregularity', 'branches', 'forks', 'start',
   'spread', 'lift', 'twist', 'droop', 'tipRadius', 'flare', 'surfaceRoots', 'trunkNoise', 'trunkNoiseScale', 'trunkSmooth', 'windAngle', 'coastalExposure'];
-const FLOWERS = ['bloomStage', 'sex', 'organ', 'organColour', 'organDensity', 'organSize'];
+const FLOWERS = ['flowers', 'bloomStage', 'sex', 'organ', 'organColour', 'organDensity', 'organSize'];
 const DETAIL = ['detail', 'curveRes', 'ringRes', 'resolution', 'barkResolution'];
 const BARK = ['bark', 'barkType', 'barkScale', 'barkTransition', 'youngBark', 'ridges', 'roughness', 'scars', 'lichen', 'weathering', 'spots',
   'grooveScale', 'grooveDepth', 'grainLean', 'peelAmount', 'peelLift', 'twigSmooth'];
@@ -56,6 +56,7 @@ const LABELS = { curveRes: 'Curve resolution', ringRes: 'Ring resolution', barkR
   organColour: 'Organ colour', leaf: 'Leaf colour', tips: 'Tip colour', underside: 'Underside colour', bark: 'Bark colour', youngBark: 'Young bark colour' };
 const label = (key) => LABELS[key] ?? (key[0].toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1').toLowerCase());
 function step(field) {
+  if (field.step != null) return field.step;
   if (field.type === 'integer') return 1;
   const raw = (field.max - field.min) / 200, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
@@ -80,7 +81,7 @@ function parse(field, raw) {
 }
 
 // ---- Recipe and permalink ----
-const recipe = () => ({ version: 1, generator: 'treegen', plant: { id: state.id, ...state.overrides } });
+const recipe = () => plant.recipe(state.id, state.overrides);
 function writeHash() {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(state.overrides)) q.set(k, v);
@@ -152,11 +153,11 @@ function renderList() {
 }
 $('#presets').addEventListener('click', (e) => {
   const li = e.target.closest('li');
-  if (li) select(+li.dataset.id);
+  if (li) select(find(li.dataset.id).id);
 });
 $('#presets').addEventListener('keydown', (e) => {
   const li = e.target.closest('li');
-  if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(+li.dataset.id); }
+  if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(find(li.dataset.id).id); }
 });
 $('#search').addEventListener('input', renderList);
 groupSelect.addEventListener('change', renderList);
@@ -183,7 +184,7 @@ function input(key, field) {
   }
   if (field.type === 'choice') {
     const box = el('select', { id });
-    field.choices.forEach((c, i) => box.append(el('option', { value: i, textContent: String(c), selected: String(c) === String(value) })));
+    field.choices.forEach((c, i) => box.append(el('option', { value: i, textContent: field.labels?.[i] ?? String(c), selected: String(c) === String(value) })));
     box.addEventListener('change', () => commit(field.choices[+box.value]));
     return [el('label', { className: changed ? 'changed' : '', htmlFor: id }, el('span', { textContent: label(key) })), box];
   }
@@ -330,10 +331,11 @@ $('#import-recipe').addEventListener('change', async (e) => {
   if (!file) return;
   try {
     const req = JSON.parse(await file.text());
-    if ((req.generator ?? 'treegen') !== 'treegen' || (req.version ?? 1) !== 1) throw new Error('expected a Plant recipe (version 1, generator "treegen")');
+    if (!['treegen', 'seedthree'].includes(req.generator ?? 'treegen') || (req.version ?? 1) !== 1) throw new Error('expected a Plant recipe (version 1, generator "treegen" or "seedthree")');
     const plantRecipe = req.plant ?? req;
     const entry = find(plantRecipe.id ?? plantRecipe.species ?? '');
     if (!entry) throw new Error('this release does not grow that preset');
+    if (req.generator !== plant.recipe(entry.id).generator && req.generator != null) throw new Error('Preset and generator do not match');
     const fields = describe(entry.id);
     const overrides = {}, skipped = [];
     for (const [k, v] of Object.entries(plantRecipe)) {

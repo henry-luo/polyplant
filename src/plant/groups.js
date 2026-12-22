@@ -6,7 +6,7 @@
 // Codiaeum: https://powo.science.kew.org/taxon/77513364-1
 // Cordyline: https://powo.science.kew.org/taxon/533580-1
 // Pandanus: https://profiles.ala.org.au/opus/foa/profile/Pandanus%20tectorius
-export const GROUPS = ['tree', 'shrub', 'herb', 'grass', 'fern', 'climber', 'bamboo', 'cactus', 'succulent', 'epiphyte', 'moss', 'lichen', 'liverwort',
+export const GROUPS = ['SeedThree', 'tree', 'shrub', 'herb', 'grass', 'fern', 'climber', 'bamboo', 'cactus', 'succulent', 'epiphyte', 'moss', 'lichen', 'liverwort',
   'aquatic', 'marine', 'marsh', 'crop', 'berry', 'carnivorous', 'ornamental', 'plantation', 'scrub', 'tropical', 'subtropical', 'temperate', 'Edible Fruit', 'Kitchen Garden', 'Spices & Aromatics'];
 const EXTRA = new Map([['Florist Gloxinia', ['herb']], ['Banana', ['herb']],
   ['Croton', ['shrub', 'tree']], ['Red Ti Plant', ['shrub', 'tree']], ['Screw Pine', ['shrub', 'tree']]]);

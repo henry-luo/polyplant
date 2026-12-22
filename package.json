@@ -8,8 +8,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node tools/serve.mjs",
-    "test": "node tests/catalogue.mjs && node tests/smoke.mjs",
-    "test:all": "node tests/catalogue.mjs && node tests/smoke.mjs --all",
+    "test": "node tests/catalogue.mjs && node tests/seedthree.mjs && node tests/smoke.mjs",
+    "test:all": "node tests/catalogue.mjs && node tests/seedthree.mjs && node tests/smoke.mjs --all",
     "presets": "node tools/presets.mjs",
     "sync": "node tools/sync.mjs status"
   }

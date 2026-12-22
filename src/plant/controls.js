@@ -21,6 +21,11 @@ function field(sp, k, x) {
 }
 export function describe(id) {
   const sp = recipe.entry(id), p = recipe.defaults(sp);
+  if (sp.generator === 'seedthree') return { id: sp.id, species: sp.name, latin: sp.latin, kind: sp.kind,
+    owner: 'plant', aliases: [], fields: Object.fromEntries(sp.controls.filter(c => c.key !== 'level').map(c => [c.key,
+      { type: c.dropdown ? 'choice' : c.step === 1 ? 'integer' : 'number', default: c.value,
+        step: c.step, min: Math.min(c.min, c.value), max: Math.max(c.max, c.value),
+        ...(c.dropdown ? { choices: Object.values(c.dropdown), labels: Object.keys(c.dropdown) } : {}) }])) };
   const names = Object.entries(recipe.RULES.aliases).filter(([, name]) => name === sp.name).map(([alias]) => alias);
   return { id: sp.id, species: sp.name, latin: sp.latin,
     aliases: [...names, ...(sp.commonNames ?? []).filter((q) => q !== sp.name), ...(sp.localNames ?? [])], kind: sp.kind,

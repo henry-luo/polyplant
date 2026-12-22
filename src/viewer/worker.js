@@ -53,7 +53,7 @@ self.onmessage = (event) => {
     }
     const ms = performance.now() - t0;
     self.postMessage({ id, ok: true, ms, groups, levels, bounds: model.bounds, triangles: model.triangles,
-      settings: model.settings, metres: model.metres_per_unit, method: model.method }, transfer);
+      generator: model.generator, settings: model.settings, metres: model.metres_per_unit, method: model.method }, transfer);
   } catch (error) {
     self.postMessage({ id, ok: false, error: String(error?.message ?? error).replace(/^Error: /, '') });
   }

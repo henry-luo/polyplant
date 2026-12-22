@@ -9,7 +9,7 @@ import * as groups from './plant/groups.js';
 export { recipes, controls, groups };
 // The presets this release grows, in catalogue order.
 export const SPECIES = recipes.SPECIES;
-export const recipe = (id, settings = {}) => ({ version: 1, generator: 'treegen', plant: { ...settings, id } });
+export const recipe = (id, settings = {}) => ({ version: 1, generator: recipes.entry(id).generator ?? 'treegen', plant: { ...settings, id } });
 // A readable permalink name: "English Oak" is english-oak.
 export const slug = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

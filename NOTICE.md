@@ -38,7 +38,25 @@ SOFTWARE.
 
 The viewer loads [three.js](https://threejs.org) 0.187.0 and its addons from
 the jsDelivr CDN at run time. three.js is © 2010–2026 three.js authors and is
-distributed under the MIT License. It is not bundled in this repository.
+distributed under the MIT License. The SeedThree worker includes a subset of
+three.js math and geometry classes and the fflate decoder in
+`src/seedthree/vendor.js`. See [three.js](THREE-LICENSE.txt) and
+[fflate](FFLATE-LICENSE.txt) for the bundled licenses.
+
+## SeedThree
+
+The five presets in `data/seedthree/` follow the Plant2 recipes. Their CPU
+branch, spray, leaf, fruit and random-number routines in `src/seedthree/`
+adapt [SeedThree](https://github.com/SkyeShark/SeedThree/tree/27638ed0e13d2f72ce2e4e807db2710020ae2c14)
+by SkyeShark under the [MIT license](SEEDTHREE-LICENSE.txt).
+The same source supplies the fruit geometry and generated surface maps.
+The [source recipes](data/seedthree/recipes/) identify CC0 photographs
+used for the lime, plane and walnut maps. The worker uses 256 × 256 layers
+for color, normals and roughness.
+
+`tools/build-seedthree.mjs` reads a checkout of that revision and bundles
+the worker dependencies with esbuild. `tools/seedthree-data.mjs` reads the
+Plant2 definitions and source assets and resamples the maps with sharp.
 
 ## Landscapes
 

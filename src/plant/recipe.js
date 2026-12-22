@@ -9,9 +9,10 @@ import * as seeds from '../botany/seed_profiles.js';
 import * as life from '../botany/reproduction.js';
 import { raise, error } from '../lambda/core.js';
 
-export const SPECIES = SPECIES_DATA;
+import SEEDTHREE from '../../data/seedthree/species.json' with { type: 'json' };
+export const SPECIES = [...SPECIES_DATA, ...SEEDTHREE];
 export const RULES = RULES_DATA;
-const LOOKUP = Object.fromEntries(SPECIES.flatMap((sp, i) => [[String(sp.id), i], [sp.name.toLowerCase(), i]]));
+const LOOKUP = Object.fromEntries(SPECIES.flatMap((sp, i) => [[String(sp.id).toLowerCase(), i], [sp.name.toLowerCase(), i]]));
 
 export const label = (sp) => (sp.commonNames != null ? sp.commonNames.join(' / ') : sp.name);
 const NAMES = Object.fromEntries(SPECIES.flatMap((sp) => (sp.commonNames != null
@@ -49,6 +50,7 @@ export function limits(sp) {
 }
 const TREE_BASE = Object.fromEntries(Object.entries(RULES.bases.climber).filter(([k]) => k !== 'variant'));
 export function defaults(sp) {
+  if (sp.generator === 'seedthree') return Object.fromEntries(sp.controls.map(c => [c.key, c.value]));
   if (seeds.NATIVE_CONES.includes(sp.id)) return { ...RULES.bases[sp.kind], ...sp.diff, organ: 'native', organSize: 1.0, bloomStage: 200 };
   if (!gridded(sp)) return { ...RULES.bases[sp.kind], ...sp.diff };
   const base = card_capable(sp) ? RULES.bases.crop : sp.kind === 'tree' ? TREE_BASE : RULES.bases.climber;

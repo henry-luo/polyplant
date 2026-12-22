@@ -6,7 +6,7 @@ import * as plant from '../src/plant.js';
 
 const arg = process.argv[2];
 const firstOfKind = plant.SPECIES.filter((sp, i, all) => all.findIndex((x) => x.kind === sp.kind) === i).map((sp) => sp.id);
-const ids = arg === '--all' ? plant.SPECIES.map((sp) => sp.id) : arg ? arg.split(',').map(Number) : [...new Set([0, ...firstOfKind])];
+const ids = arg === '--all' ? plant.SPECIES.map((sp) => sp.id) : arg ? arg.split(',').map(k => Number.isFinite(+k) ? +k : k) : [...new Set([0, ...firstOfKind])];
 const finite = (a) => a.every(Number.isFinite);
 let failures = 0;
 for (const id of ids) {

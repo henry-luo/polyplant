@@ -6,9 +6,11 @@ import { supported } from '../src/plant/catalog.js';
 import presets from '../data/plant/presets.json' with { type: 'json' };
 
 assert.deepEqual(presets.pending, {});
-assert.equal(SPECIES.length, 1544);
-assert.deepEqual(SPECIES.map(sp => sp.id).sort((a, b) => a - b), presets.grown);
-assert.equal(new Set(presets.grown).size, SPECIES.length);
+const treegen = SPECIES.filter(sp => sp.generator !== 'seedthree');
+assert.equal(treegen.length, 1544);
+assert.equal(SPECIES.length, 1549);
+assert.deepEqual(treegen.map(sp => sp.id).sort((a, b) => a - b), presets.grown);
+assert.equal(new Set(presets.grown).size, treegen.length);
 assert.equal(new Set(SPECIES.map(sp => slug(sp.name))).size, SPECIES.length);
 for (const sp of SPECIES) {
   assert.equal(recipes.entry(sp.id), sp);

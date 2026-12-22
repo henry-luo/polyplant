@@ -5,7 +5,7 @@ import * as plant from '../src/plant.js';
 import { meshLevel } from '../src/viewer/levels.js';
 
 const cases = process.argv.includes('--all') ? plant.SPECIES.map(sp => [sp.id]) :
-  [[5117], [0], [3], [12], [12, { bloomStage: 160 }], [28], [402], [498], [1403], [1504, { seed: 347, bloomStage: 180 }], [1700], [1900, { bloomStage: 160 }],
+  [...plant.SPECIES.filter(sp => sp.generator === 'seedthree').map(sp => [sp.id]), [5117], [0], [3], [12], [12, { bloomStage: 160 }], [28], [402], [498], [1403], [1504, { seed: 347, bloomStage: 180 }], [1700], [1900, { bloomStage: 160 }],
     [1010], [113], [388], [1800], [559], [0, { habit: 'winter' }], [5117, { density: 0 }]];
 let failures = 0;
 for (const [id, settings] of cases) {
@@ -30,7 +30,7 @@ for (const [id, settings] of cases) {
         assert.equal(g.uvs.length, n * 2);
         assert.ok(g.indices.length && g.indices.length % 3 === 0 && g.indices.every(i => i < n));
       }
-      counts.push(groups.reduce((n, g, i) => n + g.indices.length / 3 * model.groups[i].matrices.length, 0));
+      counts.push(groups.reduce((n, g, i) => n + g.indices.length / 3 * (g.matrices ? g.matrices.length / 16 : model.groups[i].matrices.length), 0));
     }
     assert.ok(counts[0] > counts[1] && counts[1] > counts[2], counts.join('/'));
     if (id === 5117) assert.deepEqual(counts, [121932, 58326, 40788]);

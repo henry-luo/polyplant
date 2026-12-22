@@ -1,12 +1,12 @@
 // Run alongside tools/serve.mjs. Puppeteer is only required to rebuild cards.
-// node tools/thumbnails.mjs [preset numbers...]
+// node tools/thumbnails.mjs [preset IDs...]
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SPECIES } from '../src/plant.js';
 
 const puppeteer = createRequire(import.meta.url)('puppeteer');
-const ids = process.argv.length > 2 ? process.argv.slice(2).map(Number) : SPECIES.map(p => p.id);
-if (ids.some(id => !SPECIES.some(sp => sp.id === id))) throw Error('Unknown plant number');
+const ids = process.argv.length > 2 ? process.argv.slice(2).map(k => Number.isFinite(+k) ? +k : k) : SPECIES.map(p => p.id);
+if (ids.some(id => !SPECIES.some(sp => sp.id === id))) throw Error('Unknown plant ID');
 const folder = new URL('../docs/cards/', import.meta.url);
 mkdirSync(folder, { recursive: true });
 const args = process.platform === 'darwin' ? ['--enable-gpu', '--use-angle=metal'] : ['--enable-unsafe-swiftshader'];

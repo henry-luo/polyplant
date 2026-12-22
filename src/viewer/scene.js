@@ -103,7 +103,9 @@ export class Stage {
       }
       if (g.kind === 'foliage') leafLight(material, mat.transmission ?? 1, this.scatter);
       const count = g.matrices.length / 16;
-      const mesh = new THREE.InstancedMesh(geometryOf(g), material, count);
+      const capacity = Math.max(count, ...(data.levels ?? []).map(level => (level[this.root.children.length]?.matrices?.length ?? 0) / 16));
+      const mesh = new THREE.InstancedMesh(geometryOf(g), material, capacity);
+      mesh.count = count;
       mesh.name = g.kind;
       for (let i = 0; i < count; i++) mesh.setMatrixAt(i, matrix.fromArray(g.matrices, 16 * i));
       mesh.instanceMatrix.needsUpdate = true;
@@ -130,7 +132,13 @@ export class Stage {
     if (meshes !== (this.level === 3 ? 0 : this.level)) {
       this.root.children.forEach((mesh, i) => {
         mesh.geometry.dispose();
-        mesh.geometry = geometryOf(this.model.levels[meshes][i]);
+        const next = this.model.levels[meshes][i];
+        mesh.geometry = geometryOf(next);
+        if (next.matrices) {
+          mesh.count = next.matrices.length / 16;
+          mesh.instanceMatrix.array.set(next.matrices);
+          mesh.instanceMatrix.needsUpdate = true;
+        }
         mesh.computeBoundingSphere();
       });
       this.sun.shadow.needsUpdate = true;
@@ -233,7 +241,9 @@ export class Stage {
     const box = this.box(), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
     const span = Math.max(size.x, size.y, size.z, 0.05);
     this.ground.scale.setScalar(Math.max(span * 1.6, 0.3));
-    this.ground.position.y = Math.min(0, box.min.y) - 0.0005;
+    // SeedThree places the trunk base at y=0. Spray cards can cross
+    // the soil and their transparent corners extend even farther.
+    this.ground.position.y = (this.model?.generator === 'seedthree' ? 0 : Math.min(0, box.min.y)) - 0.0005;
     const uniforms = this.studio.material.uniforms;
     uniforms.span.value = span;
     uniforms.ground.value = this.showGround && !!this.root.children.length;

@@ -160,8 +160,18 @@ function foliage(model, mesh, plans, factor) {
     colors: Float32Array.from(grown.colors), uvs: Float32Array.from(grown.uvs), indices: Uint32Array.from(grown.indices) };
 }
 
+import { generate as seedthree } from '../seedthree/generate.js';
 export function meshLevel(model, groups, level) {
   if (level === 0) return groups;
+  if (model.generator === 'seedthree') {
+    const reduced = seedthree(entry(model.id), model.request, level);
+    return model.groups.map((original, i) => {
+      const g = reduced.groups[i] ?? original;
+      const m = g.mesh;
+      return { positions: m.positions, normals: m.normals, uvs: m.uvs, colors: m.colors,
+        indices: Uint32Array.from(m.indices), matrices: Float32Array.from(g.matrices.flat()) };
+    });
+  }
   const s = model.structure, factor = budget(level, false), step = Math.sqrt(factor), far = level === 2;
   const surfaces = s.surfaceGrids ?? s.patchGrids;
   if (surfaces) {

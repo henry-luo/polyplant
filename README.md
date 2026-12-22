@@ -1,6 +1,6 @@
 # PolyPlant
 
-Procedural plants, from conifers and palms to crops, mosses and orchids, grown in your browser with [three.js](https://threejs.org). Pick one of **1,544 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker, including its painted bark and leaf textures. There is no build step and nothing to install.
+Procedural plants, from conifers and palms to crops, mosses and orchids, grown in your browser with [three.js](https://threejs.org). Pick one of **1,549 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker. There is no build step and nothing to install.
 
 **[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Weeping willow](https://henry-luo.github.io/polyplant/#weeping-willow) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
 
@@ -25,7 +25,7 @@ PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an ope
 | | |
 |---|---|
 | **Photorealistic** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. Light passes through the leaves in the viewer. |
-| **True to life** | 1,544 presets with their English and Latin names, from the English oak to taro and okra. Bark ridges, peeling and lichen, leaf shape, margin and venation, and the flowers, fruit, pods and storage roots of 54 Kitchen Garden crops. |
+| **True to life** | 1,549 presets with their English and Latin names, from the English oak to taro and okra. Bark ridges, peeling and lichen, leaf shape, margin and venation, and the flowers, fruit, pods and storage roots of 54 Kitchen Garden crops. |
 | **Modular** | Plant builds on PolyWorld's shared botany modules, and its crops use Flora's flower and fruit organs. [PolyFlora](https://github.com/henry-luo/polyflora) in turn grows Flora's flowers on 26 Plant hosts, and the landscapes plant both together. |
 | **Highly configurable** | Every preset is a recipe. Change any scalar setting, from the seed and height to the bark ridges and texture resolution, then share the result as a link or as JSON. |
 | **Animated** | The landscape demos animate the breeze and the water. |
@@ -36,14 +36,14 @@ PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an ope
 
 | | |
 |---|---|
-| **Browse** | Choose from 1,544 presets across 20 plant types. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
+| **Browse** | Choose from 1,549 presets across 20 plant types. Filter by growth form, by climate or by Edible Fruit. Search by English or Latin name, preset number, region or habitat. |
 | **Edit** | Change any scalar setting of a preset's recipe, grouped as Form, Leaves, Flowers and fruit, Bark and Detail. These include the seed, height, trunk radius, branching, lean and twist; leaf shape, size, margin, venation and colour; flower and fruit organs; bark type, ridges, peeling and lichen; and mesh and texture resolution. |
 | **Paint** | Each specimen paints its own bark and leaf maps (base colour, normal, and occlusion, roughness and metal) from one seeded noise field, so the wood and the foliage agree. |
 | **Export** | GLB with instanced groups (`EXT_mesh_gpu_instancing`), baked GLB with every instance merged, recipe JSON and PNG screenshots. Models are in metres. |
 | **Share** | Click **Share** to copy a link with the preset and your edits, for example `#english-oak&height=14&seed=7`. |
 | **Script** | The generator is a set of ES modules. Call `plant.generate(recipe)` in the browser or in Node. |
 | **Explore** | Visit the [landscapes](https://henry-luo.github.io/polyplant/landscapes.html). Drag to orbit, right-drag to pan and scroll or pinch to zoom. Open the planting list for species and counts. **Reset view** returns to the opening camera. |
-| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 1,544 presets, with a facts table and the live 3D model. There are species notes on 978 pages and reference photos on 971. |
+| **Read** | The [species wiki](https://henry-luo.github.io/polyplant/docs/wiki/) has a page for each of the 1,549 presets, with a facts table and the live 3D model. There are species notes on 983 pages and reference photos on 971. |
 
 ## Start here
 
@@ -69,12 +69,16 @@ Both GLB buttons export the displayed level. Recipe JSON and shared links keep t
 
 ## The plant library
 
-PolyPlant grows all **1,544** presets in Plant’s catalogue, including 234 imported from PlantGen and ProcThreeTree. The [preset manifest](data/plant/presets.json) lists the IDs that grow at their default settings. The [species catalogue](data/plant/species.json) holds their recipes and metadata.
+PolyPlant grows all **1,549 presets** across **20 plant types** in Plant’s catalogue, including 234 imported from PlantGen and ProcThreeTree. The [manifest](data/plant/presets.json) and [TreeGen catalogue](data/plant/species.json) cover 1,544 presets. The other five use the [SeedThree catalogue](data/seedthree/species.json).
+
+Search for **SeedThree** or open [Athel Tamarisk](https://henry-luo.github.io/polyplant/#athel-tamarisk), [Common Lime](https://henry-luo.github.io/polyplant/#common-lime), [London Plane](https://henry-luo.github.io/polyplant/#london-plane), [Walnut](https://henry-luo.github.io/polyplant/#walnut) or [Blackbrush](https://henry-luo.github.io/polyplant/#blackbrush). The first four use Weber–Penn branching with editable crown shape, trunk count, branch angles and leaf density. Blackbrush divides its stems at forks and lets you vary their spread, repulsion and foliage sprays. Each uses the bark and foliage maps supplied with its recipe.
+
+A Plant2 recipe such as `{"version":1,"generator":"seedthree","plant":{"id":"blackbrush","seed":27,"stems":9}}` opens directly in the editor. The other IDs are `tamarisk`, `commonLime`, `londonPlane` and `walnut`. All five support L0, L1 and L2. At seed 27 the triangle totals match Plant2 at each level. Blackbrush has small differences in the placement and joining of forks between the two implementations.
 
 | Kind | Presets | Kind | Presets |
 |---|---:|---|---:|
-| Trees | 769 | Mosses | 15 |
-| Shrubs | 297 | Lichens | 14 |
+| Trees | 773 | Mosses | 15 |
+| Shrubs | 298 | Lichens | 14 |
 | Grasses | 139 | Bamboos | 9 |
 | Crops | 120 | Berries | 8 |
 | Herbs | 39 | Carnivorous plants | 6 |
@@ -84,7 +88,7 @@ PolyPlant grows all **1,544** presets in Plant’s catalogue, including 234 impo
 | Climbers | 19 | Ornamentals | 2 |
 | Marsh plants | 18 | Liverworts | 1 |
 
-Try [Coconut Palm](https://henry-luo.github.io/polyplant/#coconut-palm&bloomStage=160) for a fruiting crown, [Blue Spruce](https://henry-luo.github.io/polyplant/#blue-spruce) for projected needle sprays, [Watermelon](https://henry-luo.github.io/polyplant/#watermelon) for trailing vines or [Cushion Moss](https://henry-luo.github.io/polyplant/#cushion-moss) for dense ground cover. The orchard, urban, Kitchen Garden and Spices & Aromatics collections use gridded meshes for stems, leaves, flowers and produce.
+Try [Coconut Palm](https://henry-luo.github.io/polyplant/#coconut-palm&bloomStage=160) for a fruiting crown, [Blue Spruce](https://henry-luo.github.io/polyplant/#blue-spruce) for projected needle sprays, [Watermelon](https://henry-luo.github.io/polyplant/#watermelon) for trailing vines or [Cushion Moss](https://henry-luo.github.io/polyplant/#cushion-moss) for dense ground cover. Four collections use gridded meshes for stems, leaves, flowers and produce. Kitchen Garden has 54 presets, Spices & Aromatics has 40, Urban has 27 and Orchard has 18.
 
 ## The species wiki
 
@@ -150,7 +154,7 @@ Then open <http://localhost:8080> for the editor or <http://localhost:8080/lands
 
 ```bash
 npm test            # checks the catalogue and builds one preset of each kind
-npm run test:all    # all 1,544 presets (several minutes)
+npm run test:all    # all 1,549 presets (several minutes)
 node tests/levels.mjs  # verify L0–L2 geometry, or add --all for the catalogue
 ```
 
@@ -195,7 +199,7 @@ PolyPlant goes through [PolyWorld's model QA](https://github.com/henry-luo/polyw
 | Check | What it proves |
 |---|---|
 | **Parity with PolyWorld** | `tests/parity.sh` grows the same presets in PolyWorld and in PolyPlant and compares them numerically, painted textures included. All 54 Kitchen Garden presets match to within 3e-11 at four stages. [More below](#how-polyplant-follows-polyworld). |
-| **Grow every preset** | `npm run test:all` grows all 1,544 presets end to end and checks every mesh, instance matrix and painted map. |
+| **Grow every preset** | `npm run test:all` grows all 1,549 presets end to end and checks every mesh, instance matrix and painted map. |
 | **Levels of detail** | `node tests/levels.mjs --all` checks the L0, L1 and L2 geometry of every preset. |
 | **Viewer and landscapes** | `node tests/viewer.mjs --all` checks orbiting, downloads, sharing, search and every preview in a headless browser. `node tests/landscapes.mjs` switches scenes, orbits, resizes and checks the renders. |
 | **Wiki** | `node tools/wiki.mjs --check` lists any preset without an article or a photo. |
@@ -247,10 +251,13 @@ docs/images/          gallery renders
 
 | Project | Subjects | Models |
 |---|---|---:|
-| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops, climbers, mosses and other plants | 1,544 |
-| [PolyFlora](https://github.com/henry-luo/polyflora) | Flowers, succulents, cacti, orchids, wildflowers, mushrooms, cones and nuts | 1,194 |
+| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops, climbers, mosses and other plants | 1,549 |
+| [PolyFlora](https://github.com/henry-luo/polyflora) | Flowers, succulents, cacti, orchids, wildflowers, mushrooms, cones and nuts | 1,206 |
 | [PolyAqua](https://github.com/henry-luo/polyaqua) | Fish, corals, invertebrates, marine mammals, water plants and aquarium scenery | 626 |
 | [PolyAnimal](https://github.com/henry-luo/polyanimal) | Insects, arachnids, molluscs, reptiles, amphibians, myriapods and crustaceans, with their life stages | 1,553 |
+| **Total** | | **4,934** |
+
+After counting shared models once, the four libraries cover **4,906 of the 6,421 entries** in [PolyWorld's shared catalogue](https://github.com/henry-luo/polyworld#one-catalog). The remaining 1,515 entries await standalone release.
 
 Coming soon are **PolyGarden**, to design gardens and walk through them, **PolyInterior**, with 600 interior designs from around the world, and **PolyStudio**, an offline editor for every PolyWorld model, developed in Lambda Script. [Read more on PolyWorld](https://github.com/henry-luo/polyworld#coming-soon).
 

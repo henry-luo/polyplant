@@ -33,7 +33,8 @@ import { raise, error } from '../lambda/core.js';
 // Imported presets carry their origin. Their trees and shrubs use the woody rig.
 export const WOODY = [...WOODY_DATA, ...r.SPECIES.filter((sp) => sp.origin != null && ['tree', 'shrub'].includes(sp.kind)).map((sp) => sp.name)];
 export const entry = (id) => r.entry(id);
-export const supported = (sp) => ['grass', 'crop', 'fern'].includes(sp.kind) || WOODY.includes(sp.name) || nature.family(sp) != null;
+import { generate as seedthree } from '../seedthree/generate.js';
+export const supported = (sp) => sp.generator === 'seedthree' || ['grass', 'crop', 'fern'].includes(sp.kind) || WOODY.includes(sp.name) || nature.family(sp) != null;
 
 const truthy = (x) => x != null && x !== false && x !== '';
 const or = (a, b) => (truthy(a) ? a : b);
@@ -130,6 +131,7 @@ function plant(options) {
   return derived(sp, source, recipe, options);
 }
 export function generate(options) {
+  if (options.generator === 'seedthree') return seedthree(r.entry(options.plant.id), options);
   // Version 2 recipes run the botanical lifecycle, which is not part of this release.
   if (options.generator === 'treegen' && options.version === 2) raise(error('Botanical (version 2) Plant recipes are not ported in this release'));
   if (['flora', 'atlas', 'forest', 'ground'].includes(options.generator)) raise(error(`Plant ${options.generator} recipes are not supported in PolyPlant`));
