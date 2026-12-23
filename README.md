@@ -2,7 +2,7 @@
 
 Procedural plants, from conifers and palms to crops, mosses and orchids, grown in your browser with [three.js](https://threejs.org). Pick one of **1,549 presets**, edit its recipe, orbit the result and export it as glTF. Every model is generated locally in a Web Worker. There is no build step and nothing to install.
 
-**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Italian stone pine](https://henry-luo.github.io/polyplant/#italian-stone-pine) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
+**[Open the live demo](https://henry-luo.github.io/polyplant/)** · [English oak](https://henry-luo.github.io/polyplant/#english-oak) · [Japanese maple](https://henry-luo.github.io/polyplant/#japanese-maple) · [Blue spruce](https://henry-luo.github.io/polyplant/#blue-spruce&leaf=%23275743&tips=%237da95b) · [Pampas grass](https://henry-luo.github.io/polyplant/#pampas-grass) · **[Species wiki](https://henry-luo.github.io/polyplant/docs/wiki/)** · **[Landscapes](https://henry-luo.github.io/polyplant/landscapes.html)**
 
 PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an open library that aims to become the largest collection of procedural 3D models: photorealistic, physically and biologically accurate, modular, highly configurable, animated and rich in metadata, and as easy for AI agents to use as for people. PolyPlant releases **Plant**, PolyWorld's vegetation generator. Plant is developed in [Lambda Script](https://github.com/henry-luo/lambda) as a port of [TreeGen 2.15.0](https://github.com/SamG-Coder/ProcThreeTree/tree/591002a62b6807d3876162e8477370ed8c5f1d5d), and ported here, module by module, to plain JavaScript. Its sibling, [PolyFlora](https://github.com/henry-luo/polyflora), does the same for Flora, PolyWorld's generator of flowers, succulents and garden plants.
 
@@ -15,8 +15,8 @@ PolyPlant is part of [PolyWorld](https://github.com/henry-luo/polyworld), an ope
 
 | | | | | |
 |:-:|:-:|:-:|:-:|:-:|
-| ![English oak](docs/images/english-oak.jpg) | ![Japanese maple](docs/images/japanese-maple.jpg) | ![Italian stone pine](docs/images/italian-stone-pine.jpg) | ![Jacaranda](docs/images/jacaranda.jpg) | ![Horse chestnut](docs/images/horse-chestnut.jpg) |
-| English oak | Japanese maple | Italian stone pine | Jacaranda | Horse chestnut |
+| ![English oak](docs/images/english-oak.jpg) | ![Japanese maple](docs/images/japanese-maple.jpg) | ![Blue spruce](docs/images/blue-spruce.jpg) | ![Jacaranda](docs/images/jacaranda.jpg) | ![Horse chestnut](docs/images/horse-chestnut.jpg) |
+| English oak | Japanese maple | Blue spruce | Jacaranda | Horse chestnut |
 | ![Blue blossom](docs/images/blue-blossom.jpg) | ![Pampas grass](docs/images/pampas-grass.jpg) | ![Western sword fern](docs/images/western-sword-fern.jpg) | ![Common sunflower](docs/images/common-sunflower.jpg) | ![English ivy](docs/images/english-ivy.jpg) |
 | Blue blossom | Pampas grass | Western sword fern | Common sunflower | English ivy |
 
